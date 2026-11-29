@@ -4052,3 +4052,44 @@ html,body,#root{
   .lurk-root .lurk-app .ds-sales-report .lurk-report-day-amount { font-size:15px !important; line-height:normal !important; }
   .lurk-root .lurk-app .ds-sales-report .lurk-report-day-chevron { font-size:11px !important; }
 }
+
+
+/* Mobile Tables list: compact typography for the legacy table rows. */
+@media (max-width: 700px) {
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-toolbar,
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-toolbar > span {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-head,
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-head > span {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row {
+    min-height: 0 !important;
+    padding: 14px 12px !important;
+    gap: 8px !important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row > b {
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row > span,
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row > strong,
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row .lurk-status {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row .lurk-open-table {
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row .lurk-delete-table {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    font-size: 14px !important;
+  }
+}
