@@ -4016,3 +4016,20 @@ html,body,#root{
   from { opacity: 0; transform: translateY(12px) scale(.975); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* Revenue page typography reset: restore the original compact inline type scale. */
+.lurk-root .lurk-app .ds-sales-report > div:first-child > div { font-size:25px !important; }
+.lurk-root .lurk-app .ds-sales-report > div:first-child > div > div { font-size:9px !important; }
+.lurk-root .lurk-app .ds-sales-report > div:first-child button { font-size:10px !important; }
+.lurk-root .lurk-app .ds-sales-report > div:first-child button:last-child { font-size:11px !important; }
+.lurk-root .lurk-app .ds-sales-report > div:nth-child(2) button { font-size:11px !important; }
+.lurk-root .lurk-app .ds-sales-report .ds-report-kpis > div > div:first-child { font-size:9px !important; line-height:normal !important; letter-spacing:1px !important; }
+.lurk-root .lurk-app .ds-sales-report .ds-report-kpis > div > div:nth-child(2) { font-size:13px !important; line-height:normal !important; }
+.lurk-root .lurk-app .ds-sales-report .ds-report-kpis > div > div:nth-child(3) { font-size:9px !important; }
+.lurk-root .lurk-app .ds-sales-report > div:nth-child(4) > div:first-child { font-size:10px !important; margin-bottom:12px !important; }
+.lurk-root .lurk-app .ds-sales-report .lurk-report-day-summary { padding:15px 14px !important; }
+.lurk-root .lurk-app .ds-sales-report .lurk-report-day-date { font-size:14px !important; line-height:normal !important; }
+.lurk-root .lurk-app .ds-sales-report .lurk-report-day-meta { font-size:10px !important; line-height:normal !important; }
+.lurk-root .lurk-app .ds-sales-report .lurk-report-day-amount { font-size:15px !important; line-height:normal !important; }
+.lurk-root .lurk-app .ds-sales-report .lurk-report-day-chevron { font-size:11px !important; }
