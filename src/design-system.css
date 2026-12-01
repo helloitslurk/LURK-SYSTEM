@@ -1897,7 +1897,7 @@ body{position:static!important}
   .lurk-dashboard-v2>.lurk-dashboard-lower{
     display:grid!important;
     grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr)!important;
-    grid-template-rows:auto auto!important;
+    grid-template-rows:auto auto auto!important;
     align-items:start!important;
     gap:14px!important;
   }
@@ -1913,6 +1913,15 @@ body{position:static!important}
   }
   .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-weekly-total>strong{
     font-size:clamp(23px,2vw,30px)!important;
+  }
+  .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-day-action{
+    grid-column:2!important;grid-row:2!important;
+    align-self:start!important;width:100%!important;
+  }
+  .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-chart-card:last-child{
+    grid-column:1 / -1!important;grid-row:3!important;
+    position:relative!important;align-self:start!important;
+    width:100%!important;min-width:0!important;
   }
   .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-ops-card{
     grid-column:2!important;grid-row:2!important;
