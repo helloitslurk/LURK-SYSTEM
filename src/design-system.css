@@ -4102,3 +4102,27 @@ html,body,#root{
     font-size: 14px !important;
   }
 }
+
+
+/* Dashboard layout after removing the 30-day chart and revenue card. */
+.lurk-dashboard-v2>.lurk-dashboard-lower{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:start!important;
+  gap:14px!important;
+}
+.lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-day-action{
+  grid-column:1!important;grid-row:1!important;
+  justify-content:flex-end!important;width:100%!important;
+}
+.lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-chart-card:last-child{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;min-width:0!important;
+}
+@media (max-width: 700px) {
+  .lurk-dashboard-v2>.lurk-dashboard-lower{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+  }
+}
