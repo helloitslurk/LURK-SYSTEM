@@ -1901,7 +1901,7 @@ body{position:static!important}
     align-items:start!important;
     gap:14px!important;
   }
-  .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-chart-card{
+  .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-chart-card:first-child{
     grid-column:1!important;grid-row:1 / span 2!important;
     align-self:start!important;height:auto!important;min-height:0!important;
   }
