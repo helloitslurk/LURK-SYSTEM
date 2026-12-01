@@ -144,6 +144,21 @@ async function sbSetNow(key,val){
 }
 const sbSet=createKeyedWriteQueue(sbSetNow);
 
+function readPendingWrite(key,fallback){
+  try{
+    const raw=localStorage.getItem("lurk_pending_write_"+key);
+    if(!raw)return fallback;
+    const parsed=JSON.parse(raw);
+    return parsed&&Object.prototype.hasOwnProperty.call(parsed,"value")?parsed.value:fallback;
+  }catch(e){return fallback;}
+}
+function storePendingWrite(key,value){
+  try{localStorage.setItem("lurk_pending_write_"+key,JSON.stringify({value,savedAt:Date.now()}));}catch(e){console.error("Unable to keep local save backup for "+key,e);}
+}
+function clearPendingWrite(key){
+  try{localStorage.removeItem("lurk_pending_write_"+key);}catch(e){}
+}
+
 function lurkPlusSlug(name){
   const slug=String(name||"uye").trim().toLocaleLowerCase("en-US")
     .replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u")
@@ -264,10 +279,12 @@ function POSApp({onLock}){
       const success=await sbSet(k,v);
       if(!success){
         failedWrites.current[k]=v;
+        if(k==="lurk_expenses"||k==="lurk_expense_categories")storePendingWrite(k,v);
         pendingSaves.failed=true;
         msg("Save failed: "+(lastStorageWriteError||"Unknown save error"));
       }else{
         delete failedWrites.current[k];
+        if(k==="lurk_expenses"||k==="lurk_expense_categories")clearPendingWrite(k);
       }
       pendingSaves.count=Math.max(0,pendingSaves.count-1);
       if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
@@ -282,10 +299,12 @@ function POSApp({onLock}){
     const success=await sbSet(k,v);
     if(!success){
       failedWrites.current[k]=v;
+      if(k==="lurk_expenses"||k==="lurk_expense_categories")storePendingWrite(k,v);
       pendingSaves.failed=true;
       msg("Save failed. Tap the alert above to try again.");
     }else{
       delete failedWrites.current[k];
+      if(k==="lurk_expenses"||k==="lurk_expense_categories")clearPendingWrite(k);
     }
     pendingSaves.count=Math.max(0,pendingSaves.count-1);
     if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
@@ -318,8 +337,10 @@ function POSApp({onLock}){
       setCreditEntries(Array.isArray(ce)?ce:[]);
       setLurkPlusMembers(Array.isArray(lp)?lp:[]);
       setPersonalDebts(migratePersonalDebtRecords(Array.isArray(pd)?pd:PERSONAL_DEBT_SEED));
-      setExpenses(Array.isArray(savedExpenses)?savedExpenses:[]);
-      if(Array.isArray(savedExpenseCategories)&&savedExpenseCategories.length)setExpenseCategories(savedExpenseCategories);
+      const recoveredExpenses=readPendingWrite("lurk_expenses",savedExpenses);
+      const recoveredExpenseCategories=readPendingWrite("lurk_expense_categories",savedExpenseCategories);
+      setExpenses(Array.isArray(recoveredExpenses)?recoveredExpenses:[]);
+      if(Array.isArray(recoveredExpenseCategories)&&recoveredExpenseCategories.length)setExpenseCategories(recoveredExpenseCategories);
       const existing=new Set((Array.isArray(l)?l:[]).map(x=>x.date));
       const merged=[...(Array.isArray(l)?l:[]),...HISTORY.filter(h=>!existing.has(h.date))].sort((a,b)=>b.date.localeCompare(a.date));
       setLogs(merged);
