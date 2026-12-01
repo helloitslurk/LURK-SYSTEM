@@ -1,6 +1,7 @@
 // Production deployment sync: customer form, day controls, and neutral table styling.
 import{useState,useEffect,useRef}from"react";
 import "./design-system.css";
+import ExpensesScreen from "./ExpensesScreen.jsx";
 import { createKeyedWriteQueue } from "./writeQueue.js";
 import { validateMenuItemInput } from "./menuValidation.js";
 import { validatePayment } from "./paymentValidation.js";
@@ -240,6 +241,8 @@ function POSApp({onLock}){
   const[lurkPlusMembers,setLurkPlusMembers]=useState([]);
   const[creditEntries,setCreditEntries]=useState([]);
   const[personalDebts,setPersonalDebts]=useState([]);
+  const[expenses,setExpenses]=useState([]);
+  const[expenseCategories,setExpenseCategories]=useState(["TAKE AWAY / AMBALAJ","COFFEE BEANS","STUFFS","MATCHA","BILLS","MILK","ADS","MARKET"]);
   const[menu,setMenu]=useState(MENU);
   const[printerSettings,setPrinterSettings]=useState(DEFAULT_PRINTER_SETTINGS);
   const[day,setDay]=useState(null);
@@ -300,6 +303,8 @@ function POSApp({onLock}){
       const ce=await sbGet("lurk_credit",[]);
       const lp=await sbGet("lurk_plus_members",[]);
       const pd=await sbGet("lurk_personal_debts",null).catch(()=>null);
+      const savedExpenses=await sbGet("lurk_expenses",[]).catch(()=>[]);
+      const savedExpenseCategories=await sbGet("lurk_expense_categories",null).catch(()=>null);
       const savedPrinterSettings=await sbGet("lurk_printer_settings",null).catch(()=>null);
       if(savedPrinterSettings&&typeof savedPrinterSettings==="object")setPrinterSettings({...DEFAULT_PRINTER_SETTINGS,...savedPrinterSettings,paperWidth:58});
       setTbl((Array.isArray(t)?t:[]).map(table=>{
@@ -313,6 +318,8 @@ function POSApp({onLock}){
       setCreditEntries(Array.isArray(ce)?ce:[]);
       setLurkPlusMembers(Array.isArray(lp)?lp:[]);
       setPersonalDebts(migratePersonalDebtRecords(Array.isArray(pd)?pd:PERSONAL_DEBT_SEED));
+      setExpenses(Array.isArray(savedExpenses)?savedExpenses:[]);
+      if(Array.isArray(savedExpenseCategories)&&savedExpenseCategories.length)setExpenseCategories(savedExpenseCategories);
       const existing=new Set((Array.isArray(l)?l:[]).map(x=>x.date));
       const merged=[...(Array.isArray(l)?l:[]),...HISTORY.filter(h=>!existing.has(h.date))].sort((a,b)=>b.date.localeCompare(a.date));
       setLogs(merged);
@@ -356,6 +363,8 @@ function POSApp({onLock}){
   useEffect(()=>{save("lurk_plus_members",lurkPlusMembers);},[lurkPlusMembers]);
   useEffect(()=>{save("lurk_credit",creditEntries);},[creditEntries]);
   useEffect(()=>{save("lurk_personal_debts",personalDebts);},[personalDebts]);
+  useEffect(()=>{save("lurk_expenses",expenses);},[expenses]);
+  useEffect(()=>{save("lurk_expense_categories",expenseCategories);},[expenseCategories]);
   useEffect(()=>{save("lurk_m",menu);},[menu]);
   useEffect(()=>{save("lurk_printer_settings",printerSettings);},[printerSettings]);
 
@@ -523,6 +532,7 @@ function POSApp({onLock}){
   const NAV=[
     {k:"home",label:"Dashboard",icon:"⌂"},
     {k:"reports",label:"Reports",icon:"≡"},
+    {k:"expenses",label:"Expenses",icon:"↗"},
     {k:"tables",label:"Tables",icon:"⊞"},
     {k:"takeaway",label:"Take Away",icon:"↗"},
     {k:"lurkPlus",label:"LURK+",icon:"＋"},
@@ -914,7 +924,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         <div className="lurk-shell-brand"><img src="/lurk-logo.svg" alt="LURK"/><span>POS</span></div>
         <div className="lurk-shell-section-label">WORKSPACE</div>
         <nav className="lurk-shell-nav">
-          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"takeaway",label:"Take Away",icon:"↗"},{k:"reports",label:"Reports",icon:"▤"},{k:"customers",label:"Customers",icon:"♙"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);}}><span className="lurk-shell-nav-icon">{n.icon}</span><span>{n.label}</span>{view===n.k&&<i/>}</button>)}
+          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"takeaway",label:"Take Away",icon:"↗"},{k:"reports",label:"Reports",icon:"▤"},{k:"expenses",label:"Expenses",icon:"↗"},{k:"customers",label:"Customers",icon:"♙"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);}}><span className="lurk-shell-nav-icon">{n.icon}</span><span>{n.label}</span>{view===n.k&&<i/>}</button>)}
         </nav>
         <div className="lurk-shell-sidebar-footer"><span className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button type="button" aria-label="Lock screen" onClick={onLock}>⌑</button></div>
       </aside>}
@@ -925,6 +935,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {view==="tables"&&<TablesScreen tables={tables.filter(t=>!t.isTakeAway)} customers={customers} lurkPlusMembers={lurkPlusMembers} setTbl={setTbl} setCustomers={setCustomers} setV={setV} setSel={setSel} msg={msg}/>}
       {(view==="order"||view==="takeaway")&&(view==="takeaway"?takeAwayTable:curT)&&<OrderScreen table={view==="takeaway"?takeAwayTable:curT} tables={tables} menu={menu} cats={cats} customers={customers} lurkPlusMembers={lurkPlusMembers} setTableCustomer={setTableCustomer} addItem={addItem} chQ={chQ} pay={pay} moveTableOrder={moveTableOrder} setTbl={setTbl} setV={setV} setSel={setSel}/>}
       {view==="reports"&&<ReportsScreen orders={orders} setOrders={setOrd} logs={logs} setLogs={setLogs} creditEntries={creditEntries} setCreditEntries={setCreditEntries} lurkPlusMembers={lurkPlusMembers} customers={customers} setV={setV}/>}
+      {view==="expenses"&&<ExpensesScreen expenses={expenses} setExpenses={setExpenses} categories={expenseCategories} setCategories={setExpenseCategories} msg={msg}/>}
       {view==="salesHistory"&&<SalesHistoryScreen orders={orders} setOrders={setOrd} balancesVisible={balancesVisible} setV={setV} printerSettings={printerSettings}/>}
       {view==="monthReview"&&<MonthReviewScreen orders={orders} tables={tables} creditEntries={creditEntries} setV={setV}/>}
       {view==="lurkPlus"&&<LurkPlusScreen members={lurkPlusMembers} setMembers={setLurkPlusMembers} msg={msg} setV={setV}/>}
