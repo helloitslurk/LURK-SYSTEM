@@ -411,7 +411,6 @@ function POSApp({onLock}){
   function msg(m){setToast(m);setTimeout(()=>setToast(null),2500);}
 
   function openDay(){const d={oa:new Date().toISOString(),date:tod()};setDay(d);try{localStorage.setItem("lurk_day_state",JSON.stringify(d));}catch(e){}persistDirect("lurk_d",d);}
-  function toggleDay(){const action=day?"kapatmak":"başlatmak";if(!window.confirm("Günü "+action+" istiyor musunuz?"))return;if(day)closeDay();else openDay();}
   function closeDay(){
     if(!day)return;
     const closed=orders.filter(o=>o.date===tod()&&!o.partialPayment);
@@ -1261,6 +1260,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 
 /* ─── HOME ─── */
 function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balancesVisible,setBalancesVisible}){
+ const toggleDay=()=>{const action=day?"kapatmak":"başlatmak";if(!window.confirm("Günü "+action+" istiyor musunuz?"))return;if(day)closeDay();else openDay();};
  const [clock,setClock]=useState(()=>new Date());
  useEffect(()=>{const timer=setInterval(()=>setClock(new Date()),60000);return()=>clearInterval(timer);},[]);
  const today=tod();
