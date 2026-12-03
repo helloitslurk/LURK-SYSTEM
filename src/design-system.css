@@ -4220,3 +4220,45 @@ html,body,#root{
   .lurk-root .lurk-app .ds-sales-report .ds-report-kpis>div{padding:8px 4px!important}
   .lurk-root .lurk-app .ds-sales-report .ds-report-kpis>div>div:nth-child(2){font-size:9px!important}
 }
+
+
+/* Sales History iPhone readability fixes */
+.lurk-root .lurk-app .lurk-sales-history .lurk-history-table td:nth-child(6) strong{
+  display:inline-block!important;
+  color:#B8F2C3!important;
+  font-weight:800!important;
+  opacity:1!important;
+  text-shadow:0 0 1px rgba(184,242,195,.18)!important;
+}
+.lurk-root .lurk-app .lurk-sales-history .lurk-history-date-filter{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  padding:7px 10px!important;
+  border:1px solid #3A5140!important;
+  border-radius:12px!important;
+  background:#101A13!important;
+  color:#AFC1B2!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:1px!important;
+}
+.lurk-root .lurk-app .lurk-sales-history .lurk-history-date-filter input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:28px!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#E8F0E8!important;
+  color-scheme:dark!important;
+  font:500 13px 'Manrope',sans-serif!important;
+}
+.lurk-root .lurk-app .lurk-sales-history .lurk-history-date-filter input[type="date"]::-webkit-calendar-picker-indicator{
+  filter:invert(1) brightness(1.4)!important;
+  opacity:.9!important;
+}
