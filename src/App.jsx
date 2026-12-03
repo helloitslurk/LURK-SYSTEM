@@ -632,6 +632,42 @@ function POSApp({onLock}){
         .lurk-app[data-theme="dark"] .lurk-mobile-drawer nav button{color:#B0BDB2}
         .lurk-app[data-theme="dark"] .lurk-mobile-drawer nav button.active{background:#203B28;color:#80D493}
         .lurk-app[data-theme="dark"] .lurk-mobile-drawer-head{border-color:#2B382E}
+
+        /* Dark theme: page surfaces and report contrast */
+        .lurk-app[data-theme="dark"] .ds-sales-report{background:#101512!important;color:#EAF1EA!important}
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child{background:#151D17!important;border-color:#2B382E!important}
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>div{color:#EAF1EA!important}
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:nth-child(2){background:#151D17!important;border-color:#2B382E!important}
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div{background:#202B23!important;border-color:#354638!important;color:#EAF1EA!important;box-shadow:none!important}
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div>div{color:#B6C5B8!important}
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div>div:nth-child(2){color:#EAF1EA!important}
+        .lurk-app[data-theme="dark"] .lurk-report-day-card{background:#18211B!important;border-color:#354638!important;box-shadow:none!important}
+        .lurk-app[data-theme="dark"] .lurk-report-day-date{color:#EAF1EA!important}
+        .lurk-app[data-theme="dark"] .lurk-report-day-meta{color:#A8B6AA!important}
+        .lurk-app[data-theme="dark"] .lurk-report-day-amount{color:#75D18A!important}
+        .lurk-app[data-theme="dark"] .lurk-report-day-card [style*="background: rgb(245, 248, 237)"],.lurk-app[data-theme="dark"] .lurk-report-day-card [style*="background: rgb(245, 248, 237)"]{background:#202B23!important}
+        .lurk-app[data-theme="dark"] .ds-sales-report button{border-color:#3A4A3D}
+        .lurk-app[data-theme="dark"] .ds-sales-report button[style*="background: rgb(34, 37, 31)"]{background:#354638!important}
+        .lurk-app[data-theme="dark"] .ds-sales-report button[style*="background: rgb(237, 244, 223)"],.lurk-app[data-theme="dark"] .ds-sales-report button[style*="background: rgb(232, 243, 233)"]{background:#203B28!important;color:#A8E4B4!important}
+        .lurk-app[data-theme="dark"] .ds-sales-report button[style*="background: rgb(247, 249, 247)"]{background:#202B23!important;color:#C7D4C9!important}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer-head img{filter:brightness(0) invert(1)}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer-head button{background:#202B23!important;color:#EAF1EA!important;border-color:#3A4A3D!important}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer-backdrop{background:rgba(0,0,0,.58)}
+        @media(max-width:999px){
+          .lurk-global-topbar{min-height:72px!important;padding:10px 14px 10px 76px!important;gap:8px!important}
+          .lurk-global-brand{display:none!important}
+          .lurk-global-actions{width:100%;min-width:0;justify-content:flex-end!important;gap:7px!important}
+          .lurk-global-date{display:none!important}
+          .lurk-global-actions .lurk-icon-button{width:42px!important;height:42px!important;flex:0 0 42px!important}
+          .lurk-mobile-menu-trigger{top:calc(env(safe-area-inset-top) + 10px)!important;left:14px!important;width:44px!important;height:44px!important;background:#202B23!important;color:#EAF1EA!important;border-color:#3A4A3D!important}
+          .ds-sales-report>div:first-child{display:flex!important;flex-wrap:wrap!important;gap:9px!important;padding:18px 14px 15px!important}
+          .ds-sales-report>div:first-child>div{flex:1 0 100%!important;font-size:24px!important}
+          .ds-sales-report>div:first-child>button{flex:1 1 auto!important;min-width:max-content!important}
+          .ds-sales-report>div:nth-child(2){gap:7px!important;padding:12px!important;scrollbar-width:none}
+          .ds-sales-report>div:nth-child(2)::-webkit-scrollbar{display:none}
+          .ds-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        }
+
         .lurk-mobile-theme-toggle{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border:1px solid #DDE5DD;border-radius:13px;background:#F5F8F4;color:#314438;font:700 13px Inter,sans-serif}
         .lurk-app[data-theme="dark"] .lurk-mobile-theme-toggle{background:#202B23;border-color:#3A4A3D;color:#DCE8DD}
 
