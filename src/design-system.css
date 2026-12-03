@@ -4349,3 +4349,151 @@ html,body,#root{
     font:500 12px 'Manrope',sans-serif!important;
   }
 }
+
+
+/* Dashboard dark appearance: match the approved Expenses card language */
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2{
+  color:#E6EEE7!important;
+  background:transparent!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-dashboard-heading{
+  background:#18231C!important;
+  border:1px solid #34483A!important;
+  border-radius:18px!important;
+  padding:18px 16px!important;
+  margin:0 0 14px!important;
+  min-height:88px!important;
+  box-sizing:border-box!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-dashboard-heading h1{
+  color:#EDF4EE!important;
+  font-weight:650!important;
+  letter-spacing:-.8px!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-eyebrow{
+  color:#A5B5A8!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-open-status{
+  color:#C0CEC2!important;
+  background:#202D24!important;
+  border-color:#405444!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-open-status.is-open{
+  color:#8EE0A0!important;
+  background:#1E3827!important;
+  border-color:#376B45!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card{
+  background:#18231C!important;
+  border:1px solid #34483A!important;
+  box-shadow:none!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card>span{
+  color:#AAB9AC!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card>strong{
+  color:#F0F5F0!important;
+  opacity:1!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card>small{
+  color:#9EADA1!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card.lurk-kpi-primary{
+  background:#202B23!important;
+  border-color:#405444!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card,
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-ops-card{
+  background:#18231C!important;
+  border:1px solid #34483A!important;
+  box-shadow:none!important;
+  color:#E6EEE7!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card h2,
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-ops-card>div:first-child strong{
+  color:#E6EEE7!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card small,
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-ops-card>div:first-child span,
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-day-action>span{
+  color:#AAB9AC!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-day-action{
+  border-top-color:#34483A!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-day-action button,
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-ops-card>button{
+  background:#A8D83C!important;
+  color:#182118!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="borderTop"],
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="border-top"]{
+  border-top-color:#34483A!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="color: rgb(37, 50, 41)"],
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="color:#253229"]{
+  color:#E1EBE2!important;
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="background: rgb(229, 243, 230)"],
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="background:#e5f3e6"],
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="background: rgb(241, 244, 241)"],
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card [style*="background:#f1f4f1"]{
+  background:#26372B!important;
+  color:#BBD9C0!important;
+}
+@media(max-width:700px){
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2{
+    padding:16px 14px 30px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-dashboard-heading{
+    align-items:center!important;
+    padding:15px 14px!important;
+    min-height:82px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-dashboard-heading h1{
+    font-size:27px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-open-status{
+    font-size:10px!important;
+    padding:7px 9px!important;
+    white-space:nowrap!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card{
+    min-height:112px!important;
+    padding:14px!important;
+    border-radius:15px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card.lurk-kpi-primary{
+    grid-column:1/-1!important;
+    min-height:126px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card>span{
+    font-size:10px!important;
+    letter-spacing:.035em!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card>strong{
+    font-size:25px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-card>small{
+    font-size:10px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-dashboard-lower{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:12px!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card,
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-ops-card{
+    padding:16px!important;
+    border-radius:16px!important;
+    min-width:0!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-chart-card h2{
+    color:#E6EEE7!important;
+    font-size:11px!important;
+  }
+}
