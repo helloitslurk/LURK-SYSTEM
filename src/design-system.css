@@ -4546,3 +4546,87 @@ html,body,#root{
 /* Dashboard header uses the existing LURK brand asset. */
 .lurk-dashboard-logo{display:block;width:154px;max-width:42vw;height:auto;object-fit:contain}
 .lurk-app[data-theme="dark"] .lurk-dashboard-logo{filter:brightness(0) invert(1)}
+
+
+/* LURK Tables refresh: readable compact cards, no floating overlap. */
+.lurk-app .lurk-tables-screen.ds-tables{
+  padding:22px clamp(14px,3vw,34px) 34px!important;
+  color:#edf4ee!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-toolbar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 0 14px!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-toolbar>span{
+  color:var(--lurk-muted,#8e9b90)!important;font-size:14px!important;font-weight:700!important;
+}
+.lurk-app .lurk-tables-screen .lurk-add-table-inline{
+  position:static!important;min-height:42px!important;padding:9px 15px!important;
+  font-size:13px!important;line-height:1.2!important;border-radius:12px!important;
+  box-shadow:none!important;flex:0 0 auto!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-wrap{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  overflow:visible!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-head{display:none!important}
+.lurk-app .lurk-tables-screen .lurk-table-list-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;gap:9px 12px!important;
+  margin:0 0 11px!important;padding:16px!important;
+  border:1px solid #34483a!important;border-radius:16px!important;
+  background:#1a2920!important;color:#e8f0e9!important;
+  font-size:14px!important;line-height:1.3!important;
+  box-sizing:border-box!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-row>b{
+  grid-column:1!important;grid-row:1!important;
+  color:#f0f5f0!important;font-size:17px!important;font-weight:750!important;
+  line-height:1.25!important;min-width:0!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-row>.lurk-status{
+  grid-column:2!important;grid-row:1!important;justify-self:end!important;
+  font-size:12px!important;padding:6px 11px!important;line-height:1.2!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-row>span:nth-of-type(2){
+  grid-column:1!important;grid-row:2!important;
+  color:#aebdb1!important;font-size:13px!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-row>strong{
+  grid-column:2!important;grid-row:2!important;justify-self:end!important;
+  color:#e9f1e9!important;font-size:14px!important;font-weight:750!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-list-row>span:nth-of-type(3){display:none!important}
+.lurk-app .lurk-tables-screen .lurk-table-row-actions{
+  grid-column:1/-1!important;grid-row:3!important;
+  display:flex!important;justify-content:flex-end!important;align-items:center!important;
+  gap:8px!important;margin-top:3px!important;min-width:0!important;
+}
+.lurk-app .lurk-tables-screen .lurk-open-table{
+  min-height:40px!important;padding:9px 14px!important;border-radius:11px!important;
+  background:#a8d83c!important;color:#203018!important;
+  font-size:13px!important;font-weight:750!important;line-height:1.2!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-actions-menu>.lurk-delete-table{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border:1px solid #405347!important;border-radius:11px!important;
+  background:#24362b!important;color:#e6eee7!important;font-size:19px!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-actions-popover{
+  z-index:30!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-empty{
+  padding:34px 18px!important;border:1px solid #34483a!important;
+  border-radius:16px!important;background:#1a2920!important;color:#b9c7bb!important;
+}
+.lurk-app .lurk-tables-screen .lurk-table-empty h3{color:#f0f5f0!important}
+.lurk-app .lurk-tables-screen .lurk-add-table-floating{display:none!important}
+@media(max-width:700px){
+  .lurk-app .lurk-tables-screen.ds-tables{padding:16px 13px calc(24px + env(safe-area-inset-bottom))!important}
+  .lurk-app .lurk-tables-screen .lurk-table-list-row{padding:15px!important;margin-bottom:10px!important}
+  .lurk-app .lurk-tables-screen .lurk-table-list-row>b{font-size:16px!important}
+  .lurk-app .lurk-tables-screen .lurk-table-list-row>span:nth-of-type(2){font-size:12px!important}
+  .lurk-app .lurk-tables-screen .lurk-table-list-row>strong{font-size:13px!important}
+  .lurk-app .lurk-tables-screen .lurk-open-table{font-size:12px!important;min-height:38px!important;padding:8px 12px!important}
+  .lurk-app .lurk-tables-screen .lurk-add-table-inline{font-size:12px!important;min-height:38px!important;padding:8px 12px!important}
+}
