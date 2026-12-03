@@ -259,6 +259,9 @@ function POSApp({onLock}){
   const[view,setV]=useState("home");
   const[sidebarCollapsed,setSidebarCollapsed]=useState(false);
   const[mobileMenuOpen,setMobileMenuOpen]=useState(false);
+  const[theme,setTheme]=useState(()=>{try{return localStorage.getItem("lurk_theme")==="dark"?"dark":"light";}catch(e){return "light";}});
+  const toggleTheme=()=>setTheme(v=>v==="light"?"dark":"light");
+  useEffect(()=>{try{localStorage.setItem("lurk_theme",theme);}catch(e){};Object.assign(T,theme==="dark"?{bg:"#101512",bg2:"#18211B",bg3:"#202B23",border:"#2B382E",border2:"#3A4A3D",accent:"#55B96B",accentL:"#68C77B",accentD:"#328D49",text:"#EAF1EA",textSub:"#B0BDB2",textDim:"#849387"}:{bg:"#F7F8F6",bg2:"#FFFFFF",bg3:"#EEF3EE",border:"#E4EAE4",border2:"#D4DED4",accent:"#168D35",accentL:"#258E3D",accentD:"#126C2B",text:"#172019",textSub:"#68756B",textDim:"#929C94"});},[theme]);
   const[balancesVisible,setBalancesVisible]=useState(()=>{try{return localStorage.getItem("lurk_amounts_visible")!=="false";}catch(e){return true;}});
   const[notifications,setNotifications]=useState(()=>{try{return JSON.parse(localStorage.getItem("lurk_notifications")||"[]");}catch(e){return [];}});
   const[notificationsOpen,setNotificationsOpen]=useState(false);
@@ -589,7 +592,7 @@ function POSApp({onLock}){
         </nav>
         <div className="lurk-shell-sidebar-footer"><i className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button onClick={onLock} aria-label="Lock screen">⌑</button></div>
       </aside>
-      <div style={{position:"relative"}}><div className="lurk-app" style={{background:T.bg,minHeight:view==="order"?"100dvh":"100vh",height:view==="order"?"100dvh":"auto",overflow:view==="order"?"hidden":"visible",fontFamily:"Helvetica Neue,Helvetica,Arial,sans-serif",color:T.text,width:"100%",margin:"0 auto",paddingBottom:0,boxSizing:"border-box"}}>
+      <div style={{position:"relative"}}><div className="lurk-app" data-theme={theme} style={{background:T.bg,minHeight:view==="order"?"100dvh":"100vh",height:view==="order"?"100dvh":"auto",overflow:view==="order"?"hidden":"visible",fontFamily:"Helvetica Neue,Helvetica,Arial,sans-serif",color:T.text,width:"100%",margin:"0 auto",paddingBottom:0,boxSizing:"border-box"}}>
       <div className="lurk-global-topbar">
         <div className="lurk-global-brand">LURK<span>.</span></div>
         <div className="lurk-global-actions">
@@ -598,6 +601,7 @@ function POSApp({onLock}){
             <button className="lurk-icon-button" onClick={()=>setNotificationsOpen(v=>!v)} aria-label="Notifications" title="Notifications" style={{position:"relative"}}>♧{notifications.some(n=>!n.read)&&<span style={{position:"absolute",top:2,right:2,minWidth:7,height:7,borderRadius:9,background:"#f05b50",border:"2px solid "+T.bg}}/>}</button>
             {notificationsOpen&&<div style={{position:"absolute",right:0,top:"calc(100% + 10px)",width:"min(340px,calc(100vw - 28px))",maxHeight:380,overflowY:"auto",zIndex:1000,background:"#171d19",border:"1px solid #34443a",borderRadius:13,boxShadow:"0 14px 36px rgba(0,0,0,.4)",padding:12}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:9}}><b style={{fontSize:13}}>Notifications</b><button onClick={()=>setNotifications(prev=>prev.map(n=>({...n,read:true})))} style={{background:"transparent",border:0,color:"#9bb9a3",fontSize:10,cursor:"pointer"}}>Mark all read</button></div>{notifications.length?notifications.map(n=><button key={n.id} onClick={()=>{setNotifications(prev=>prev.map(x=>x.id===n.id?{...x,read:true}:x));setNotificationsOpen(false);setV("achievements");}} style={{display:"block",width:"100%",textAlign:"left",padding:"10px 8px",border:0,borderRadius:8,marginBottom:4,background:n.read?"transparent":"rgba(214,169,77,.12)",color:"#f0e8d7",cursor:"pointer"}}><div style={{fontSize:11,fontWeight:850}}>🏅 {n.title}</div><div style={{fontSize:10,color:"#b6c0b8",marginTop:3}}>{n.message}</div><div style={{fontSize:9,color:"#89978d",marginTop:4}}>{new Date(n.date).toLocaleString()}</div></button>):<div style={{fontSize:11,color:"#9aa69d",padding:"16px 8px",textAlign:"center"}}>No notifications yet. New badges will appear here.</div>}</div>}
           </div>
+          <button className="lurk-icon-button" onClick={toggleTheme} aria-label={theme==="dark"?"Switch to light mode":"Switch to dark mode"} title={theme==="dark"?"Light mode":"Dark mode"}>{theme==="dark"?"☀":"☾"}</button>
           <button className="lurk-icon-button" onClick={()=>setBalancesVisible(v=>!v)} aria-label={balancesVisible?"Hide amounts":"Show amounts"} title={balancesVisible?"Hide amounts":"Show amounts"}>{balancesVisible?"◉":"⊘"}</button>
           <div className="lurk-profile-wrap">
             <button className="lurk-profile-avatar" onClick={()=>setProfileOpen(v=>!v)} aria-expanded={profileOpen} aria-label="Open profile menu">L</button>
@@ -612,6 +616,25 @@ function POSApp({onLock}){
         </div>
       </div>
       <style>{`        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        .lurk-app[data-theme="dark"]{color-scheme:dark}
+        .lurk-app[data-theme="dark"] .lurk-global-topbar,
+        .lurk-app[data-theme="dark"] .lurk-profile-menu,
+        .lurk-app[data-theme="dark"] .lurk-shell-sidebar{background:#151D17!important;color:#EAF1EA!important;border-color:#2B382E!important}
+        .lurk-app[data-theme="dark"] .lurk-global-brand,
+        .lurk-app[data-theme="dark"] .lurk-global-date,
+        .lurk-app[data-theme="dark"] .lurk-profile-menu button{color:#DCE8DD!important}
+        .lurk-app[data-theme="dark"] .lurk-icon-button,
+        .lurk-app[data-theme="dark"] .lurk-profile-avatar{background:#202B23!important;color:#EAF1EA!important;border-color:#3A4A3D!important}
+        .lurk-app[data-theme="dark"] input:not([type="checkbox"]),.lurk-app[data-theme="dark"] select,.lurk-app[data-theme="dark"] textarea{background:#111813!important;color:#EAF1EA!important;border-color:#3A4A3D!important}
+        .lurk-app[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],.lurk-app[data-theme="dark"] [style*="background: #fff"],.lurk-app[data-theme="dark"] [style*="background: #FFFFFF"]{background:#18211B!important;color:#EAF1EA!important;border-color:#2B382E!important}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer{background:#151D17!important;color:#EAF1EA!important}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer nav button{color:#B0BDB2}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer nav button.active{background:#203B28;color:#80D493}
+        .lurk-app[data-theme="dark"] .lurk-mobile-drawer-head{border-color:#2B382E}
+        .lurk-mobile-theme-toggle{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border:1px solid #DDE5DD;border-radius:13px;background:#F5F8F4;color:#314438;font:700 13px Inter,sans-serif}
+        .lurk-app[data-theme="dark"] .lurk-mobile-theme-toggle{background:#202B23;border-color:#3A4A3D;color:#DCE8DD}
+
         .lurk-app { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
         .lurk-app button, .lurk-app button div, .lurk-app button span { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
         * { box-sizing: border-box; }
@@ -1011,6 +1034,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           <div className="lurk-mobile-drawer-head"><img src="/lurk-logo.svg" alt="LURK."/><button aria-label="Menüyü kapat" onClick={()=>setMobileMenuOpen(false)}>×</button></div>
           <div className="lurk-mobile-drawer-label">MENÜ</div>
           <nav>{NAV.map(n=><button key={n.k} className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);setMobileMenuOpen(false);}}><span><LurkNavIcon name={n.k} size={20}/></span><span>{n.label}</span></button>)}</nav>
+          <button className="lurk-mobile-theme-toggle" onClick={toggleTheme}>{theme==="dark"?"☀  Light appearance":"☾  Dark appearance"}</button>
           <div className="lurk-mobile-drawer-foot">LURK · POS SYSTEM</div>
         </aside>
       </div>}
