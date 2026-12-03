@@ -4497,3 +4497,48 @@ html,body,#root{
     font-size:11px!important;
   }
 }
+
+
+/* Dashboard mobile KPI strip: Revenue, Orders and Average Order Value in one row */
+@media(max-width:700px){
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:7px!important;
+    align-items:stretch!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-grid>.lurk-kpi-card{
+    grid-column:auto!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:104px!important;
+    height:auto!important;
+    padding:10px 8px!important;
+    border-radius:13px!important;
+    box-sizing:border-box!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-grid>.lurk-kpi-card>span{
+    display:block!important;
+    min-height:25px!important;
+    font-size:8px!important;
+    line-height:1.2!important;
+    letter-spacing:.015em!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-grid>.lurk-kpi-card>strong{
+    display:block!important;
+    margin-top:5px!important;
+    font-size:clamp(13px,3.8vw,17px)!important;
+    line-height:1.15!important;
+    letter-spacing:-.45px!important;
+    white-space:nowrap!important;
+  }
+  .lurk-app[data-theme="dark"] .lurk-dashboard-v2 .lurk-kpi-grid>.lurk-kpi-card>small{
+    display:block!important;
+    margin-top:5px!important;
+    font-size:8px!important;
+    line-height:1.15!important;
+    white-space:normal!important;
+  }
+}
