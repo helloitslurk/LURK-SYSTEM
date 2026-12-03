@@ -261,7 +261,7 @@ function POSApp({onLock}){
   const[mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const[theme,setTheme]=useState(()=>{try{return localStorage.getItem("lurk_theme")==="dark"?"dark":"light";}catch(e){return "light";}});
   const toggleTheme=()=>setTheme(v=>v==="light"?"dark":"light");
-  useEffect(()=>{try{localStorage.setItem("lurk_theme",theme);}catch(e){};Object.assign(T,theme==="dark"?{bg:"#101512",bg2:"#18211B",bg3:"#202B23",border:"#2B382E",border2:"#3A4A3D",accent:"#55B96B",accentL:"#68C77B",accentD:"#328D49",text:"#EAF1EA",textSub:"#B0BDB2",textDim:"#849387"}:{bg:"#F7F8F6",bg2:"#FFFFFF",bg3:"#EEF3EE",border:"#E4EAE4",border2:"#D4DED4",accent:"#168D35",accentL:"#258E3D",accentD:"#126C2B",text:"#172019",textSub:"#68756B",textDim:"#929C94"});},[theme]);
+  useEffect(()=>{try{localStorage.setItem("lurk_theme",theme);}catch(e){};const pageBg=theme==="dark"?"#101512":"#F7F8F6";document.documentElement.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;document.body.style.minHeight="100%";document.documentElement.style.minHeight="100%";Object.assign(T,theme==="dark"?{bg:"#101512",bg2:"#18211B",bg3:"#202B23",border:"#2B382E",border2:"#3A4A3D",accent:"#55B96B",accentL:"#68C77B",accentD:"#328D49",text:"#EAF1EA",textSub:"#B0BDB2",textDim:"#849387"}:{bg:"#F7F8F6",bg2:"#FFFFFF",bg3:"#EEF3EE",border:"#E4EAE4",border2:"#D4DED4",accent:"#168D35",accentL:"#258E3D",accentD:"#126C2B",text:"#172019",textSub:"#68756B",textDim:"#929C94"});},[theme]);
   const[balancesVisible,setBalancesVisible]=useState(()=>{try{return localStorage.getItem("lurk_amounts_visible")!=="false";}catch(e){return true;}});
   const[notifications,setNotifications]=useState(()=>{try{return JSON.parse(localStorage.getItem("lurk_notifications")||"[]");}catch(e){return [];}});
   const[notificationsOpen,setNotificationsOpen]=useState(false);
@@ -617,6 +617,37 @@ function POSApp({onLock}){
       </div>
       <style>{`        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         
+
+        /* Global page canvas: prevent the browser's default white overscroll/footer */
+        html,body,#root{min-height:100%;background:#F7F8F6}
+        .lurk-app[data-theme="dark"]{background:#101512!important;min-height:100dvh!important;color-scheme:dark}
+        .lurk-app[data-theme="dark"]~*{background:#101512}
+        .lurk-app[data-theme="dark"] .lurk-screen{background:#101512!important;color:#EAF1EA!important;min-height:calc(100dvh - 72px)}
+        .lurk-app[data-theme="dark"] .lurk-screen h1,
+        .lurk-app[data-theme="dark"] .lurk-screen h2,
+        .lurk-app[data-theme="dark"] .lurk-screen h3,
+        .lurk-app[data-theme="dark"] .lurk-screen p,
+        .lurk-app[data-theme="dark"] .lurk-screen label{color:#EAF1EA}
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="card"],
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="panel"],
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="section"]{
+          background-color:#18211B;border-color:#2B382E;color:#EAF1EA;
+          box-shadow:none;
+        }
+        .lurk-app[data-theme="dark"] .lurk-screen [style*="background: rgb(255, 255, 255)"],
+        .lurk-app[data-theme="dark"] .lurk-screen [style*="background:#fff"],
+        .lurk-app[data-theme="dark"] .lurk-screen [style*="background: #fff"],
+        .lurk-app[data-theme="dark"] .lurk-screen [style*="background: rgb(247, 248, 246)"],
+        .lurk-app[data-theme="dark"] .lurk-screen [style*="background: rgb(248, 250, 248)"]{
+          background:#18211B!important;color:#EAF1EA!important;border-color:#2B382E!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-screen button:not(.lurk-mobile-menu-trigger){color:inherit}
+        @media(max-width:999px){
+          html,body,#root{min-height:100dvh!important}
+          .lurk-app[data-theme="dark"]{width:100%;min-height:100dvh!important;padding-bottom:env(safe-area-inset-bottom)!important}
+          .lurk-app[data-theme="dark"] .lurk-screen{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+        }
+
         .lurk-app[data-theme="dark"]{color-scheme:dark}
         .lurk-app[data-theme="dark"] .lurk-global-topbar,
         .lurk-app[data-theme="dark"] .lurk-profile-menu,
