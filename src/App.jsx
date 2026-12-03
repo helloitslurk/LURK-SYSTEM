@@ -1847,8 +1847,8 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
       <div className="ds-report-kpis" style={{padding:"15px 14px",display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:8}}>
         {[
           {label:"Sales",val:fm(totalInc),color:T.accentL},
-          {label:"Cash collected",val:fm(totalCash),color:T.text},
-          {label:"Card collected",val:fm(totalCard),color:T.text},
+          {label:"Cash",val:fm(totalCash),color:T.text},
+          {label:"Card",val:fm(totalCard),color:T.text},
           {label:"LURK+ top-ups",val:fm(topupTotalDisplay),color:T.text},
         ].map((s,i)=>(
           <div key={i} style={{background:"#E9E1CF",color:"#171914",borderRadius:11,padding:"13px 10px",border:"1px solid #F6EFDF",minWidth:0,boxShadow:"0 7px 18px rgba(0,0,0,.2)"}}>
