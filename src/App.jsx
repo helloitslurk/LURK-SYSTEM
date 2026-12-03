@@ -589,7 +589,7 @@ function POSApp({onLock}){
         </nav>
         <div className="lurk-shell-sidebar-footer"><i className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button onClick={onLock} aria-label="Lock screen">⌑</button></div>
       </aside>
-      <div style={{position:"relative"}}><div className="lurk-app" style={{background:T.bg,minHeight:view==="order"?"100dvh":"100vh",height:view==="order"?"100dvh":"auto",overflow:view==="order"?"hidden":"visible",fontFamily:"Helvetica Neue,Helvetica,Arial,sans-serif",color:T.text,width:"100%",margin:"0 auto",paddingBottom:view==="order"?0:76,boxSizing:"border-box"}}>
+      <div style={{position:"relative"}}><div className="lurk-app" style={{background:T.bg,minHeight:view==="order"?"100dvh":"100vh",height:view==="order"?"100dvh":"auto",overflow:view==="order"?"hidden":"visible",fontFamily:"Helvetica Neue,Helvetica,Arial,sans-serif",color:T.text,width:"100%",margin:"0 auto",paddingBottom:0,boxSizing:"border-box"}}>
       <div className="lurk-global-topbar">
         <div className="lurk-global-brand">LURK<span>.</span></div>
         <div className="lurk-global-actions">
@@ -1014,16 +1014,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           <div className="lurk-mobile-drawer-foot">LURK · POS SYSTEM</div>
         </aside>
       </div>}
-      {view!=="order"&&view!=="takeaway"&&(
-        <div className="lurk-bottom-nav" style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"none",background:"rgba(13,13,13,0.97)",backdropFilter:"blur(40px)",borderTop:"0.5px solid rgba(255,255,255,0.08)",display:"flex",zIndex:50}}>
-          {NAV.map(n=>(
-            <button className={"lurk-nav-button"+(view===n.k?" active":"")} aria-current={view===n.k?"page":undefined} aria-label={n.label} key={n.k} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);}} style={{flex:1,padding:"10px 0 14px",background:"transparent",border:"none",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
-              <span style={{fontSize:20,lineHeight:1,color:view===n.k?T.accent:T.textDim}}>{n.icon}</span>
-              <span style={{fontSize:10,fontWeight:view===n.k?700:400,color:view===n.k?T.accent:T.textDim}}>{n.label}</span>
-            </button>
-          ))}
-        </div>
-      )}
+}
     </div></div></div>
   );
 }
