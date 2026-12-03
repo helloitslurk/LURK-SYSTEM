@@ -1702,6 +1702,7 @@ function SalesHistoryScreen({orders,setOrders,balancesVisible,setV,printerSettin
  const completed=orders.filter(o=>!o.partialPayment&&o.status!=="cancelled");
  const revenue=completed.reduce((sum,o)=>sum+(o.revenueExcluded?0:(Number(o.total)||0)),0);
  const tableNames=[...new Set(orders.map(o=>o.table).filter(Boolean))].sort();
+ const availableDates=[...new Set(orders.map(o=>o.date).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
  function exportCsv(){
   const data=[["Order ID","Date","Table","Customer","Items","Discount","Total","Payment Method","Status"],...rows.map(o=>["#"+String(o.orderNumber||"").padStart(5,"0"),o.date,o.table||"",o.g||"",(o.items||[]).map(i=>i.name+" x"+i.qty).join(" | "),Number(o.discount)||0,Number(o.total)||0,o.pt||"",o.status==="cancelled"?"Cancelled":"Completed"])];
   const csv=data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
@@ -1724,8 +1725,8 @@ function SalesHistoryScreen({orders,setOrders,balancesVisible,setV,printerSettin
    <select value={payment} onChange={e=>setPayment(e.target.value)}><option value="all">All Payments</option><option value="cash">Cash</option><option value="card">Credit Card</option><option value="split">Split</option></select>
    <select value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All Statuses</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
    <select value={table} onChange={e=>setTable(e.target.value)}><option value="all">All Tables</option>{tableNames.map(t=><option key={t}>{t}</option>)}</select>
-   <label className="lurk-history-date-filter"><span>FROM DATE</span><input aria-label="From date" type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label>
-   <label className="lurk-history-date-filter"><span>TO DATE</span><input aria-label="To date" type="date" value={to} onChange={e=>setTo(e.target.value)}/></label>
+   <label className="lurk-history-date-filter"><span>FROM DATE</span><select aria-label="From date" value={from} onChange={e=>setFrom(e.target.value)}><option value="">Any date</option>{availableDates.map(d=><option key={d} value={d}>{d}</option>)}</select></label>
+   <label className="lurk-history-date-filter"><span>TO DATE</span><select aria-label="To date" value={to} onChange={e=>setTo(e.target.value)}><option value="">Any date</option>{availableDates.map(d=><option key={d} value={d}>{d}</option>)}</select></label>
   </div>
   <div className="lurk-history-table-wrap">
    <table className="lurk-history-table"><thead><tr><th>ORDER ID</th><th>DATE</th><th>TABLE</th><th>ITEMS</th><th>PAYMENT</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody>
