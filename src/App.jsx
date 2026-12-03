@@ -1837,13 +1837,10 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
         <div style={{fontSize:25,fontWeight:900,letterSpacing:"-1px",flex:1,color:"#18251D"}}>Revenue<div style={{fontSize:9,fontWeight:700,letterSpacing:"2.4px",color:"#66746A",marginTop:4}}>LURK / BUSINESS PERFORMANCE</div></div><button onClick={()=>setV("salesHistory")} style={{background:"#22251F",color:"#FFFFFF",border:0,borderRadius:9,padding:"10px 11px",fontSize:10,fontWeight:850,cursor:"pointer",whiteSpace:"nowrap"}}>Sales History</button><button onClick={()=>setV("customers")} style={{background:"#EDF4DF",color:"#34451C",border:"1px solid #DCE9C6",borderRadius:9,padding:"10px 11px",fontSize:10,fontWeight:850,cursor:"pointer",whiteSpace:"nowrap"}}>Customers</button><button onClick={addManualCash} style={{background:"#176B32",color:"#FFFFFF",border:"1px solid #176B32",borderRadius:9,padding:"10px 11px",fontSize:10,fontWeight:850,cursor:"pointer",whiteSpace:"nowrap"}}>＋ Add Cash</button><button onClick={exportMonthCsv} style={{background:"#E8F3E9",color:"#176B32",border:"1px solid #CFE3D1",borderRadius:9,padding:"10px 13px",fontSize:11,fontWeight:850,cursor:"pointer"}}>↓ CSV</button>
       </div>
 
-      {/* Month selector */}
-      <div style={{display:"flex",gap:7,padding:"14px 14px",overflowX:"auto",borderBottom:"1px solid #E4EAE4",background:"#FFFFFF"}}>
-        {(months.length?months:[now]).map(m=>(
-          <button key={m} onClick={()=>setSel(m)} style={{padding:"8px 15px",border:"1px solid "+(sel===m?"#A9CDAE":"#DDE5DD"),borderRadius:8,cursor:"pointer",fontSize:11,fontWeight:800,whiteSpace:"nowrap",flexShrink:0,background:sel===m?"#E8F3E9":"#F7F9F7",color:sel===m?"#176B32":"#536258",boxShadow:sel===m?"0 2px 8px rgba(24,37,29,.08)":"none"}}>
-            {ml(m)}
-          </button>
-        ))}
+      {/* Native month selector: opens the iPhone month picker */}
+      <div className="lurk-report-month-picker">
+        <label htmlFor="lurk-report-month">REPORTING PERIOD</label>
+        <input id="lurk-report-month" type="month" value={sel} min={months.length?months[months.length-1]:undefined} max={months.length?months[0]:now} onChange={e=>{if(e.target.value)setSel(e.target.value);}} aria-label="Select reporting month"/>
       </div>
 
       {/* Stat kartlar */}
