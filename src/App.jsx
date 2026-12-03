@@ -1059,7 +1059,142 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .lurk-app:has(.ref-dashboard) .ref-main{height:auto!important;min-height:100dvh!important;overflow:visible!important}
  .lurk-app:has(.ref-dashboard) .ref-content{height:auto!important;overflow:visible!important;padding:18px 14px 30px!important}
 }
-`}</style>
+`}
+        /* Reports: match the unified LURK dark card language */
+        .lurk-app[data-theme="dark"] .ds-sales-report{
+          background:#101512!important;color:#E8F0E8!important;min-height:100dvh!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child{
+          background:#17231B!important;border-color:#304637!important;color:#E8F0E8!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>div{
+          color:#E8F0E8!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>div>div{
+          color:#A7B7A9!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>button{
+          background:#203126!important;color:#DFEAE0!important;border:1px solid #3A5140!important;
+          box-shadow:none!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>button:nth-of-type(3){
+          background:#258E3D!important;color:#FFFFFF!important;border-color:#258E3D!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>button:first-of-type{
+          background:transparent!important;color:#AFC1B2!important;border:0!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:nth-child(2){
+          background:#17231B!important;border-color:#304637!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:nth-child(2)>button{
+          background:#203126!important;color:#C6D5C8!important;border-color:#3A5140!important;box-shadow:none!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:nth-child(2)>button[style*="rgb(232, 243, 233)"],
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:nth-child(2)>button[style*="#E8F3E9"]{
+          background:#24432D!important;color:#9BE0A9!important;border-color:#477451!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div{
+          background:#17231B!important;color:#E8F0E8!important;border:1px solid #304637!important;
+          box-shadow:none!important;border-radius:13px!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div>div:first-child{
+          color:#A7B7A9!important;letter-spacing:1.1px!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div>div:nth-child(2){
+          color:#E8F0E8!important;font-weight:800!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-report-kpis>div>div:last-child{
+          color:#91A293!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:last-child{
+          background:#101512!important;color:#E8F0E8!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report>div:last-child>div:first-child{
+          color:#A7B7A9!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-card{
+          background:#17231B!important;border:1px solid #304637!important;
+          box-shadow:none!important;border-radius:14px!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-summary{
+          background:#17231B!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-date{
+          color:#E8F0E8!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-meta{
+          color:#A7B7A9!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-amount{
+          color:#75D18A!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-chevron{
+          color:#849B89!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-card>div:not(:first-child){
+          background:#1B2A20!important;border-color:#304637!important;color:#E5EEE6!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-card button{
+          background:#203126!important;color:#DCE9DE!important;border-color:#3A5140!important;
+        }
+        .lurk-app[data-theme="dark"] .ds-sales-report .lurk-report-day-card button[style*="fff2f1"]{
+          background:#452724!important;color:#FFB9B2!important;border-color:#70413C!important;
+        }
+
+        /* Sales history: same panels, controls, table rows and detail modal */
+        .lurk-app[data-theme="dark"] .lurk-sales-history{
+          background:#101512!important;color:#E8F0E8!important;min-height:100dvh!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .ds-page-head h1,
+        .lurk-app[data-theme="dark"] .lurk-sales-history .ds-page-head .ds-eyebrow{
+          color:#E8F0E8!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .ds-button{
+          background:#203126!important;color:#DFEAE0!important;border-color:#3A5140!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .ds-primary-button{
+          background:#258E3D!important;color:#FFFFFF!important;border-color:#258E3D!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-kpi-card{
+          background:#17231B!important;color:#E8F0E8!important;border:1px solid #304637!important;box-shadow:none!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-kpi-card span,
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-kpi-card small{color:#A7B7A9!important}
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-kpi-card strong{color:#E8F0E8!important}
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-filters input,
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-filters select{
+          background:#101A13!important;color:#E8F0E8!important;border:1px solid #3A5140!important;color-scheme:dark;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-table-wrap{
+          background:#17231B!important;border:1px solid #304637!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-table{background:#17231B!important;color:#E8F0E8!important}
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-table th{
+          background:#203126!important;color:#AFC1B2!important;border-color:#304637!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-table td{
+          background:#17231B!important;color:#E5EEE6!important;border-color:#2B3C30!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-table tr:hover td{background:#1D2D22!important}
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-table-empty{color:#A7B7A9!important}
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-detail{
+          background:#17231B!important;color:#E8F0E8!important;border:1px solid #304637!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-detail-lines>div,
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-detail-total{
+          border-color:#304637!important;color:#E8F0E8!important;
+        }
+        .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-modal-cancel{
+          background:#203126!important;color:#DCE9DE!important;border-color:#3A5140!important;
+        }
+        @media(max-width:700px){
+          .lurk-app[data-theme="dark"] .ds-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+          .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+          .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+          .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-filters>*{min-width:0!important;width:100%!important}
+        }
+
+</style>
       {view!=="order"&&view!=="takeaway"&&<aside className="lurk-shell-sidebar" aria-label="Ana navigasyon">
         <div className="lurk-shell-brand"><img src="/lurk-logo.svg" alt="LURK"/><span>POS</span></div>
         <div className="lurk-shell-section-label">WORKSPACE</div>
