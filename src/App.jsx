@@ -618,6 +618,19 @@ function POSApp({onLock}){
       <style>{`        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         
 
+
+        /* Shared dark surfaces across every LURK screen */
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="card"],
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="panel"],
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="table-wrap"],
+        .lurk-app[data-theme="dark"] .lurk-screen [class*="list-wrap"]{background:#17231B!important;border:1px solid #304637!important;color:#E8F0E8!important;box-shadow:none!important}
+        .lurk-app[data-theme="dark"] .lurk-screen table{background:#17231B!important;color:#E8F0E8!important}
+        .lurk-app[data-theme="dark"] .lurk-screen thead,.lurk-app[data-theme="dark"] .lurk-screen th{background:#203126!important;color:#AFC1B2!important}
+        .lurk-app[data-theme="dark"] .lurk-screen td{background:#17231B!important;color:#E5EEE6!important;border-color:#2B3C30!important}
+        .lurk-app[data-theme="dark"] .lurk-screen input:not([type="checkbox"]):not([type="radio"]),.lurk-app[data-theme="dark"] .lurk-screen select,.lurk-app[data-theme="dark"] .lurk-screen textarea{background:#101A13!important;color:#E8F0E8!important;border:1px solid #3A5140!important;color-scheme:dark}
+        .lurk-app[data-theme="dark"] .lurk-screen input::placeholder,.lurk-app[data-theme="dark"] .lurk-screen textarea::placeholder{color:#8FA092!important}
+        .lurk-app[data-theme="dark"] .lurk-screen [style*="background: rgb(255, 255, 255)"],.lurk-app[data-theme="dark"] .lurk-screen [style*="background-color: rgb(255, 255, 255)"],.lurk-app[data-theme="dark"] .lurk-screen [style*="background: #fff"],.lurk-app[data-theme="dark"] .lurk-screen [style*="background:#fff"]{background:#17231B!important;color:#E8F0E8!important;border-color:#304637!important}
+
         /* Global page canvas: prevent the browser's default white overscroll/footer */
         html,body,#root{min-height:100%;background:#F7F8F6}
         .lurk-app[data-theme="dark"]{background:#101512!important;min-height:100dvh!important;color-scheme:dark}
