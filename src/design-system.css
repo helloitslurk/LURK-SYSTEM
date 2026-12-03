@@ -4784,3 +4784,33 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-app[data-theme="dark"] .lurk-table-actions-popover button:hover{background:#293d2e!important}
 .lurk-app[data-theme="dark"] .lurk-table-actions-popover button.danger{color:#ff8b83!important}
 .lurk-app[data-theme="dark"] .lurk-table-actions-popover button.danger:hover{background:#422624!important}
+
+/* Order screen: match established LURK dark card language throughout. */
+.lurk-app[data-theme="dark"] .lurk-order-screen{background:#111a14!important;color:#e8f0e9!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen>div:nth-child(2),
+.lurk-app[data-theme="dark"] .lurk-order-screen>div:nth-child(2)>div:first-child,
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-menu,
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-catalog{background:#111a14!important;color:#e8f0e9!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-line{background:#1a2920!important;border:1px solid #34483a!important;border-radius:15px!important;padding:15px!important;margin:0 0 10px!important;color:#e8f0e9!important;box-shadow:none!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-name{color:#edf4ee!important;font-weight:650!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-meta,
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-qty,
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-price span{color:#aebdb1!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-price strong{color:#b8e35b!important;font-weight:750!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-more{background:#24362b!important;border:1px solid #405347!important;color:#e8f0e9!important;border-radius:11px!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-popover{background:#1a2920!important;border:1px solid #405347!important;border-radius:13px!important;box-shadow:0 12px 30px rgba(0,0,0,.4)!important;overflow:hidden!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-popover button{background:transparent!important;color:#e8f0e9!important;border:0!important;border-bottom:1px solid #34483a!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-footer{background:#17231b!important;border-top:1px solid #34483a!important;box-shadow:0 -8px 24px rgba(0,0,0,.2)!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-footer>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-footer>div:last-child button{width:100%!important;min-width:0!important;min-height:48px!important;border-radius:13px!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-header{background:#1a2920!important;border-bottom:1px solid #34483a!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-categories{background:#17231b!important;border-right:1px solid #34483a!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-categories button{color:#aebdb1!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-search{background:#1a2920!important;border:1px solid #405347!important;color:#edf4ee!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-product-button{background:#1a2920!important;border:1px solid #34483a!important;color:#edf4ee!important;box-shadow:none!important;border-radius:14px!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-product-button :where(div,span,strong){color:#e8f0e9!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .ds-product-button strong{color:#b8e35b!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-table-actions-popover{background:#1a2920!important;border:1px solid #405347!important;border-radius:13px!important;box-shadow:0 12px 30px rgba(0,0,0,.4)!important}
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-table-actions-popover button,
+.lurk-app[data-theme="dark"] .lurk-order-screen .lurk-order-line-popover button{color:#e8f0e9!important}
+@media(max-width:700px){.lurk-app[data-theme="dark"] .lurk-order-screen>div:nth-child(2)>div:first-child{padding:10px!important}.lurk-app[data-theme="dark"] .lurk-order-screen .ds-order-line{padding:13px!important;margin-bottom:9px!important}}
