@@ -1725,8 +1725,8 @@ function SalesHistoryScreen({orders,setOrders,balancesVisible,setV,printerSettin
    <select value={payment} onChange={e=>setPayment(e.target.value)}><option value="all">All Payments</option><option value="cash">Cash</option><option value="card">Credit Card</option><option value="split">Split</option></select>
    <select value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All Statuses</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
    <select value={table} onChange={e=>setTable(e.target.value)}><option value="all">All Tables</option>{tableNames.map(t=><option key={t}>{t}</option>)}</select>
-   <input aria-label="From date" type="date" value={from} onChange={e=>setFrom(e.target.value)}/>
-   <input aria-label="To date" type="date" value={to} onChange={e=>setTo(e.target.value)}/>
+   <label className="lurk-history-date-filter"><span>FROM DATE</span><input aria-label="From date" type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label>
+   <label className="lurk-history-date-filter"><span>TO DATE</span><input aria-label="To date" type="date" value={to} onChange={e=>setTo(e.target.value)}/></label>
   </div>
   <div className="lurk-history-table-wrap">
    <table className="lurk-history-table"><thead><tr><th>ORDER ID</th><th>DATE</th><th>TABLE</th><th>ITEMS</th><th>PAYMENT</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody>
