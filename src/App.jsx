@@ -1059,7 +1059,6 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .lurk-app:has(.ref-dashboard) .ref-main{height:auto!important;min-height:100dvh!important;overflow:visible!important}
  .lurk-app:has(.ref-dashboard) .ref-content{height:auto!important;overflow:visible!important;padding:18px 14px 30px!important}
 }
-`}
         /* Reports: match the unified LURK dark card language */
         .lurk-app[data-theme="dark"] .ds-sales-report{
           background:#101512!important;color:#E8F0E8!important;min-height:100dvh!important;
@@ -1194,6 +1193,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-history-filters>*{min-width:0!important;width:100%!important}
         }
 
+`}
 </style>
       {view!=="order"&&view!=="takeaway"&&<aside className="lurk-shell-sidebar" aria-label="Ana navigasyon">
         <div className="lurk-shell-brand"><img src="/lurk-logo.svg" alt="LURK"/><span>POS</span></div>
