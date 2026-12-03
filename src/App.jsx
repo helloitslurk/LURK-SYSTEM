@@ -1716,9 +1716,8 @@ function SalesHistoryScreen({orders,setOrders,balancesVisible,setV,printerSettin
  return <div className="lurk-screen lurk-sales-history">
   <header className="ds-page-head"><div><div className="ds-eyebrow">LURK / SALES</div><h1>Sales History</h1></div><button className="ds-button ds-primary-button" onClick={exportCsv}>↓ Export CSV</button></header>
   <div className="lurk-history-kpis">
-   <div className="lurk-kpi-card lurk-kpi-primary"><span>Total Orders</span><strong>{completed.length.toLocaleString("en-US")}</strong><small>Completed orders</small></div>
-   <div className="lurk-kpi-card lurk-kpi-primary"><span>Total Revenue</span><strong>{money(revenue)}</strong><small>Cancelled orders excluded</small></div>
-   <div className="lurk-kpi-card"><span>Cancelled</span><strong>{orders.filter(o=>!o.partialPayment&&o.status==="cancelled").length}</strong><small>Order records retained</small></div>
+   <div className="lurk-kpi-card lurk-kpi-primary"><span>Total Orders</span><strong>{completed.length.toLocaleString("en-US")}</strong></div>
+   <div className="lurk-kpi-card lurk-kpi-primary"><span>Total Revenue</span><strong>{money(revenue)}</strong></div>
   </div>
   <div className="lurk-history-filters">
    <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Order ID"/>
