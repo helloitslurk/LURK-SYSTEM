@@ -4685,3 +4685,25 @@ html,body,#root{
     width:34px!important;min-width:34px!important;height:36px!important;
   }
 }
+
+
+/* Remove the single large frame surrounding the entire Tables grid. */
+html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-wrap{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important;max-width:100%!important;
+  padding:0!important;margin:0!important;
+  background:transparent!important;
+  border:0!important;outline:0!important;
+  border-radius:0!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-head{
+  display:none!important;
+}
+html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row{
+  border:1px solid #34483a!important;
+  border-radius:14px!important;
+  margin:0!important;
+}
