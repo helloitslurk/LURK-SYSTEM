@@ -4262,3 +4262,48 @@ html,body,#root{
   filter:invert(1) brightness(1.4)!important;
   opacity:.9!important;
 }
+
+
+/* Compact two-card Sales History summary, including mobile */
+.lurk-sales-history .lurk-history-kpis{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:0 0 12px!important;
+}
+.lurk-sales-history .lurk-history-kpis .lurk-kpi-card{
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:9px 12px!important;
+  border-radius:11px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  background:#17241B!important;
+  border:1px solid #3A5140!important;
+  box-shadow:none!important;
+}
+.lurk-sales-history .lurk-history-kpis .lurk-kpi-card>span{
+  font-size:9px!important;
+  line-height:1.2!important;
+  letter-spacing:.055em!important;
+  color:#AFC1B2!important;
+  white-space:nowrap!important;
+}
+.lurk-sales-history .lurk-history-kpis .lurk-kpi-card>strong{
+  font-size:clamp(14px,3.4vw,19px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.35px!important;
+  color:#B8F2C3!important;
+  white-space:nowrap!important;
+}
+.lurk-sales-history .lurk-history-kpis .lurk-kpi-card>small{display:none!important}
+@media(max-width:999px){
+  .lurk-sales-history .lurk-history-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .lurk-sales-history .lurk-history-kpis .lurk-kpi-card{padding:8px 10px!important}
+  .lurk-sales-history .lurk-history-kpis .lurk-kpi-card>span{font-size:8px!important}
+  .lurk-sales-history .lurk-history-kpis .lurk-kpi-card>strong{font-size:14px!important}
+}
