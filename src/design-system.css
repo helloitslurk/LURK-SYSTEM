@@ -4542,3 +4542,7 @@ html,body,#root{
     white-space:normal!important;
   }
 }
+
+/* Dashboard header uses the existing LURK brand asset. */
+.lurk-dashboard-logo{display:block;width:154px;max-width:42vw;height:auto;object-fit:contain}
+.lurk-app[data-theme="dark"] .lurk-dashboard-logo{filter:brightness(0) invert(1)}
