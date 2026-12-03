@@ -244,6 +244,7 @@ function POSApp({onLock}){
   const paymentInProgress=useRef(false);
   const[view,setV]=useState("home");
   const[sidebarCollapsed,setSidebarCollapsed]=useState(false);
+  const[mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const[balancesVisible,setBalancesVisible]=useState(()=>{try{return localStorage.getItem("lurk_amounts_visible")!=="false";}catch(e){return true;}});
   const[notifications,setNotifications]=useState(()=>{try{return JSON.parse(localStorage.getItem("lurk_notifications")||"[]");}catch(e){return [];}});
   const[notificationsOpen,setNotificationsOpen]=useState(false);
@@ -966,6 +967,38 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {view==="customers"&&<CustomersScreen orders={orders} customers={customers} setCustomers={setCustomers} setV={setV} msg={msg} balancesVisible={balancesVisible}/>}
       {view==="menu"&&<MenuScreen menu={menu} setMenu={setMenu} setV={setV}/>}
       {view==="settings"&&<SettingsScreen setV={setV} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible} printerSettings={printerSettings} setPrinterSettings={setPrinterSettings} tables={tables} orders={orders} logs={logs} customers={customers} creditEntries={creditEntries} menu={menu} day={day} personalDebts={personalDebts} setPersonalDebts={setPersonalDebts} setTables={setTbl} setOrders={setOrd} setLogs={setLogs} setCustomers={setCustomers} setCreditEntries={setCreditEntries} setMenu={setMenu} setDay={setDay}/>}
+      <style>{`
+        @media(max-width:999px){
+          .lurk-bottom-nav{display:none!important}
+          .lurk-screen:not(.ref-dashboard){padding-bottom:24px!important;min-height:100dvh!important}
+          .lurk-tables-screen,.lurk-reports-screen,.lurk-customers-screen,.lurk-menu-screen,.lurk-settings-screen,.personal-finance{padding-bottom:24px!important}
+        }
+        .lurk-mobile-menu-trigger{display:none}
+        @media(max-width:999px){
+          .lurk-mobile-menu-trigger{display:flex;position:fixed;z-index:120;left:14px;top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #dce5dc;border-radius:14px;background:rgba(255,255,255,.96);color:#18251d;box-shadow:0 4px 16px rgba(24,37,29,.10);font-size:22px;cursor:pointer;backdrop-filter:blur(18px)}
+          .lurk-mobile-drawer-backdrop{position:fixed;inset:0;z-index:130;background:rgba(18,28,21,.36);backdrop-filter:blur(3px)}
+          .lurk-mobile-drawer{position:absolute;inset:0 auto 0 0;width:min(82vw,320px);padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 20px);box-sizing:border-box;background:#fff;color:#18251d;box-shadow:18px 0 50px rgba(15,35,20,.18);display:flex;flex-direction:column;overflow-y:auto;animation:lurkDrawerIn .2s ease-out}
+          .lurk-mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 24px;border-bottom:1px solid #e5ebe5;margin-bottom:18px}
+          .lurk-mobile-drawer-head img{width:112px;height:auto}
+          .lurk-mobile-drawer-head button{width:36px;height:36px;border:1px solid #e0e7e0;border-radius:11px;background:#f7f9f6;color:#425047;font-size:20px}
+          .lurk-mobile-drawer-label{padding:0 10px 10px;color:#89958b;font-size:10px;font-weight:800;letter-spacing:1.4px}
+          .lurk-mobile-drawer nav{display:flex;flex-direction:column;gap:6px}
+          .lurk-mobile-drawer nav button{display:flex;align-items:center;gap:13px;width:100%;min-height:50px;padding:0 13px;border:0;border-radius:13px;background:transparent;color:#526056;text-align:left;font:600 14px Manrope,Inter,sans-serif}
+          .lurk-mobile-drawer nav button.active{background:#eaf4eb;color:#176b32;font-weight:800}
+          .lurk-mobile-drawer nav button span:first-child{width:24px;text-align:center;font-size:19px}
+          .lurk-mobile-drawer-foot{margin-top:auto;padding:18px 10px 0;color:#8a968c;font-size:10px;letter-spacing:1px}
+          @keyframes lurkDrawerIn{from{transform:translateX(-18px);opacity:.7}to{transform:translateX(0);opacity:1}}
+        }
+      `}</style>
+      <button className="lurk-mobile-menu-trigger" aria-label="Menüyü aç" onClick={()=>setMobileMenuOpen(true)}>☰</button>
+      {mobileMenuOpen&&<div className="lurk-mobile-drawer-backdrop" onClick={()=>setMobileMenuOpen(false)}>
+        <aside className="lurk-mobile-drawer" aria-label="LURK POS menüsü" onClick={e=>e.stopPropagation()}>
+          <div className="lurk-mobile-drawer-head"><img src="/lurk-logo.svg" alt="LURK."/><button aria-label="Menüyü kapat" onClick={()=>setMobileMenuOpen(false)}>×</button></div>
+          <div className="lurk-mobile-drawer-label">MENÜ</div>
+          <nav>{NAV.map(n=><button key={n.k} className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);setMobileMenuOpen(false);}}><span>{n.icon}</span><span>{n.label}</span></button>)}</nav>
+          <div className="lurk-mobile-drawer-foot">LURK · POS SYSTEM</div>
+        </aside>
+      </div>}
       {view!=="order"&&view!=="takeaway"&&(
         <div className="lurk-bottom-nav" style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"none",background:"rgba(13,13,13,0.97)",backdropFilter:"blur(40px)",borderTop:"0.5px solid rgba(255,255,255,0.08)",display:"flex",zIndex:50}}>
           {NAV.map(n=>(
