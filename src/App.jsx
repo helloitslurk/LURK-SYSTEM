@@ -196,7 +196,7 @@ export default function App(){
     return()=>{active=false;};
   },[customerToken]);
   if(customerToken)return <LurkPlusPortal token={customerToken}/>;
-  if(auth==="checking")return <div style={{minHeight:"100vh",background:"#090B0A",color:"#A0A0A0",display:"grid",placeItems:"center",fontFamily:"sans-serif"}}>LURK POS kontrol ediliyor…</div>;
+  if(auth==="checking")return <div style={{minHeight:"100vh",background:"#F6F8F5",color:"#59685E",display:"grid",placeItems:"center",fontFamily:"Manrope, sans-serif",fontWeight:600}}>LURK POS kontrol ediliyor…</div>;
   if(auth==="locked")return <POSLogin onLogin={()=>setAuth("open")}/>;
   return <POSApp onLock={()=>{try{localStorage.removeItem("lurk_pos_session");sessionStorage.removeItem("lurk_pos_session");}catch(e){}setAuth("locked");}}/>;
 }
@@ -222,18 +222,19 @@ function POSLogin({onLogin}){
     }catch(e){setError(e.message||"Connection error. Please try again.");}
     finally{setBusy(false);}
   }
-  return <div style={{minHeight:"100vh",background:"#090B0A",display:"flex",alignItems:"center",justifyContent:"center",padding:24,fontFamily:"sans-serif",color:"#F5F5F5",position:"relative"}}>
-        <form onSubmit={submit} style={{width:"100%",maxWidth:340,background:"#151916",border:"1px solid rgba(255,255,255,.1)",borderRadius:20,padding:26,boxSizing:"border-box",textAlign:"center"}}>
-      <img src="/lurk-logo.svg" alt="LURK." style={{display:"block",width:230,maxWidth:"72vw",height:"auto",margin:"0 auto 18px"}} />
-      <div style={{fontSize:11,letterSpacing:3,color:"#34C759",marginTop:0,marginBottom:28}}>POS SYSTEM</div>
-      <div style={{fontSize:14,color:"#A0A0A0",marginBottom:12}}>Enter your PIN to continue.</div>
-      <input type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e=>setPin(e.target.value)} placeholder="••••••" maxLength={32} autoFocus style={{width:"100%",boxSizing:"border-box",padding:15,borderRadius:11,border:"1px solid rgba(255,255,255,.15)",background:"#090B0A",color:"#fff",fontSize:22,letterSpacing:8,textAlign:"center",outline:"none"}}/>
-      {error&&<div role="alert" style={{fontSize:12,color:"#FF453A",marginTop:12}}>{error}</div>}
-      <button type="submit" disabled={busy||pin.length<6} style={{width:"100%",padding:14,marginTop:18,border:0,borderRadius:11,background:"#34C759",color:"#071009",fontWeight:800,fontSize:14,cursor:"pointer",opacity:busy||pin.length<6?.55:1}}>{busy?"Checking…":"Sign In"}</button>
+  return <div style={{minHeight:"100vh",background:"#F6F8F5",display:"flex",alignItems:"center",justifyContent:"center",padding:24,fontFamily:"Manrope, Inter, sans-serif",color:"#18251D",boxSizing:"border-box"}}>
+    <form onSubmit={submit} style={{width:"100%",maxWidth:390,background:"#FFFFFF",border:"1px solid #DDE5DD",borderRadius:24,padding:"38px 30px 30px",boxSizing:"border-box",textAlign:"center",boxShadow:"0 12px 36px rgba(24,37,29,.07)"}}>
+      <img src="/lurk-logo.svg" alt="LURK." style={{display:"block",width:205,maxWidth:"72vw",height:"auto",margin:"0 auto 15px"}} />
+      <div style={{fontSize:10,fontWeight:800,letterSpacing:3,color:"#258E3D",marginBottom:34}}>POINT OF SALE</div>
+      <div style={{fontSize:15,fontWeight:650,color:"#18251D",marginBottom:7}}>Welcome back.</div>
+      <div style={{fontSize:13,color:"#68766C",marginBottom:22}}>Enter your PIN to access LURK POS.</div>
+      <input type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e=>setPin(e.target.value)} placeholder="••••••" maxLength={32} autoFocus style={{width:"100%",boxSizing:"border-box",padding:"16px 14px",borderRadius:14,border:"1px solid #C7D2C8",background:"#F6F8F5",color:"#18251D",fontSize:22,letterSpacing:9,textAlign:"center",outline:"none"}}/>
+      {error&&<div role="alert" style={{fontSize:12,color:"#D94841",marginTop:12}}>{error}</div>}
+      <button type="submit" disabled={busy||pin.length<6} style={{width:"100%",padding:16,marginTop:18,border:0,borderRadius:14,background:"#258E3D",color:"#FFFFFF",fontWeight:800,fontSize:14,cursor:"pointer",opacity:busy||pin.length<6?.55:1,boxShadow:"0 5px 13px rgba(37,142,61,.16)"}}>{busy?"Checking…":"Sign In"}</button>
+      <div style={{fontSize:10,color:"#929C94",marginTop:22,letterSpacing:1.2}}>LURK · POS SYSTEM</div>
     </form>
   </div>;
 }
-
 function POSApp({onLock}){
   const[ok,setOk]=useState(false);
   const[loadError,setLoadError]=useState(false);
