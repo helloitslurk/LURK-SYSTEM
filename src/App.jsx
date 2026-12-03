@@ -235,6 +235,20 @@ function POSLogin({onLogin}){
     </form>
   </div>;
 }
+function LurkNavIcon({name,size=20}){
+  const common={width:size,height:size,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true};
+  const paths={
+    home:<><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></>,
+    reports:<><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h8"/></>,
+    expenses:<><path d="M4 6h16v14H4z"/><path d="M8 3v6M16 3v6M4 10h16"/><path d="m8 15 2 2 5-5"/></>,
+    tables:<><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></>,
+    takeaway:<><path d="M4 8h16l-1.5 12h-13z"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M9 13h6"/></>,
+    lurkPlus:<><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></>,
+    achievements:<><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/></>
+  };
+  return <svg {...common}>{paths[name]||paths.home}</svg>;
+}
+
 function POSApp({onLock}){
   const[ok,setOk]=useState(false);
   const[loadError,setLoadError]=useState(false);
@@ -571,7 +585,7 @@ function POSApp({onLock}){
         </div>
         <div className="lurk-shell-section-label">{sidebarCollapsed?"MENU":"WORKSPACE"}</div>
         <nav className="lurk-shell-nav">
-          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"reports",label:"Reports",icon:"▤"},{k:"tables",label:"Tables",icon:"▦"},{k:"lurkPlus",label:"LURK+",icon:"✳"},{k:"achievements",label:"Achievements",icon:"🏅"}].map(n=><button key={n.k} className={view===n.k?"active":""} onClick={()=>setV(n.k)} aria-current={view===n.k?"page":undefined} title={sidebarCollapsed?n.label:undefined}><span className="lurk-shell-nav-icon">{n.icon}</span><span className="lurk-shell-nav-label">{n.label}</span>{view===n.k&&<i/>}</button>)}
+          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"reports",label:"Reports",icon:"▤"},{k:"tables",label:"Tables",icon:"▦"},{k:"lurkPlus",label:"LURK+",icon:"✳"},{k:"achievements",label:"Achievements",icon:"🏅"}].map(n=><button key={n.k} className={view===n.k?"active":""} onClick={()=>setV(n.k)} aria-current={view===n.k?"page":undefined} title={sidebarCollapsed?n.label:undefined}><span className="lurk-shell-nav-icon"><LurkNavIcon name={n.k} size={19}/></span><span className="lurk-shell-nav-label">{n.label}</span>{view===n.k&&<i/>}</button>)}
         </nav>
         <div className="lurk-shell-sidebar-footer"><i className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button onClick={onLock} aria-label="Lock screen">⌑</button></div>
       </aside>
@@ -969,6 +983,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {view==="settings"&&<SettingsScreen setV={setV} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible} printerSettings={printerSettings} setPrinterSettings={setPrinterSettings} tables={tables} orders={orders} logs={logs} customers={customers} creditEntries={creditEntries} menu={menu} day={day} personalDebts={personalDebts} setPersonalDebts={setPersonalDebts} setTables={setTbl} setOrders={setOrd} setLogs={setLogs} setCustomers={setCustomers} setCreditEntries={setCreditEntries} setMenu={setMenu} setDay={setDay}/>}
       <style>{`
         @media(max-width:999px){
+          .lurk-app{padding-bottom:0!important}
           .lurk-bottom-nav{display:none!important}
           .lurk-screen:not(.ref-dashboard){padding-bottom:24px!important;min-height:100dvh!important}
           .lurk-tables-screen,.lurk-reports-screen,.lurk-customers-screen,.lurk-menu-screen,.lurk-settings-screen,.personal-finance{padding-bottom:24px!important}
@@ -995,7 +1010,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         <aside className="lurk-mobile-drawer" aria-label="LURK POS menüsü" onClick={e=>e.stopPropagation()}>
           <div className="lurk-mobile-drawer-head"><img src="/lurk-logo.svg" alt="LURK."/><button aria-label="Menüyü kapat" onClick={()=>setMobileMenuOpen(false)}>×</button></div>
           <div className="lurk-mobile-drawer-label">MENÜ</div>
-          <nav>{NAV.map(n=><button key={n.k} className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);setMobileMenuOpen(false);}}><span>{n.icon}</span><span>{n.label}</span></button>)}</nav>
+          <nav>{NAV.map(n=><button key={n.k} className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);setMobileMenuOpen(false);}}><span><LurkNavIcon name={n.k} size={20}/></span><span>{n.label}</span></button>)}</nav>
           <div className="lurk-mobile-drawer-foot">LURK · POS SYSTEM</div>
         </aside>
       </div>}
