@@ -411,6 +411,7 @@ function POSApp({onLock}){
   function msg(m){setToast(m);setTimeout(()=>setToast(null),2500);}
 
   function openDay(){const d={oa:new Date().toISOString(),date:tod()};setDay(d);try{localStorage.setItem("lurk_day_state",JSON.stringify(d));}catch(e){}persistDirect("lurk_d",d);}
+  function toggleDay(){const action=day?"kapatmak":"başlatmak";if(!window.confirm("Günü "+action+" istiyor musunuz?"))return;if(day)closeDay();else openDay();}
   function closeDay(){
     if(!day)return;
     const closed=orders.filter(o=>o.date===tod()&&!o.partialPayment);
@@ -1275,14 +1276,14 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  orders.filter(o=>String(o.date||"").slice(0,7)===monthKey&&!o.partialPayment&&o.status!=="cancelled").forEach(o=>(o.items||[]).forEach(item=>{const name=String(item.name||"").trim();const qty=Math.max(0,Number(item.qty)||0);if(!name||!qty)return;const key=name.toLocaleLowerCase("tr-TR");const current=productTotals.get(key)||{name,qty:0};current.qty+=qty;productTotals.set(key,current);}));
  const topProducts=[...productTotals.values()].sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name,"tr")).slice(0,10);
  return <div className="lurk-screen lurk-home-screen ds-home lurk-dashboard-v2">
-  <div className="lurk-dashboard-heading"><div><span className="lurk-eyebrow">LURK COFFEE</span><h1>Dashboard</h1></div><span className={"lurk-open-status "+(day?"is-open":"")}>{day?"Business Open":"Business Closed"}</span></div>
+  <div className="lurk-dashboard-heading"><div><span className="lurk-eyebrow">LURK COFFEE</span><h1>Dashboard</h1></div><button type="button" className={"lurk-open-status lurk-day-toggle "+(day?"is-open":"")} onClick={toggleDay} aria-label={day?"Close business day":"Open business day"}>{day?"Business Open · Close Day":"Business Closed · Open Day"}</button></div>
   <section className="lurk-kpi-grid">
    <article className="lurk-kpi-card lurk-kpi-primary"><span>Today's Revenue</span><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders</small></article>
    <article className="lurk-kpi-card pf-kpi-card"><span>Orders</span><strong>{todayOrders.length}</strong><small>Today</small></article>
    <article className="lurk-kpi-card"><span>Average Order Value</span><strong>{money(avgOrder)}</strong><small>Today</small></article>
   </section>
   <section className="lurk-dashboard-lower">
-   <div className="lurk-day-action" style={{marginTop:0,borderTop:0,paddingTop:0,justifyContent:"flex-end"}}><button onClick={day?closeDay:openDay}>{day?"Close Day":"Open Day"}</button></div>
+   
    <article className="lurk-chart-card" style={{gridColumn:"1 / -1"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:12}}><div><div style={{display:"flex",alignItems:"center",gap:9,flexWrap:"wrap"}}><h2 style={{margin:0}}>TOP 10 BEST-SELLING PRODUCTS</h2><span style={{display:"inline-flex",alignItems:"center",padding:"6px 9px",border:"1px solid #e3edcf",borderRadius:999,background:"#f3f8e9",color:"#70952c",fontSize:8,letterSpacing:".1em",fontWeight:900,whiteSpace:"nowrap"}}>{clock.toLocaleDateString("en-US",{month:"long"}).toUpperCase()} BEST SELLERS</span></div><small style={{color:"#7c887f",fontSize:10}}>{clock.toLocaleDateString("en-US",{month:"long"})} · Live sales count</small></div><span style={{fontSize:9,fontWeight:800,color:"#168d35",background:"#e8f5e9",borderRadius:20,padding:"6px 9px"}}>LIVE</span></div>{topProducts.length?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:"0 18px"}}>{topProducts.map((p,i)=><div key={p.name} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderTop:"1px solid #edf0ec",minWidth:0}}><span style={{width:25,height:25,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:i<3?"#e5f3e6":"#f1f4f1",color:i<3?"#168d35":"#68756b",fontSize:10,fontWeight:900}}>{i+1}</span><span style={{fontSize:12,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span><b style={{fontSize:12,color:"#168d35",whiteSpace:"nowrap"}}>{p.qty} pcs</b></div>)}</div>:<div style={{padding:"18px 0",fontSize:12,color:"#7c887f"}}>No completed sales this month yet.</div>}</article>
   </section>
  </div>;
