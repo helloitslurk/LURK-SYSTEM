@@ -4836,3 +4836,24 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-app[data-theme="dark"] .ds-lurk-plus>div:nth-child(2)>div:has(>div:first-child)>div:first-child>div:first-child{color:#f0f5f0!important}
 .lurk-app[data-theme="dark"] .ds-lurk-plus>div:nth-child(2)>div:has(>div:first-child)>div:nth-child(2){background:#17271d!important;border-color:#34483a!important}
 .lurk-app[data-theme="dark"] .ds-lurk-plus>div:nth-child(2)>div:has(>div:first-child)>div:nth-child(2) :where(div,span){color:#dce7de!important}
+
+
+/* Dashboard: remove empty grid rows above Top 10 Best-Selling Products. */
+@media(min-width:1000px){
+  .lurk-dashboard-v2>.lurk-dashboard-lower{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto!important;
+    align-items:start!important;
+    gap:0!important;
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+  .lurk-dashboard-v2>.lurk-dashboard-lower>.lurk-chart-card:last-child{
+    grid-column:1!important;
+    grid-row:1!important;
+    align-self:start!important;
+    margin-top:0!important;
+    width:100%!important;
+  }
+}
