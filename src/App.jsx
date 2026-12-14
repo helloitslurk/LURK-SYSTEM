@@ -318,7 +318,7 @@ function POSApp({onLock}){
       }
       pendingSaves.count=Math.max(0,pendingSaves.count-1);
       if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
-    },800);
+    },saveDelay);
   }
 
   async function persistDirect(k,v){
