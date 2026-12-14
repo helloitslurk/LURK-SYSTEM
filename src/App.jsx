@@ -2280,7 +2280,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
     if(ao!==null)return -1;if(bo!==null)return 1;
     return remaining(a)-remaining(b);
   });
-  return <div className="lurk-screen personal-finance pf-redesign" style={{paddingBottom:24}}>
+  return <div className="lurk-screen personal-finance pf-redesign pf-v2" style={{paddingBottom:24}}>
     <div className="pf-personal-header pf-personal-header-compact">
       <div className="pf-personal-header-top">
         <button onClick={()=>{setUnlocked(false);setV("home");}} className="pf-personal-back">←</button>
@@ -2288,14 +2288,62 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         <button onClick={()=>{setUnlocked(false);setV("home");}} className="pf-personal-lock">Lock</button>
       </div>
     </div>
+    <style>{`
+      .pf-v2{max-width:1480px;margin:0 auto}
+      .pf-v2 .pf-v2-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px 18px}
+      .pf-v2 .pf-v2-kicker{font-size:11px;letter-spacing:.13em;color:#9bad9f;font-weight:700}
+      .pf-v2 .pf-v2-title{font-size:clamp(24px,3vw,34px);font-weight:750;letter-spacing:-.04em;margin:5px 0}
+      .pf-v2 .pf-v2-subtitle{font-size:13px;color:#9eada2}
+      .pf-v2 .pf-v2-add{border:0;border-radius:12px;padding:12px 17px;background:#b8d9a9;color:#14251b;font-weight:750;cursor:pointer}
+      .pf-v2 .pf-v2-dashboard{padding:0 20px 18px;display:grid;grid-template-columns:minmax(260px,1.7fr) repeat(3,minmax(125px,1fr));gap:11px}
+      .pf-v2 .pf-v2-stat{background:linear-gradient(145deg,rgba(39,66,51,.88),rgba(17,31,24,.94));border:1px solid rgba(170,204,177,.16);border-radius:17px;padding:17px;min-width:0}
+      .pf-v2 .pf-v2-stat-label{font-size:11px;color:#aebfb2;letter-spacing:.07em;text-transform:uppercase}
+      .pf-v2 .pf-v2-total{font-size:clamp(25px,3vw,38px);font-weight:800;letter-spacing:-.04em;margin:8px 0 13px;overflow-wrap:anywhere}
+      .pf-v2 .pf-v2-stat strong{display:block;font-size:clamp(18px,2vw,24px);margin-top:12px;letter-spacing:-.03em}
+      .pf-v2 .pf-v2-progress{height:7px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
+      .pf-v2 .pf-v2-progress i{display:block;height:100%;background:#b8d9a9;border-radius:20px}
+      .pf-v2 .pf-v2-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#b3c1b7;margin:9px 0 0}
+      .pf-v2 .pf-v2-panel{margin:0 20px 16px;padding:16px;border:1px solid rgba(150,180,157,.15);border-radius:17px;background:rgba(16,29,22,.62)}
+      .pf-v2 .pf-v2-panel-title{font-size:15px;font-weight:750;margin:0 0 12px}
+      .pf-v2 .pf-v2-upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+      .pf-v2 .pf-v2-upcoming-item{display:grid;grid-template-columns:45px minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px;border:1px solid rgba(160,190,166,.13);border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+      .pf-v2 .pf-v2-date{border-radius:9px;background:rgba(184,217,169,.12);padding:6px 3px;text-align:center;color:#d7e8d1;font-size:10px;font-weight:700}
+      .pf-v2 .pf-v2-date b{display:block;font-size:18px}
+      .pf-v2 .pf-v2-item-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pf-v2 .pf-v2-item-meta{font-size:10px;color:#9eada2;margin-top:4px}
+      .pf-v2 .pf-v2-item-amount{font-size:12px;font-weight:750;white-space:nowrap}
+      .pf-v2 .pf-v2-folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+      .pf-v2 .pf-v2-folder{display:block;text-decoration:none;color:inherit;border:1px solid rgba(160,190,166,.16);border-radius:12px;padding:13px;background:linear-gradient(145deg,rgba(35,57,43,.55),rgba(15,27,21,.65))}
+      .pf-v2 .pf-v2-folder-name{font-size:12px;font-weight:800}
+      .pf-v2 .pf-v2-folder-count{font-size:10px;color:#9eada2;margin-top:4px}
+      .pf-v2 .pf-v2-folder-amount{font-size:16px;font-weight:800;margin-top:13px}
+      .pf-v2 .pf-v2-folder-foot{font-size:10px;color:#aebfb2;margin-top:3px}
+      .pf-v2 .pf-personal-summary-bottom{display:none!important}
+      @media(max-width:900px){.pf-v2 .pf-v2-dashboard{grid-template-columns:repeat(3,minmax(0,1fr))}.pf-v2 .pf-v2-stat-main{grid-column:1/-1}.pf-v2 .pf-v2-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-v2 .pf-v2-upcoming{grid-template-columns:1fr}}
+      @media(max-width:560px){.pf-v2 .pf-v2-head{padding:8px 14px 15px}.pf-v2 .pf-v2-dashboard{padding:0 14px 15px;gap:8px}.pf-v2 .pf-v2-stat{padding:12px}.pf-v2 .pf-v2-stat-label{font-size:9px}.pf-v2 .pf-v2-stat strong{font-size:17px}.pf-v2 .pf-v2-total{font-size:28px}.pf-v2 .pf-v2-panel{margin:0 14px 13px;padding:12px}.pf-v2 .pf-v2-folder-grid{gap:7px}.pf-v2 .pf-v2-folder{padding:11px}.pf-v2 .pf-v2-folder-amount{font-size:14px}}
+    `}</style>
+    <div className="pf-v2-head"><div><div className="pf-v2-kicker">LURK POS / PERSONAL</div><div className="pf-v2-title">Kişisel Finans</div><div className="pf-v2-subtitle">Borçlar, taksitler ve ödeme planın.</div></div><button className="pf-v2-add" onClick={()=>setAddDebtOpen(true)}>＋ Yeni Kayıt</button></div>
+    <div className="pf-v2-dashboard">
+      <div className="pf-v2-stat pf-v2-stat-main"><div className="pf-v2-stat-label">Toplam kalan</div><div className="pf-v2-total">{money(total)}</div><div className="pf-v2-meta"><span>Toplam ödenen</span><b>{money(paidTotal)}</b></div><div className="pf-v2-progress"><i style={{width:progressPct+"%"}}/></div><div className="pf-v2-meta"><span>Ödeme ilerlemesi</span><b>%{progressPct.toFixed(0)}</b></div></div>
+      <div className="pf-v2-stat"><div className="pf-v2-stat-label">Aktif kayıt</div><strong>{debts.filter(d=>remaining(d)>0).length}</strong></div>
+      <div className="pf-v2-stat"><div className="pf-v2-stat-label">Bu ay ödenecek</div><strong>{money(currentMonthDue)}</strong><div className="pf-v2-item-meta">{nowDate.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})}</div></div>
+      <div className="pf-v2-stat"><div className="pf-v2-stat-label">Tamamlanan</div><strong>{debts.filter(d=>remaining(d)<=0).length}</strong></div>
+    </div>
+    <section className="pf-v2-panel"><h3 className="pf-v2-panel-title">Yaklaşan Ödemeler</h3>{upcoming.length?<div className="pf-v2-upcoming">{upcoming.slice(0,3).map(({debt,inst,amount})=><div className="pf-v2-upcoming-item" key={inst.id}><div className="pf-v2-date"><b>{new Date(inst.due+"T12:00:00").getDate()}</b>{new Date(inst.due+"T12:00:00").toLocaleDateString("tr-TR",{month:"short"})}</div><div style={{minWidth:0}}><div className="pf-v2-item-name">{debt.name}</div><div className="pf-v2-item-meta">{inst.label||"Taksit"}</div></div><div className="pf-v2-item-amount">{money(amount)}</div></div>)}</div>:<div className="pf-v2-item-meta">Henüz tarihli ve bekleyen taksit bulunmuyor.</div>}</section>
+    <section className="pf-v2-panel"><h3 className="pf-v2-panel-title">Ödeme Klasörleri</h3><div className="pf-v2-folder-grid">
+      <a className="pf-v2-folder" href="#pf-folder-freedom"><div className="pf-v2-folder-name">FREEDOM PLAN</div><div className="pf-v2-folder-count">{freedomDebts.length} kayıt</div><div className="pf-v2-folder-amount">{money(freedomStats.left)}</div><div className="pf-v2-folder-foot">Kalan tutar</div></a>
+      <a className="pf-v2-folder" href="#pf-folder-lurk"><div className="pf-v2-folder-name">LURK</div><div className="pf-v2-folder-count">{lurkDebts.length} kayıt</div><div className="pf-v2-folder-amount">{money(lurkStats.left)}</div><div className="pf-v2-folder-foot">Kalan tutar</div></a>
+      <a className="pf-v2-folder" href="#pf-folder-installments"><div className="pf-v2-folder-name">INSTALLMENTS</div><div className="pf-v2-folder-count">{installmentDebts.length} plan</div><div className="pf-v2-folder-amount">{money(installmentStats.left)}</div><div className="pf-v2-folder-foot">Kalan tutar</div></a>
+      <a className="pf-v2-folder" href="#pf-folder-fiddle"><div className="pf-v2-folder-name">FIDDLE III</div><div className="pf-v2-folder-count">{fiddleDebts.length} kayıt</div><div className="pf-v2-folder-amount">{money(fiddleStats.left)}</div><div className="pf-v2-folder-foot">Kalan tutar</div></a>
+    </div></section>
     <div id="pf-all-debts" style={{padding:"0 16px 16px",width:"100%",maxWidth:"none",margin:0,boxSizing:"border-box"}}>
-<section className="pf-folder-section"><h3 className="pf-folder-heading">FREEDOM PLAN</h3>
+<section className="pf-folder-section" id="pf-folder-freedom"><h3 className="pf-folder-heading">FREEDOM PLAN</h3>
         <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeFreedomDebts,...completedFreedomDebts].map(d=>renderFolderDebtTile(d,false,false))}</div>
       </section>
-<section className="pf-folder-section"><h3 className="pf-folder-heading">LURK</h3>
+<section className="pf-folder-section" id="pf-folder-lurk"><h3 className="pf-folder-heading">LURK</h3>
         <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeLurkDebts,...completedLurkDebts].map(d=>renderFolderDebtTile(d,false,false))}</div>
       </section>
-<section className="pf-folder-section"><h3 className="pf-folder-heading">INSTALLMENTS</h3>
+<section className="pf-folder-section" id="pf-folder-installments"><h3 className="pf-folder-heading">INSTALLMENTS</h3>
         <div className="pf-installment-plans">{installmentDebts.map(d=><section className="pf-plan-row" key={d.id}>
             <div className="pf-plan-info">
               <div className="pf-plan-name">{d.name}</div>
@@ -2311,7 +2359,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
               </article>})}</div>
           </section>)}</div>
       </section>
-<section className="pf-folder-section"><h3 className="pf-folder-heading">FIDDLE III</h3>
+<section className="pf-folder-section" id="pf-folder-fiddle"><h3 className="pf-folder-heading">FIDDLE III</h3>
         <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeFiddleDebts,...completedFiddleDebts].map(d=>renderFolderDebtTile(d,true,false))}</div>
       </section>
       {[...new Set(debts.filter(d=>d.category==="custom"&&d.folder).map(d=>d.folder))].map(folder=><section className="pf-folder-section" key={folder}><h3 className="pf-folder-heading">{folder}</h3><div className="pf-installment-tiles pf-folder-debt-tiles">{debts.filter(d=>d.category==="custom"&&d.folder===folder).map(renderFolderDebtTile)}</div></section>)}
