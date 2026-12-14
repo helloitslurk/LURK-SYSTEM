@@ -119,6 +119,18 @@ async function sbGet(key,fb){
   if(typeof value==="string"){try{return JSON.parse(value);}catch(e){return fb;}}
   return value;
 }
+async function sbGetSnapshot(){
+  const token=posSessionToken();
+  if(!token)throw new Error("POS session not found.");
+  const r=await fetch(SB_URL+"/rest/v1/rpc/lurk_pos_storage_snapshot",{
+    method:"POST",
+    headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({p_session_token:token})
+  });
+  if(!r.ok)throw new Error("Sync refresh failed ("+r.status+").");
+  const snapshot=await r.json();
+  return snapshot&&typeof snapshot==="object"?snapshot:{};
+}
 async function sbSetNow(key,val){
   const token=posSessionToken();
   if(!token){lastStorageWriteError="POS session not found. Please sign in again with your PIN.";console.error(lastStorageWriteError);return false;}
@@ -295,6 +307,8 @@ function POSApp({onLock}){
   useEffect(()=>{try{localStorage.setItem("lurk_notifications",JSON.stringify(notifications.slice(0,50)));}catch(e){}},[notifications]);
   useEffect(()=>{if(!ok)return;const current=buildAchievements(personalDebts).filter(a=>a.unlocked);const unlocked=new Set(current.map(a=>a.id));if(previousUnlockedBadges.current===null){previousUnlockedBadges.current=unlocked;return;}const newlyUnlocked=[...unlocked].filter(id=>!previousUnlockedBadges.current.has(id));previousUnlockedBadges.current=unlocked;if(newlyUnlocked.length){const titles=new Map(current.map(a=>[a.id,a.title]));const now=Date.now();setNotifications(prev=>[...newlyUnlocked.map((id,index)=>({id:"badge-"+now+"-"+index,badgeId:id,title:titles.get(id)||"New achievement",message:"Achievement unlocked!",date:new Date(now+index).toISOString(),read:false})),...prev].slice(0,50));setToast(newlyUnlocked.length===1?"🏅 Achievement unlocked: "+(titles.get(newlyUnlocked[0])||"New badge"):"🏅 "+newlyUnlocked.length+" new achievements unlocked!");}},[ok,personalDebts]);
   const timers=useRef({});
+  const activeWrites=useRef(new Set());
+  const remoteVersions=useRef({});
 
   function save(k,v){
     if(!loaded.current)return;
@@ -305,8 +319,10 @@ function POSApp({onLock}){
       delete timers.current[k];
       if(pendingSaves.count===0)pendingSaves.failed=false;
       pendingSaves.count++;
+      activeWrites.current.add(k);
       setSaveStatus("saving");
       const success=await sbSet(k,v);
+      activeWrites.current.delete(k);
       if(!success){
         failedWrites.current[k]=v;
         if(k==="lurk_expenses"||k==="lurk_expense_categories")storePendingWrite(k,v);
@@ -325,8 +341,10 @@ function POSApp({onLock}){
     if(failedWrites.current[k]!==v)return;
     if(pendingSaves.count===0)pendingSaves.failed=false;
     pendingSaves.count++;
+    activeWrites.current.add(k);
     setSaveStatus("saving");
     const success=await sbSet(k,v);
+    activeWrites.current.delete(k);
     if(!success){
       failedWrites.current[k]=v;
       if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")storePendingWrite(k,v);
@@ -407,6 +425,73 @@ function POSApp({onLock}){
       setOk(true);
     })().catch(()=>{clearTimeout(fb);setLoadError(true);setOk(true);});
   },[]);
+
+  // Keep open POS sessions aligned across devices. Local edits and in-flight writes
+  // always win over incoming snapshots; version timestamps prevent repeat updates.
+  useEffect(()=>{
+    if(!ok||!loaded.current)return;
+    let stopped=false;
+    let busy=false;
+    const applySnapshot=async()=>{
+      if(stopped||busy||document.visibilityState==="hidden")return;
+      busy=true;
+      try{
+        const snapshot=await sbGetSnapshot();
+        for(const [key,row] of Object.entries(snapshot)){
+          const version=row?.updated_at||"";
+          if(!version||remoteVersions.current[key]===version)continue;
+          if(timers.current[key]||activeWrites.current.has(key))continue;
+          let value=row?.value;
+          if(typeof value==="string"){
+            try{value=JSON.parse(value);}catch(e){}
+          }
+          switch(key){
+            case "lurk_t":
+              setTbl((Array.isArray(value)?value:[]).map(table=>{
+                const legacyName=String(table?.lbl||"").trim();
+                if(/^masa\\s*1$/i.test(legacyName)||/^table\\s*0?1$/i.test(legacyName))return {...table,lbl:"MOJO"};
+                if(/^masa\\s*2$/i.test(legacyName)||/^table\\s*0?2$/i.test(legacyName))return {...table,lbl:"DEREN"};
+                return table;
+              }));
+              break;
+            case "lurk_o":
+              setOrd((Array.isArray(value)?value:[]).slice().reverse().map((order,index)=>({...order,orderNumber:Number(order.orderNumber)||index+1})).reverse());
+              break;
+            case "lurk_l": setLogs(Array.isArray(value)?value:[]); break;
+            case "lurk_customers": setCustomers(Array.isArray(value)?value:[]); break;
+            case "lurk_credit": setCreditEntries(Array.isArray(value)?value:[]); break;
+            case "lurk_plus_members": setLurkPlusMembers(Array.isArray(value)?value:[]); break;
+            case "lurk_personal_debts": setPersonalDebts(migratePersonalDebtRecords(Array.isArray(value)?value:[])); break;
+            case "lurk_expenses": setExpenses(Array.isArray(value)?value:[]); break;
+            case "lurk_expense_categories":
+              if(Array.isArray(value)&&value.length)setExpenseCategories(value);
+              break;
+            case "lurk_m":
+              if(Array.isArray(value))setMenu(value);
+              break;
+            case "lurk_d":
+              if(value&&typeof value==="object"&&value.date===tod())setDay(value);
+              else if(value===null||value===undefined)setDay(null);
+              break;
+          }
+          remoteVersions.current[key]=version;
+        }
+      }catch(e){
+        console.warn("LURK POS background sync:",e.message);
+      }finally{busy=false;}
+    };
+    applySnapshot();
+    const interval=setInterval(applySnapshot,3000);
+    const onVisible=()=>{if(document.visibilityState==="visible")applySnapshot();};
+    window.addEventListener("focus",applySnapshot);
+    document.addEventListener("visibilitychange",onVisible);
+    return()=>{
+      stopped=true;
+      clearInterval(interval);
+      window.removeEventListener("focus",applySnapshot);
+      document.removeEventListener("visibilitychange",onVisible);
+    };
+  },[ok]);
 
   useEffect(()=>{save("lurk_t",tables);},[tables]);
   useEffect(()=>{save("lurk_o",orders);},[orders]);
