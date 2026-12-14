@@ -574,7 +574,6 @@ function POSApp({onLock}){
     {k:"reports",label:"Reports",icon:"≡"},
     {k:"expenses",label:"Expenses",icon:"↗"},
     {k:"tables",label:"Tables",icon:"⊞"},
-    {k:"takeaway",label:"Take Away",icon:"↗"},
     {k:"lurkPlus",label:"LURK+",icon:"＋"},
   ];
 
@@ -1199,7 +1198,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         <div className="lurk-shell-brand"><img src="/lurk-logo.svg" alt="LURK"/><span>POS</span></div>
         <div className="lurk-shell-section-label">WORKSPACE</div>
         <nav className="lurk-shell-nav">
-          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"takeaway",label:"Take Away",icon:"↗"},{k:"reports",label:"Reports",icon:"▤"},{k:"expenses",label:"Expenses",icon:"↗"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);}}><span className="lurk-shell-nav-icon">{n.icon}</span><span>{n.label}</span>{view===n.k&&<i/>}</button>)}
+          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"reports",label:"Reports",icon:"▤"},{k:"expenses",label:"Expenses",icon:"↗"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);}}><span className="lurk-shell-nav-icon">{n.icon}</span><span>{n.label}</span>{view===n.k&&<i/>}</button>)}
         </nav>
         <div className="lurk-shell-sidebar-footer"><span className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button type="button" aria-label="Lock screen" onClick={onLock}>⌑</button></div>
       </aside>}
@@ -1207,7 +1206,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       <button type="button" role="status" aria-live="polite" onClick={async()=>{if(saveStatus!=="error")return;const entries=Object.entries(failedWrites.current);if(!entries.length){setSaveStatus("saved");return;}pendingSaves.failed=false;await Promise.all(entries.map(([key,value])=>persistDirect(key,value)));}} style={{position:"absolute",top:12,right:12,zIndex:90,padding:"5px 9px",borderRadius:20,fontSize:10,fontWeight:750,background:saveStatus==="error"?"rgba(255,59,48,.16)":saveStatus==="saving"?"rgba(255,149,0,.16)":"rgba(121,166,106,.13)",color:saveStatus==="error"?T.danger:saveStatus==="saving"?T.warn:T.accentL,border:"1px solid "+(saveStatus==="error"?"rgba(255,59,48,.3)":saveStatus==="saving"?"rgba(255,149,0,.3)":"rgba(52,199,89,.25)" ),cursor:saveStatus==="error"?"pointer":"default"}}>{saveStatus==="error"?"↻ Tekrar dene":saveStatus==="saving"?"Saving…":"Saved"}</button>
 
       {view==="home"&&<HomeScreen tables={tables} orders={orders} logs={logs} day={day} openDay={openDay} closeDay={closeDay} setV={setV} onLock={onLock} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible}/>}
-      {view==="tables"&&<TablesScreen tables={tables.filter(t=>!t.isTakeAway)} customers={customers} lurkPlusMembers={lurkPlusMembers} setTbl={setTbl} setCustomers={setCustomers} setV={setV} setSel={setSel} msg={msg}/>}
+      {view==="tables"&&<TablesScreen tables={tables.filter(t=>!t.isTakeAway)} customers={customers} lurkPlusMembers={lurkPlusMembers} setTbl={setTbl} setCustomers={setCustomers} setV={setV} setSel={setSel} onTakeAway={openTakeAway} msg={msg}/>}
       {(view==="order"||view==="takeaway")&&(view==="takeaway"?takeAwayTable:curT)&&<OrderScreen table={view==="takeaway"?takeAwayTable:curT} tables={tables} menu={menu} cats={cats} customers={customers} lurkPlusMembers={lurkPlusMembers} setTableCustomer={setTableCustomer} addItem={addItem} chQ={chQ} pay={pay} moveTableOrder={moveTableOrder} setTbl={setTbl} setV={setV} setSel={setSel}/>}
       {view==="reports"&&<ReportsScreen orders={orders} setOrders={setOrd} logs={logs} setLogs={setLogs} creditEntries={creditEntries} setCreditEntries={setCreditEntries} lurkPlusMembers={lurkPlusMembers} customers={customers} setV={setV}/>}
       {view==="expenses"&&<ExpensesScreen expenses={expenses} setExpenses={setExpenses} categories={expenseCategories} setCategories={setExpenseCategories} msg={msg}/>}
@@ -1289,7 +1288,7 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  </div>;
 }
 /* ─── TABLES ─── */
-function TablesScreen({tables,customers=[],lurkPlusMembers=[],setTbl,setCustomers,setV,setSel,msg}){
+function TablesScreen({tables,customers=[],lurkPlusMembers=[],setTbl,setCustomers,setV,setSel,onTakeAway,msg}){
  const [showAdd,setShowAdd]=useState(false);
  const [tableName,setTableName]=useState("");
  const [newTableMemberId,setNewTableMemberId]=useState("");
@@ -1320,7 +1319,7 @@ function TablesScreen({tables,customers=[],lurkPlusMembers=[],setTbl,setCustomer
  return <div className="lurk-screen lurk-tables-screen ds-tables lurk-tables-list">
   <section className="lurk-table-list-toolbar lurk-table-list-toolbar-simple">
    <span>{visible.length} tables</span>
-   <button className="lurk-open-table lurk-add-table-inline" onClick={()=>setShowAdd(true)}>＋ Add Table</button>
+   <div className="lurk-tables-toolbar-actions"><button className="lurk-open-table lurk-takeaway-inline" onClick={onTakeAway}>↗ Take Away Order</button><button className="lurk-open-table lurk-add-table-inline" onClick={()=>setShowAdd(true)}>＋ Add Table</button></div>
   </section>
   <div className="lurk-table-list-wrap">
    <div className="lurk-table-list-head"><span>TABLE</span><span>STATUS</span><span>ORDER</span><span>AMOUNT</span><span>TIME</span><span></span></div>
