@@ -155,8 +155,17 @@ function readPendingWrite(key,fallback){
 function storePendingWrite(key,value){
   try{localStorage.setItem("lurk_pending_write_"+key,JSON.stringify({value,savedAt:Date.now()}));}catch(e){console.error("Unable to keep local save backup for "+key,e);}
 }
-function clearPendingWrite(key){
-  try{localStorage.removeItem("lurk_pending_write_"+key);}catch(e){}
+function clearPendingWrite(key,expectedValue){
+  try{
+    const storageKey="lurk_pending_write_"+key;
+    const raw=localStorage.getItem(storageKey);
+    if(!raw)return;
+    if(arguments.length>1){
+      const pending=JSON.parse(raw);
+      if(JSON.stringify(pending?.value)!==JSON.stringify(expectedValue))return;
+    }
+    localStorage.removeItem(storageKey);
+  }catch(e){}
 }
 
 function lurkPlusSlug(name){
@@ -291,6 +300,7 @@ function POSApp({onLock}){
     if(!loaded.current)return;
     if(k==="lurk_personal_debts")storePendingWrite(k,v);
     clearTimeout(timers.current[k]);
+    const saveDelay=k==="lurk_personal_debts"?0:800;
     timers.current[k]=setTimeout(async()=>{
       delete timers.current[k];
       if(pendingSaves.count===0)pendingSaves.failed=false;
@@ -304,7 +314,7 @@ function POSApp({onLock}){
         msg("Save failed: "+(lastStorageWriteError||"Unknown save error"));
       }else{
         delete failedWrites.current[k];
-        if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")clearPendingWrite(k);
+        if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")clearPendingWrite(k,v);
       }
       pendingSaves.count=Math.max(0,pendingSaves.count-1);
       if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
@@ -324,7 +334,7 @@ function POSApp({onLock}){
       msg("Save failed. Tap the alert above to try again.");
     }else{
       delete failedWrites.current[k];
-      if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")clearPendingWrite(k);
+      if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")clearPendingWrite(k,v);
     }
     pendingSaves.count=Math.max(0,pendingSaves.count-1);
     if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
