@@ -451,7 +451,6 @@ function POSApp({onLock}){
           switch(key){
             case "lurk_t":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500);
               setTbl((Array.isArray(value)?value:[]).map(table=>{
                 const legacyName=String(table?.lbl||"").trim();
                 if(/^masa\\s*1$/i.test(legacyName)||/^table\\s*0?1$/i.test(legacyName))return {...table,lbl:"MOJO"};
@@ -461,40 +460,36 @@ function POSApp({onLock}){
               break;
             case "lurk_o":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500);
               setOrd((Array.isArray(value)?value:[]).slice().reverse().map((order,index)=>({...order,orderNumber:Number(order.orderNumber)||index+1})).reverse());
               break;
             case "lurk_l":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500); setLogs(Array.isArray(value)?value:[]); break;
+              setLogs(Array.isArray(value)?value:[]); break;
             case "lurk_customers":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500); setCustomers(Array.isArray(value)?value:[]); break;
+              setCustomers(Array.isArray(value)?value:[]); break;
             case "lurk_credit":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500); setCreditEntries(Array.isArray(value)?value:[]); break;
+              setCreditEntries(Array.isArray(value)?value:[]); break;
             case "lurk_plus_members":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500); setLurkPlusMembers(Array.isArray(value)?value:[]); break;
+              setLurkPlusMembers(Array.isArray(value)?value:[]); break;
             case "lurk_personal_debts":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500); setPersonalDebts(migratePersonalDebtRecords(Array.isArray(value)?value:[])); break;
+              setPersonalDebts(migratePersonalDebtRecords(Array.isArray(value)?value:[])); break;
             case "lurk_expenses":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500); setExpenses(Array.isArray(value)?value:[]); break;
+              setExpenses(Array.isArray(value)?value:[]); break;
             case "lurk_expense_categories":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500);
               if(Array.isArray(value)&&value.length)setExpenseCategories(value);
               break;
             case "lurk_m":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500);
               if(Array.isArray(value))setMenu(value);
               break;
             case "lurk_d":
               skipNextSave.current.add(key);
-              setTimeout(()=>skipNextSave.current.delete(key),500);
               if(value&&typeof value==="object"&&value.date===tod())setDay(value);
               else if(value===null||value===undefined)setDay(null);
               break;
