@@ -289,6 +289,7 @@ function POSApp({onLock}){
 
   function save(k,v){
     if(!loaded.current)return;
+    if(k==="lurk_personal_debts")storePendingWrite(k,v);
     clearTimeout(timers.current[k]);
     timers.current[k]=setTimeout(async()=>{
       delete timers.current[k];
@@ -303,7 +304,7 @@ function POSApp({onLock}){
         msg("Save failed: "+(lastStorageWriteError||"Unknown save error"));
       }else{
         delete failedWrites.current[k];
-        if(k==="lurk_expenses"||k==="lurk_expense_categories")clearPendingWrite(k);
+        if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")clearPendingWrite(k);
       }
       pendingSaves.count=Math.max(0,pendingSaves.count-1);
       if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
@@ -318,7 +319,7 @@ function POSApp({onLock}){
     const success=await sbSet(k,v);
     if(!success){
       failedWrites.current[k]=v;
-      if(k==="lurk_expenses"||k==="lurk_expense_categories")storePendingWrite(k,v);
+      if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")storePendingWrite(k,v);
       pendingSaves.failed=true;
       msg("Save failed. Tap the alert above to try again.");
     }else{
@@ -355,7 +356,8 @@ function POSApp({onLock}){
       setCustomers(Array.isArray(c)?c:[]);
       setCreditEntries(Array.isArray(ce)?ce:[]);
       setLurkPlusMembers(Array.isArray(lp)?lp:[]);
-      setPersonalDebts(migratePersonalDebtRecords(Array.isArray(pd)?pd:PERSONAL_DEBT_SEED));
+      const recoveredPersonalDebts=readPendingWrite("lurk_personal_debts",Array.isArray(pd)?pd:PERSONAL_DEBT_SEED);
+      setPersonalDebts(migratePersonalDebtRecords(Array.isArray(recoveredPersonalDebts)?recoveredPersonalDebts:PERSONAL_DEBT_SEED));
       const recoveredExpenses=readPendingWrite("lurk_expenses",savedExpenses);
       const recoveredExpenseCategories=readPendingWrite("lurk_expense_categories",savedExpenseCategories);
       setExpenses(Array.isArray(recoveredExpenses)?recoveredExpenses:[]);
