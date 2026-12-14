@@ -324,7 +324,7 @@ function POSApp({onLock}){
       msg("Save failed. Tap the alert above to try again.");
     }else{
       delete failedWrites.current[k];
-      if(k==="lurk_expenses"||k==="lurk_expense_categories")clearPendingWrite(k);
+      if(k==="lurk_expenses"||k==="lurk_expense_categories"||k==="lurk_personal_debts")clearPendingWrite(k);
     }
     pendingSaves.count=Math.max(0,pendingSaves.count-1);
     if(pendingSaves.count===0)setSaveStatus(pendingSaves.failed?"error":"saved");
