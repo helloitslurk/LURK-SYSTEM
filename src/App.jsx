@@ -2068,7 +2068,7 @@ const deletedRecord=raw.find(d=>d?.id==="__deleted_personal_debt_ids__");
 const deletedIds=new Set(Array.isArray(deletedRecord?.ids)?deletedRecord.ids:[]);
 const list=raw.filter(d=>d?.id!=="__deleted_personal_debt_ids__").map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[],installments:Array.isArray(d.installments)?d.installments:[]}));
 const get=id=>list.find(d=>d.id===id);
-const ensure=(id,defaults)=>{let d=get(id);if(!d&&!deletedIds.has(id)){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
+const ensure=(id,defaults)=>{let d=get(id);if(!d&&deletedIds.has(id))return {...defaults,payments:[],installments:[],__deletedSkip:true};if(!d){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
 const setPaid=(id,target)=>{const d=get(id);if(!d)return;const non=(d.payments||[]).filter(p=>!p.installmentId);const others=non.filter(p=>!p.historical);const otherTotal=others.reduce((s,p)=>s+(Number(p.amount)||0),0);const hist=Math.max(0,Math.round((target-otherTotal)*100)/100);d.payments=[...(d.payments||[]).filter(p=>p.installmentId||!p.historical),...(hist>0?[{id:"migration-"+id+"-paid",amount:hist,date:null,note:"Previously paid amount",historical:true}]:[])];};
 const mergeInstallments=(d,seeds)=>{const existing=d.installments||[];const merged=seeds.map((seed,index)=>{const old=existing.find(item=>item.id===seed.id)||existing[index];return old?{...seed,...old}:seed;});existing.filter(old=>!merged.some(item=>item.id===old.id)).forEach(old=>merged.push(old));d.installments=merged;};
 let d=ensure("beliz",{id:"beliz",group:"Personal",name:"BELIZ",total:10000});d.name="BELIZ";d.total=10000;setPaid("beliz",2000);
