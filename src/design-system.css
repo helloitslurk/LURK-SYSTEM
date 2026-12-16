@@ -5006,3 +5006,11 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-track>i{background:linear-gradient(90deg,#32bd59,#82e99a)!important}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-divider{border-color:rgba(255,255,255,.09)!important;background:rgba(255,255,255,.08)!important}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-percent{color:#9ee8ae!important}
+
+
+/* Personal Finance readability: restore strong contrast for summary values and completed label */
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-stats>div>span{color:#c5d3c8!important;opacity:1!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-stats>div>strong{color:#f3f7f1!important;opacity:1!important;text-shadow:0 1px 1px rgba(0,0,0,.22)!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary{color:#e3eee5!important;opacity:1!important;text-shadow:0 1px 1px rgba(0,0,0,.2)!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary:before{color:#b5c9ba!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary span{color:#baf0c4!important;background:rgba(112,217,139,.18)!important}
