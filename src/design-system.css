@@ -5143,3 +5143,9 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
     min-width:0!important;
   }
 }
+
+
+/* Tables: remove the redundant Occupied / Available status label from each row */
+html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row>.lurk-status{
+  display:none!important;
+}
