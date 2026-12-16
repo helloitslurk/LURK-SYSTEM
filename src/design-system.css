@@ -5014,3 +5014,13 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary{color:#e3eee5!important;opacity:1!important;text-shadow:0 1px 1px rgba(0,0,0,.2)!important}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary:before{color:#b5c9ba!important}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary span{color:#baf0c4!important;background:rgba(112,217,139,.18)!important}
+
+
+/* Tables screen readability: use the same high-contrast text treatment as Personal Finance */
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-toolbar>span{color:#d0ded2!important;opacity:1!important}
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-row{color:#edf5ee!important}
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-row>b{color:#f5f8f4!important;opacity:1!important}
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-row>span:not(.lurk-status){color:#c6d4c9!important;opacity:1!important}
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-row>strong{color:#f2f7f2!important;opacity:1!important}
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-row .lurk-status{opacity:1!important;font-weight:800!important}
+.lurk-root .lurk-app .lurk-tables-screen .lurk-table-list-row .lurk-open-table{color:#e5f1e7!important}
