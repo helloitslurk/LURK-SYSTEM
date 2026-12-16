@@ -695,7 +695,7 @@ function POSApp({onLock}){
   ];
 
   return(
-    <div className={"lurk-root"+(sidebarCollapsed?" lurk-root-collapsed":"")}>
+    <div className={"lurk-root"+(sidebarCollapsed?" lurk-root-collapsed":"")} data-theme={theme}>
       <aside className="lurk-shell-sidebar" aria-label="Ana gezinme">
         <div className="lurk-shell-brand">
           <img src="/lurk-logo.svg" alt="LURK."/>
@@ -779,8 +779,9 @@ function POSApp({onLock}){
 
         .lurk-app[data-theme="dark"]{color-scheme:dark}
         .lurk-app[data-theme="dark"] .lurk-global-topbar,
-        .lurk-app[data-theme="dark"] .lurk-profile-menu,
-        .lurk-app[data-theme="dark"] .lurk-shell-sidebar{background:#151D17!important;color:#EAF1EA!important;border-color:#2B382E!important}
+        .lurk-app[data-theme="dark"] .lurk-profile-menu{background:#151D17!important;color:#EAF1EA!important;border-color:#2B382E!important}
+        .lurk-root[data-theme="dark"] .lurk-shell-sidebar{background:#151D17!important;color:#EAF1EA!important;border-color:#2B382E!important}
+        .lurk-root[data-theme="light"] .lurk-shell-sidebar{background:rgba(255,255,255,.96)!important;color:#172019!important}
         .lurk-app[data-theme="dark"] .lurk-global-brand,
         .lurk-app[data-theme="dark"] .lurk-global-date,
         .lurk-app[data-theme="dark"] .lurk-profile-menu button{color:#DCE8DD!important}
