@@ -4964,3 +4964,10 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
  .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-actions button{padding:0 6px;font-size:8px}
  .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row>.pf-debt-row-pay{width:100%;min-height:38px}
 }
+
+/* Drag affordance for reorderable debt rows */
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"]{cursor:grab;position:relative}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"]:active{cursor:grabbing}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-row-heading:before{content:'⠿';color:#718477;font-size:16px;line-height:1;margin-right:7px;flex-shrink:0}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-row-heading{justify-content:flex-start}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-row-subtitle,.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-complete-tag{margin-left:auto}
