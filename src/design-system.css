@@ -4932,3 +4932,35 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records[open]>summary:before{content:'−'}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>summary span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:rgba(112,217,139,.12);color:#9ed9aa;font-size:10px;letter-spacing:0}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-completed-records>.pf-installment-tiles{padding:0 12px 12px}
+
+
+/* Personal Finance: single-column debt ledger rows */
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-list{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;width:100%}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row{display:flex;align-items:center;gap:20px;width:100%;min-width:0;box-sizing:border-box;padding:15px 17px;border:1px solid rgba(255,255,255,.10);border-radius:13px;background:linear-gradient(110deg,#18231c,#111a14);color:#edf4ee;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row:hover{border-color:rgba(112,217,139,.36);background:linear-gradient(110deg,#1c2a20,#131e17)}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row.is-paid{opacity:.76}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-main{flex:1;min-width:0;display:grid;gap:10px}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-heading>b{font-size:14px;line-height:1.35;font-weight:800;color:#f1f6f1;overflow-wrap:anywhere}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-subtitle{font-size:9px;font-weight:800;letter-spacing:.8px;color:#93a397;white-space:nowrap}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-progress{height:7px;width:100%;overflow:hidden;border-radius:20px;background:#29372e}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-progress>i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#32bd59,#82e99a)}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-values>span{display:grid;gap:3px;min-width:0}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-values small{font-size:8px;line-height:1.2;font-weight:850;letter-spacing:.9px;color:#829187}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-values strong{font-size:12px;line-height:1.25;font-weight:800;color:#e8f0e9;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0;min-width:104px}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-actions button,.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-pay{min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:rgba(255,255,255,.045);color:#c8d5ca;font-size:9px;font-weight:850;letter-spacing:.45px;cursor:pointer}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-actions .pf-debt-row-pay,.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-pay{border-color:rgba(76,205,105,.36);background:rgba(54,178,82,.15);color:#a9f0b7}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-complete-tag{font-size:9px;font-weight:850;letter-spacing:.55px;color:#9cdbab;white-space:nowrap}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row>.pf-debt-row-pay{flex-shrink:0;min-width:104px}
+@media(max-width:700px){
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row{align-items:stretch;gap:11px;padding:13px;flex-direction:column}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-main{gap:9px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-heading>b{font-size:13px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-values{gap:7px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-values strong{font-size:11px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;flex-direction:row}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row-actions button{padding:0 6px;font-size:8px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row>.pf-debt-row-pay{width:100%;min-height:38px}
+}
