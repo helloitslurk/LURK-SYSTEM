@@ -151,7 +151,7 @@
 
 @media (min-width: 1000px) {
   .lurk-shell-sidebar {
-    position:fixed; z-index:80; inset:0 auto 0 0;
+    position:fixed; z-index:120; inset:0 auto 0 0;
     display:flex; flex-direction:column;
     width:248px; padding:25px 18px 18px;
     background:rgba(255,255,255,.96);
