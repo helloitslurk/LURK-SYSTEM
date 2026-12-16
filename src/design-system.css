@@ -5206,3 +5206,63 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
   .lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(2)>div:first-child{font-size:13px!important}
   .lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(3)>div:first-child{font-size:13px!important}
 }
+
+
+/* Personal Finance payment history: force a readable, contained ledger surface. */
+.lurk-app .lurk-modal-panel:has(.pf-history-modal){
+  width:min(560px,calc(100vw - 32px))!important;
+  max-width:min(560px,calc(100vw - 32px))!important;
+  max-height:min(82dvh,720px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  background:#203b2d!important;
+  color:#f4f7f2!important;
+  border:1px solid #496b54!important;
+  border-radius:20px!important;
+  box-sizing:border-box!important;
+}
+.lurk-app .pf-history-modal{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  color:#f4f7f2!important;
+  box-sizing:border-box!important;
+}
+.lurk-app .pf-history-modal .pf-history-modal-list{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  background:#172b21!important;
+  border:1px solid #46634e!important;
+  border-radius:13px!important;
+  padding:0 14px!important;
+  margin:14px 0 18px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.lurk-app .pf-history-modal .pf-history-modal-row{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:14px 0!important;
+  border-bottom:1px solid rgba(220,238,220,.13)!important;
+  background:transparent!important;
+  box-sizing:border-box!important;
+}
+.lurk-app .pf-history-modal .pf-history-modal-row:last-child{border-bottom:0!important}
+.lurk-app .pf-history-modal .pf-history-modal-row>div{flex:1 1 150px!important;min-width:0!important}
+.lurk-app .pf-history-modal .pf-history-modal-row b{display:block!important;color:#f0f5ee!important;font-size:13px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+.lurk-app .pf-history-modal .pf-history-modal-row small{display:block!important;color:#b6c7b8!important;font-size:11px!important;margin-top:5px!important}
+.lurk-app .pf-history-modal .pf-history-modal-row strong{color:#e3f1df!important;font-size:14px!important;white-space:nowrap!important}
+.lurk-app .pf-history-modal .pf-history-modal-row button{flex:0 0 auto!important;background:#a83d32!important;border:1px solid #8e3028!important;color:#fff!important;border-radius:8px!important;padding:8px 10px!important;font-size:10px!important;font-weight:800!important}
+.lurk-app .pf-history-modal .pf-history-empty{width:100%!important;background:#172b21!important;color:#d0dfd0!important;border:1px solid #46634e!important;box-sizing:border-box!important}
+.lurk-app .pf-history-modal .lurk-modal-cancel{color:#e0e9df!important}
+@media(max-width:600px){
+ .lurk-app .lurk-modal-panel:has(.pf-history-modal){width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(88dvh - 10px)!important;padding:16px 14px 22px!important}
+ .lurk-app .pf-history-modal .pf-history-modal-row{gap:8px!important}
+}
