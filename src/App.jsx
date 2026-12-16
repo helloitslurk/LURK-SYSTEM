@@ -1312,7 +1312,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 `}
 </style>
       {view!=="order"&&view!=="takeaway"&&<aside className="lurk-shell-sidebar" aria-label="Ana navigasyon">
-        <div className="lurk-shell-brand"><img src="/lurk-logo.svg" alt="LURK"/><span>POS</span></div>
+        <div className="lurk-shell-brand"><img src="/lurk-logo.svg" alt="LURK"/></div>
         <div className="lurk-shell-section-label">WORKSPACE</div>
         <nav className="lurk-shell-nav">
           {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"reports",label:"Reports",icon:"▤"},{k:"personal",label:"Personal Finance",icon:"₺"},{k:"expenses",label:"Expenses",icon:"↗"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);}}><span className="lurk-shell-nav-icon">{n.icon}</span><span>{n.label}</span>{view===n.k&&<i/>}</button>)}
