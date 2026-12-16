@@ -2381,7 +2381,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   }
   const personalDebtPool=debts.filter(d=>d.category!=="lurk"&&d.category!=="installment"&&d.category!=="fiddle"&&d.category!=="freedom"&&d.category!=="custom"&&!freedomIds.includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")&&(filter==="All"||d.group===filter));
   const completedPersonalDebts=personalDebtPool.filter(d=>remaining(d)<=0);
-  const visibleDebts=personalDebtPool.filter(d=>remaining(d)>0).sort((a,b)=>{
+  const visibleDebts=sortDebtRows(personalDebtPool.filter(d=>remaining(d)>0),"personal").sort((a,b)=>{
     const ao=a.sortOrder!==undefined?Number(a.sortOrder):null;
     const bo=b.sortOrder!==undefined?Number(b.sortOrder):null;
     if(ao!==null&&bo!==null)return ao-bo;
@@ -2428,7 +2428,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
       </section>
       {[...new Set(debts.filter(d=>d.category==="custom"&&d.folder).map(d=>d.folder))].map(folder=><section className="pf-folder-section" key={folder}><h3 className="pf-folder-heading">{folder}</h3><div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(debts.filter(d=>d.category==="custom"&&d.folder===folder),"custom:"+folder).map(d=>renderFolderDebtTile(d,false,true,sortDebtRows(debts.filter(x=>x.category==="custom"&&x.folder===folder),"custom:"+folder),"custom:"+folder))}</div></section>)}
 <div className="lurk-personal-debt-list pf-debt-row-list">
-        {visibleDebts.map(d=>{const done=remaining(d)<=0;return <article key={d.id} className={"pf-debt-row"+(done?" is-paid":"")} onClick={()=>setExpandedTile({type:"personal",debt:d})}>
+        {visibleDebts.map(d=>{const done=remaining(d)<=0;return <article key={d.id} draggable onDragStart={e=>{setDraggingDebtId(d.id);e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",d.id);}} onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect="move";}} onDrop={e=>{e.preventDefault();reorderDebtRows(visibleDebts,draggingDebtId||e.dataTransfer.getData("text/plain"),d.id,"personal");setDraggingDebtId(null);}} onDragEnd={()=>setDraggingDebtId(null)} className={"pf-debt-row"+(done?" is-paid":"")} onClick={()=>setExpandedTile({type:"personal",debt:d})}>
           <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b><span className="pf-debt-row-subtitle">{d.group==="Personal"?"PERSONAL":"BUSINESS"}</span></div><div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
           <div className="pf-debt-row-actions">{!done&&<button className="pf-debt-row-pay" onClick={e=>{e.stopPropagation();setPaymentFor(d);setAmount("");setNotee("");}}>PAYMENT</button>}<button onClick={e=>{e.stopPropagation();openDebtEditor(d);}}>EDIT</button><button onClick={e=>{e.stopPropagation();setHistoryDebt(d);}}>HAREKETLER</button></div>
         </article>})}
