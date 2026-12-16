@@ -4998,3 +4998,11 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
  .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-amount{flex:1}
  .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-row .pf-debt-row-pay{min-width:82px;padding:0 8px}
 }
+
+
+/* Match the top progress overview to the installment-plan surface */
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card{background:linear-gradient(110deg,#18231c,#111a14)!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:13px!important;box-shadow:none!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-track{background:#29372e!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-track>i{background:linear-gradient(90deg,#32bd59,#82e99a)!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-divider{border-color:rgba(255,255,255,.09)!important;background:rgba(255,255,255,.08)!important}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-overview-card .pf-overview-percent{color:#9ee8ae!important}
