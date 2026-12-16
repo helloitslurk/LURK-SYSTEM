@@ -5149,3 +5149,60 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row>.lurk-status{
   display:none!important;
 }
+
+
+/* LURK+: member cards use the same full-width single-column ledger treatment as Personal Finance */
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:76px!important;
+  box-sizing:border-box!important;
+  margin:0 0 9px!important;
+  padding:15px 17px!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#18231c,#111a14)!important;
+  color:#edf4ee!important;
+  text-align:left!important;
+  box-shadow:none!important;
+}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:first-child{display:none!important}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(2){
+  display:grid!important;
+  gap:5px!important;
+  min-width:0!important;
+}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(2)>div:first-child{
+  color:#f1f6f1!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(2)>div:last-child{
+  color:#aebdb1!important;
+  font-size:10px!important;
+}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(3){
+  display:grid!important;
+  gap:5px!important;
+  justify-items:end!important;
+  min-width:0!important;
+}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(3)>div:first-child{
+  font-size:15px!important;
+  font-weight:850!important;
+}
+.lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(3)>div:last-child{
+  color:#c1d0c4!important;
+  font-size:10px!important;
+}
+@media(max-width:520px){
+  .lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button{
+    padding:13px!important;
+    gap:9px!important;
+  }
+  .lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(2)>div:first-child{font-size:13px!important}
+  .lurk-root .lurk-app .ds-lurk-plus>div:nth-child(2)>button>div:nth-child(3)>div:first-child{font-size:13px!important}
+}
