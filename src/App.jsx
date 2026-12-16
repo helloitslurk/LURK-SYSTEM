@@ -2353,18 +2353,11 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   function renderFolderDebtTile(d,lockCompleted=false,showManagementActions=true){
     const isPaid=remaining(d)<=0;
     const isLockedComplete=lockCompleted&&isPaid;
-    return <article key={d.id} role="button" tabIndex={0} aria-label={d.name+" detaylarını büyüt"} onClick={e=>{if(e.target.closest("button"))return;setExpandedTile({type:"folder",debt:d});}} onKeyDown={e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();setExpandedTile({type:"folder",debt:d});}}} className={"pf-installment-tile pf-folder-debt-tile"+(isPaid?" is-paid":"")+(isLockedComplete?" is-locked-complete":"")}>
-      {isPaid&&<div className="pf-tile-state">✓</div>}
-      <b className="pf-tile-label">{d.name}</b>
-      <strong>{money(d.total)}</strong>
-      <span className="pf-tile-date">{isPaid?"TAMAMLANDI":money(remaining(d))+" KALDI"}</span>
-      <div className="pf-folder-debt-progress"><i style={{width:pct(d)+"%"}}/></div>
-      <small className="pf-folder-debt-paid">{pct(d).toFixed(0)}% · {money(paid(d))} / {money(d.total)}</small>
-      {!isLockedComplete&&<div className="pf-folder-debt-actions">
-        {!isPaid&&<button className="pf-tile-pay" onClick={()=>{setPaymentFor(d);setAmount("");setNotee("");}}>PAYMENT</button>}
-        {showManagementActions&&<><button className="pf-folder-debt-action" onClick={()=>openDebtEditor(d)}>EDIT</button>
-        <button className="pf-folder-debt-action" onClick={()=>setHistoryDebt(d)}>HAREKETLER</button></>}
-      </div>}
+    return <article key={d.id} className={"pf-debt-row"+(isPaid?" is-paid":"")+(isLockedComplete?" is-locked-complete":"")} onClick={()=>setExpandedTile({type:"folder",debt:d})}>
+      <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b>{isPaid&&<span className="pf-debt-complete-tag">✓ TAMAMLANDI</span>}</div>
+      <div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div>
+      <div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
+      <div className="pf-debt-row-actions">{!isPaid&&<button className="pf-debt-row-pay" onClick={e=>{e.stopPropagation();setPaymentFor(d);setAmount("");setNotee("");}}>PAYMENT</button>}{showManagementActions&&<><button onClick={e=>{e.stopPropagation();openDebtEditor(d);}}>EDIT</button><button onClick={e=>{e.stopPropagation();setHistoryDebt(d);}}>HAREKETLER</button></>}</div>
     </article>;
   }
   function reorderVisibleDebts(sourceId,targetId){
@@ -2415,43 +2408,21 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         <div className="pf-installment-tiles pf-folder-debt-tiles">{activeLurkDebts.map(d=>renderFolderDebtTile(d,false,false))}</div>{completedLurkDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedLurkDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedLurkDebts.map(d=>renderFolderDebtTile(d,false,false))}</div></details>}
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">INSTALLMENTS</h3>
-        <div className="pf-installment-plans">{installmentDebts.map(d=><section className="pf-plan-row" key={d.id}>
-            <div className="pf-plan-info">
-              <div className="pf-plan-name">{d.name}</div>
-              <div className="pf-plan-meta">{money(d.total)} · {(d.installments||[]).length} taksit</div>
-              <div className="pf-plan-progress"><i style={{width:pct(d)+"%"}}/></div>
-              <div className="pf-plan-paid">{(d.installments||[]).filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length} / {(d.installments||[]).length} taksit tamamlandı · %{pct(d).toFixed(0)}</div>
-            </div>
-            <div className="pf-installment-tiles">{(d.installments||[]).map((inst,index)=>{const isPaid=Number(inst.paid||0)>=Number(inst.amount||0);return <article role="button" tabIndex={0} aria-label={(inst.label||((index+1)+". Taksit"))+" detaylarını büyüt"} onClick={e=>{if(e.target.closest("button"))return;setExpandedTile({type:"installment",debt:d,inst,index});}} onKeyDown={e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();setExpandedTile({type:"installment",debt:d,inst,index});}}} className={"pf-installment-tile"+(isPaid?" is-paid":"")} key={inst.id}>
-                {isPaid&&<div className="pf-tile-state">✓</div>}
-                <b className="pf-tile-label">{inst.label||((index+1)+". Taksit")}</b><strong>{money(inst.amount)}</strong>
-                <span className="pf-tile-date">{inst.due?new Date(inst.due+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"numeric"}):"Tarih yok"}</span>
-                {isPaid?<div className="pf-tile-complete">ÖDENDİ</div>:<button className="pf-tile-pay" onClick={()=>payInstallment(d,inst)}>PAYMENT</button>}
-              </article>})}</div>
-          </section>)}</div>
+        <div className="pf-debt-row-list">{installmentDebts.map(d=>{const paidCount=(d.installments||[]).filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length;const next=(d.installments||[]).find(i=>Number(i.paid||0)<Number(i.amount||0));return <article className="pf-debt-row" key={d.id}>
+          <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b><span className="pf-debt-row-subtitle">{paidCount}/{(d.installments||[]).length} taksit tamamlandı</span></div><div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
+          {next?<button className="pf-debt-row-pay" onClick={()=>payInstallment(d,next)}>PAYMENT</button>:<span className="pf-debt-complete-tag">✓ TAMAMLANDI</span>}
+        </article>})}</div>
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FIDDLE III</h3>
         <div className="pf-installment-tiles pf-folder-debt-tiles">{activeFiddleDebts.map(d=>renderFolderDebtTile(d,true,false))}</div>{completedFiddleDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFiddleDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedFiddleDebts.map(d=>renderFolderDebtTile(d,true,false))}</div></details>}
       </section>
       {[...new Set(debts.filter(d=>d.category==="custom"&&d.folder).map(d=>d.folder))].map(folder=><section className="pf-folder-section" key={folder}><h3 className="pf-folder-heading">{folder}</h3><div className="pf-installment-tiles pf-folder-debt-tiles">{debts.filter(d=>d.category==="custom"&&d.folder===folder).map(renderFolderDebtTile)}</div></section>)}
-<div className="lurk-personal-debt-list pf-achievement-debt-grid">
-        {visibleDebts.map(d=>{const done=remaining(d)<=0;return <article key={d.id} draggable onDragStart={e=>{setDraggingDebtId(d.id);e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",d.id);}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();reorderVisibleDebts(draggingDebtId||e.dataTransfer.getData("text/plain"),d.id);setDraggingDebtId(null);}} onDragEnd={()=>setDraggingDebtId(null)} className={"lurk-achievement-card pf-personal-achievement-card"+(done?" is-paid":"")} role="button" tabIndex={0} aria-label={d.name+" detaylarını büyüt"} onClick={e=>{if(e.target.closest("button"))return;setExpandedTile({type:"personal",debt:d});}} onKeyDown={e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();setExpandedTile({type:"personal",debt:d});}}} style={{opacity:draggingDebtId===d.id?0.55:1,cursor:"grab"}}>
-          <div className="pf-achievement-card-top"><div className="pf-achievement-card-icon">{done?"✓":d.group==="Personal"?"👤":"◈"}</div><span className={"pf-achievement-status"+(done?" is-paid":"")}>{done?"COMPLETED":d.group.toUpperCase()}</span></div>
-          <div className="pf-achievement-debt-name">{d.name}</div>
-          <div className="pf-achievement-amount">{money(remaining(d))}<small>REMAINING</small></div>
-          <div className="pf-achievement-total">TOTAL · {money(d.total)}</div>
-          <div className="pf-achievement-progress"><i style={{width:pct(d)+"%"}}/></div>
-          <div className="pf-achievement-progress-meta"><span>PAID {money(paid(d))}</span><b>%{pct(d).toFixed(0)}</b></div>
-          {(d.installments||[]).length>0&&<div className="pf-achievement-installments">
-            <button onClick={()=>setExpanded(p=>({...p,[d.id]:!p[d.id]}))}>{expanded[d.id]?"HIDE":"SHOW"} INSTALLMENTS · {(d.installments||[]).filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length}/{d.installments.length} PAID</button>
-            {expanded[d.id]&&(d.installments||[]).map(inst=>{const paidInst=Number(inst.paid||0)>=Number(inst.amount||0);return <div className="pf-achievement-installment" key={inst.id}><div><b>{inst.label}</b><small>{inst.due||"Date yok"} · {money(inst.paid)} / {money(inst.amount)}</small></div>{!paidInst&&<button onClick={()=>payInstallment(d,inst)}>PAY</button>}</div>})}
-          </div>}
-          <div className="pf-achievement-actions">
-            {!done&&<button className="pf-achievement-pay" onClick={()=>{setPaymentFor(d);setAmount("");setNotee("");}}>+ PAYMENT</button>}
-            <button onClick={()=>openDebtEditor(d)}>EDIT</button><button onClick={()=>setHistoryDebt(d)}>HAREKETLER</button>
-          </div>
-          
+<div className="lurk-personal-debt-list pf-debt-row-list">
+        {visibleDebts.map(d=>{const done=remaining(d)<=0;return <article key={d.id} className={"pf-debt-row"+(done?" is-paid":"")} onClick={()=>setExpandedTile({type:"personal",debt:d})}>
+          <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b><span className="pf-debt-row-subtitle">{d.group==="Personal"?"PERSONAL":"BUSINESS"}</span></div><div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
+          <div className="pf-debt-row-actions">{!done&&<button className="pf-debt-row-pay" onClick={e=>{e.stopPropagation();setPaymentFor(d);setAmount("");setNotee("");}}>PAYMENT</button>}<button onClick={e=>{e.stopPropagation();openDebtEditor(d);}}>EDIT</button><button onClick={e=>{e.stopPropagation();setHistoryDebt(d);}}>HAREKETLER</button></div>
         </article>})}
+      </div>
       </div>
 
     </div>
