@@ -2063,9 +2063,12 @@ const GENERAL_ACHIEVEMENTS=[
 {id:"general-small-wins",title:"Küçük Zaferler",icon:"✨"}
 ];
 function migratePersonalDebtRecords(source){
-const list=(Array.isArray(source)?source:[]).map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[],installments:Array.isArray(d.installments)?d.installments:[]}));
+const raw=Array.isArray(source)?source:[];
+const deletedRecord=raw.find(d=>d?.id==="__deleted_personal_debt_ids__");
+const deletedIds=new Set(Array.isArray(deletedRecord?.ids)?deletedRecord.ids:[]);
+const list=raw.filter(d=>d?.id!=="__deleted_personal_debt_ids__").map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[],installments:Array.isArray(d.installments)?d.installments:[]}));
 const get=id=>list.find(d=>d.id===id);
-const ensure=(id,defaults)=>{let d=get(id);if(!d){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
+const ensure=(id,defaults)=>{let d=get(id);if(!d&&!deletedIds.has(id)){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
 const setPaid=(id,target)=>{const d=get(id);if(!d)return;const non=(d.payments||[]).filter(p=>!p.installmentId);const others=non.filter(p=>!p.historical);const otherTotal=others.reduce((s,p)=>s+(Number(p.amount)||0),0);const hist=Math.max(0,Math.round((target-otherTotal)*100)/100);d.payments=[...(d.payments||[]).filter(p=>p.installmentId||!p.historical),...(hist>0?[{id:"migration-"+id+"-paid",amount:hist,date:null,note:"Previously paid amount",historical:true}]:[])];};
 const mergeInstallments=(d,seeds)=>{const existing=d.installments||[];const merged=seeds.map((seed,index)=>{const old=existing.find(item=>item.id===seed.id)||existing[index];return old?{...seed,...old}:seed;});existing.filter(old=>!merged.some(item=>item.id===old.id)).forEach(old=>merged.push(old));d.installments=merged;};
 let d=ensure("beliz",{id:"beliz",group:"Personal",name:"BELIZ",total:10000});d.name="BELIZ";d.total=10000;setPaid("beliz",2000);
@@ -2084,7 +2087,7 @@ d=get("fiddle-inspection");if(d){d.name="Vehicle Inspection";d.total=1500;}
 d=get("hepsiburada-limiti");if(d){d.name="HEPSİBURADA LİMİTİ";d.total=22000;setPaid("hepsiburada-limiti",16285);}
 d=get("hepsifinans");if(d){d.name="HEPSİFİNANS";d.total=56500;}
 d=get("vodafone");if(d){d.name="VODAFONE";d.total=23856;}
-return list;
+return deletedIds.size?[...list,{id:"__deleted_personal_debt_ids__",category:"system",ids:[...deletedIds]}]:list;
 }
 function achievementPaymentEvents(debts){return debts.flatMap(d=>(d.payments||[]).filter(p=>Number(p.amount)>0&&p.date).map(p=>({amount:Number(p.amount),date:new Date(p.date),debtId:d.id,installmentId:p.installmentId}))).filter(p=>!Number.isNaN(p.date.getTime()));}
 function buildAchievements(debts){
@@ -2247,7 +2250,13 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   function deleteEditedDebt(){
     if(!editingDebt)return;
     const name=editingDebt.name||"Payment";
-    setDebts(prev=>prev.filter(d=>d.id!==editingDebt.id));
+    setDebts(prev=>{
+      const markerId="__deleted_personal_debt_ids__";
+      const existing=prev.find(d=>d.id===markerId);
+      const ids=new Set(Array.isArray(existing?.ids)?existing.ids:[]);
+      ids.add(editingDebt.id);
+      return [...prev.filter(d=>d.id!==editingDebt.id&&d.id!==markerId),{id:markerId,category:"system",ids:[...ids]}];
+    });
     setConfirmDeleteDebt(false);setEditingDebt(null);
     msg(name+" and its payment history were deleted.");
   }
