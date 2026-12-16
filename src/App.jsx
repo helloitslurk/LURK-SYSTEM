@@ -2166,7 +2166,7 @@ function AchievementsScreen({debts,setV}){
   </div>;
 }
 function PersonalFinanceScreen({debts,setDebts,setV,msg}){
-  const [unlocked,setUnlocked]=useState(false);
+  const [unlocked,setUnlocked]=useState(true);
   const [pin,setPin]=useState("");
   const [pinError,setPinError]=useState("");
   const [checking,setChecking]=useState(false);
@@ -2250,7 +2250,6 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
     setConfirmDeleteDebt(false);setEditingDebt(null);
     msg(name+" and its payment history were deleted.");
   }
-  useEffect(()=>{const lock=()=>{setUnlocked(false);setPin("");};window.addEventListener("lurk-personal-leave",lock);return()=>window.removeEventListener("lurk-personal-leave",lock);},[]);
   useEffect(()=>{
     if(!unlocked)return;
     const movedIds=new Set(["ucuncuoglu","beliz-plan","ruhsat","heyz"]);
@@ -2312,7 +2311,6 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
     setEditingInstallment(null);
     msg("Installment Plan kaydedildi.");
   }
-  if(!unlocked)return <div className="lurk-screen personal-finance ds-personal-finance" style={{minHeight:"70vh",padding:"20px 14px",display:"grid",placeItems:"center"}}><form onSubmit={unlock} style={{width:"100%",maxWidth:360,background:T.bg2,border:"1px solid "+T.border,borderRadius:20,padding:24,textAlign:"center"}}><div style={{fontSize:34,color:T.accent,marginBottom:10}}>₺</div><div style={{fontSize:21,fontWeight:850,marginBottom:7}}>Personal</div><div style={{fontSize:12,color:T.textSub,marginBottom:18}}>Enter your POS PIN to access Personal.</div><input type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e=>setPin(e.target.value)} placeholder="••••••" maxLength={32} autoFocus style={{width:"100%",padding:15,borderRadius:11,border:"1px solid "+T.border,background:T.bg,color:T.text,fontSize:22,letterSpacing:8,textAlign:"center",boxSizing:"border-box"}}/>{pinError&&<div role="alert" style={{color:T.danger,fontSize:12,marginTop:10}}>{pinError}</div>}<button disabled={checking||pin.length<6} style={{width:"100%",padding:14,marginTop:16,border:0,borderRadius:11,background:T.accent,color:"#061008",fontWeight:850,opacity:checking||pin.length<6?.5:1}}>{checking?"Checking…":"Unlock"}</button></form></div>;
   const paidTotal=debts.reduce((sum,d)=>sum+paid(d),0);
   const originalTotal=debts.reduce((sum,d)=>sum+Number(d.total||0),0);
   const groupTotals=["Personal","Business"].map(group=>({group,value:debts.filter(d=>d.group===group).reduce((sum,d)=>sum+remaining(d),0)}));
@@ -2391,9 +2389,9 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   return <div className="lurk-screen personal-finance pf-redesign" style={{paddingBottom:24}}>
     <div className="pf-personal-header pf-personal-header-compact">
       <div className="pf-personal-header-top">
-        <button onClick={()=>{setUnlocked(false);setV("home");}} className="pf-personal-back">←</button>
+        <button onClick={()=>setV("home")} className="pf-personal-back">←</button>
         <button onClick={()=>setAddDebtOpen(true)} className="pf-add-debt-top-button">+ ADD DEBT</button>
-        <button onClick={()=>{setUnlocked(false);setV("home");}} className="pf-personal-lock">Lock</button>
+        
       </div>
     </div>
     <section className="pf-overview-card" aria-label="Finansal ilerleme özeti">
