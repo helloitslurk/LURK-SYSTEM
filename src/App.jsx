@@ -2326,10 +2326,10 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const trendMax=Math.max(1,...paymentTrend.map(x=>x.value));
   const progressPct=originalTotal>0?Math.min(100,paidTotal/originalTotal*100):0;
   const lurkOrder=["holdon","yemeksepeti","mozaik"];
-  const lurkDebts=debts.filter(d=>d.category==="lurk"&&d.id!=="holdon").sort((a,b)=>lurkOrder.indexOf(a.id)-lurkOrder.indexOf(b.id));
+  const lurkDebts=sortDebtRows(debts.filter(d=>d.category==="lurk"&&d.id!=="holdon"),"lurk",lurkOrder);
   const installmentDebts=debts.filter(d=>d.category==="installment").sort((a,b)=>["beliz-plan","ruhsat","ucuncuoglu","heyz"].indexOf(a.id)-["beliz-plan","ruhsat","ucuncuoglu","heyz"].indexOf(b.id));
   const fiddleOrder=["fiddle","fiddle-tyres","fiddle-stop","fiddle-insurance","fiddle-inspection","a2"];
-  const fiddleDebts=debts.filter(d=>d.category==="fiddle").sort((a,b)=>fiddleOrder.indexOf(a.id)-fiddleOrder.indexOf(b.id));
+  const fiddleDebts=sortDebtRows(debts.filter(d=>d.category==="fiddle"),"fiddle",fiddleOrder);
   const folderStats=list=>{
     const total=list.reduce((sum,d)=>sum+(Number(d.total)||0),0);
     const paidAmount=list.reduce((sum,d)=>sum+paid(d),0);
@@ -2347,27 +2347,37 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const installmentStats=folderStats(installmentDebts);
   const fiddleStats=folderStats(fiddleDebts);
   const freedomIds=["kyk","hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"];
-  const freedomDebts=debts.filter(d=>d.category==="freedom"||freedomIds.includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP"));  const activeFreedomDebts=freedomDebts.filter(d=>remaining(d)>0);
+  const freedomDebts=sortDebtRows(debts.filter(d=>d.category==="freedom"||freedomIds.includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")),"freedom");  const activeFreedomDebts=freedomDebts.filter(d=>remaining(d)>0);
   const completedFreedomDebts=freedomDebts.filter(d=>remaining(d)<=0);
   const freedomStats=folderStats(freedomDebts);
-  function renderFolderDebtTile(d,lockCompleted=false,showManagementActions=true){
+  function reorderDebtRows(list,sourceId,targetId,groupKey){
+    if(!sourceId||!targetId||sourceId===targetId)return;
+    const ordered=list.slice();
+    const from=ordered.findIndex(d=>d.id===sourceId),to=ordered.findIndex(d=>d.id===targetId);
+    if(from<0||to<0)return;
+    const [moved]=ordered.splice(from,1);ordered.splice(to,0,moved);
+    const positions=new Map(ordered.map((d,i)=>[d.id,i]));
+    setDebts(prev=>prev.map(d=>positions.has(d.id)?{...d,sortGroup:groupKey,sortOrder:positions.get(d.id)}:d));
+  }
+  function sortDebtRows(list,groupKey,fallbackOrder=[]){
+    return list.slice().sort((a,b)=>{
+      const ao=a.sortGroup===groupKey?Number(a.sortOrder):null,bo=b.sortGroup===groupKey?Number(b.sortOrder):null;
+      if(ao!==null&&bo!==null)return ao-bo;
+      if(ao!==null)return -1;if(bo!==null)return 1;
+      const ai=fallbackOrder.indexOf(a.id),bi=fallbackOrder.indexOf(b.id);
+      if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);
+      return 0;
+    });
+  }
+  function renderFolderDebtTile(d,lockCompleted=false,showManagementActions=true,orderList=[],groupKey=""){
     const isPaid=remaining(d)<=0;
     const isLockedComplete=lockCompleted&&isPaid;
-    return <article key={d.id} className={"pf-debt-row"+(isPaid?" is-paid":"")+(isLockedComplete?" is-locked-complete":"")} onClick={()=>setExpandedTile({type:"folder",debt:d})}>
+    return <article key={d.id} draggable onDragStart={e=>{setDraggingDebtId(d.id);e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",d.id);}} onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect="move";}} onDrop={e=>{e.preventDefault();reorderDebtRows(orderList,draggingDebtId||e.dataTransfer.getData("text/plain"),d.id,groupKey);setDraggingDebtId(null);}} onDragEnd={()=>setDraggingDebtId(null)} className={"pf-debt-row"+(isPaid?" is-paid":"")+(isLockedComplete?" is-locked-complete":"")} onClick={()=>setExpandedTile({type:"folder",debt:d})}>
       <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b>{isPaid&&<span className="pf-debt-complete-tag">✓ TAMAMLANDI</span>}</div>
       <div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div>
       <div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
       <div className="pf-debt-row-actions">{!isPaid&&<button className="pf-debt-row-pay" onClick={e=>{e.stopPropagation();setPaymentFor(d);setAmount("");setNotee("");}}>PAYMENT</button>}{showManagementActions&&<><button onClick={e=>{e.stopPropagation();openDebtEditor(d);}}>EDIT</button><button onClick={e=>{e.stopPropagation();setHistoryDebt(d);}}>HAREKETLER</button></>}</div>
     </article>;
-  }
-  function reorderVisibleDebts(sourceId,targetId){
-    if(!sourceId||!targetId||sourceId===targetId)return;
-    const ordered=visibleDebts.slice();
-    const from=ordered.findIndex(d=>d.id===sourceId),to=ordered.findIndex(d=>d.id===targetId);
-    if(from<0||to<0)return;
-    const [moved]=ordered.splice(from,1);ordered.splice(to,0,moved);
-    const positions=new Map(ordered.map((d,i)=>[d.id,i]));
-    setDebts(prev=>prev.map(d=>positions.has(d.id)?{...d,sortOrder:positions.get(d.id)}:d));
   }
   const personalDebtPool=debts.filter(d=>d.category!=="lurk"&&d.category!=="installment"&&d.category!=="fiddle"&&d.category!=="freedom"&&d.category!=="custom"&&!freedomIds.includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")&&(filter==="All"||d.group===filter));
   const completedPersonalDebts=personalDebtPool.filter(d=>remaining(d)<=0);
@@ -2402,10 +2412,10 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
     </section>
     <div id="pf-all-debts" style={{padding:"0 16px 16px",width:"100%",maxWidth:"none",margin:0,boxSizing:"border-box"}}>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FREEDOM PLAN</h3>
-        <div className="pf-installment-tiles pf-folder-debt-tiles">{activeFreedomDebts.map(d=>renderFolderDebtTile(d,false,false))}</div>{completedFreedomDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFreedomDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedFreedomDebts.map(d=>renderFolderDebtTile(d,false,false))}</div></details>}
+        <div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(activeFreedomDebts,"freedom").map(d=>renderFolderDebtTile(d,false,false,sortDebtRows(activeFreedomDebts,"freedom"),"freedom"))}</div>{completedFreedomDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFreedomDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(completedFreedomDebts,"freedom-completed").map(d=>renderFolderDebtTile(d,false,false,sortDebtRows(completedFreedomDebts,"freedom-completed"),"freedom-completed"))}</div></details>}
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">LURK</h3>
-        <div className="pf-installment-tiles pf-folder-debt-tiles">{activeLurkDebts.map(d=>renderFolderDebtTile(d,false,false))}</div>{completedLurkDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedLurkDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedLurkDebts.map(d=>renderFolderDebtTile(d,false,false))}</div></details>}
+        <div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(activeLurkDebts,"lurk").map(d=>renderFolderDebtTile(d,false,false,sortDebtRows(activeLurkDebts,"lurk"),"lurk"))}</div>{completedLurkDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedLurkDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(completedLurkDebts,"lurk-completed").map(d=>renderFolderDebtTile(d,false,false,sortDebtRows(completedLurkDebts,"lurk-completed"),"lurk-completed"))}</div></details>}
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">INSTALLMENTS</h3>
         <div className="pf-debt-row-list">{installmentDebts.map(d=>{const paidCount=(d.installments||[]).filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length;const next=(d.installments||[]).find(i=>Number(i.paid||0)<Number(i.amount||0));return <article className="pf-debt-row" key={d.id}>
@@ -2414,9 +2424,9 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         </article>})}</div>
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FIDDLE III</h3>
-        <div className="pf-installment-tiles pf-folder-debt-tiles">{activeFiddleDebts.map(d=>renderFolderDebtTile(d,true,false))}</div>{completedFiddleDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFiddleDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedFiddleDebts.map(d=>renderFolderDebtTile(d,true,false))}</div></details>}
+        <div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(activeFiddleDebts,"fiddle").map(d=>renderFolderDebtTile(d,true,false,sortDebtRows(activeFiddleDebts,"fiddle"),"fiddle"))}</div>{completedFiddleDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFiddleDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(completedFiddleDebts,"fiddle-completed").map(d=>renderFolderDebtTile(d,true,false,sortDebtRows(completedFiddleDebts,"fiddle-completed"),"fiddle-completed"))}</div></details>}
       </section>
-      {[...new Set(debts.filter(d=>d.category==="custom"&&d.folder).map(d=>d.folder))].map(folder=><section className="pf-folder-section" key={folder}><h3 className="pf-folder-heading">{folder}</h3><div className="pf-installment-tiles pf-folder-debt-tiles">{debts.filter(d=>d.category==="custom"&&d.folder===folder).map(renderFolderDebtTile)}</div></section>)}
+      {[...new Set(debts.filter(d=>d.category==="custom"&&d.folder).map(d=>d.folder))].map(folder=><section className="pf-folder-section" key={folder}><h3 className="pf-folder-heading">{folder}</h3><div className="pf-installment-tiles pf-folder-debt-tiles">{sortDebtRows(debts.filter(d=>d.category==="custom"&&d.folder===folder),"custom:"+folder).map(d=>renderFolderDebtTile(d,false,true,sortDebtRows(debts.filter(x=>x.category==="custom"&&x.folder===folder),"custom:"+folder),"custom:"+folder))}</div></section>)}
 <div className="lurk-personal-debt-list pf-debt-row-list">
         {visibleDebts.map(d=>{const done=remaining(d)<=0;return <article key={d.id} className={"pf-debt-row"+(done?" is-paid":"")} onClick={()=>setExpandedTile({type:"personal",debt:d})}>
           <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b><span className="pf-debt-row-subtitle">{d.group==="Personal"?"PERSONAL":"BUSINESS"}</span></div><div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
