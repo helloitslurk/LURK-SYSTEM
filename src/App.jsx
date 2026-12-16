@@ -2253,16 +2253,24 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   }
   useEffect(()=>{
     if(!unlocked)return;
-    const movedIds=new Set(["ucuncuoglu","beliz-plan","ruhsat","heyz"]);
+    const movedIds=new Set(["beliz-plan","ruhsat","heyz"]);
     const lurkIds=new Set(["holdon","yemeksepeti","mozaik"]);
     const fiddleIds=new Set(["fiddle","fiddle-tyres","fiddle-stop","fiddle-insurance","fiddle-inspection","a2"]);
     const freedomIds=new Set(["vodafone","hepsiburada-limiti","hepsifinans","kyk","beliz","ablam","peep"]);
     const placeholderIds=new Set(["lurk-installment-annem","lurk-installment-ucuncuoglu","lurk-installment-beliz"]);
     setDebts(prev=>migratePersonalDebtRecords(prev)
       .filter(d=>!placeholderIds.has(d.id)&&d.id!=="yildiz")
-      .map(d=>movedIds.has(d.id)?{
+      .map(d=>d.id==="ucuncuoglu"?{
         ...d,
-        name:d.id==="ruhsat"?"Annem Ruhsat Installmenti":d.id==="ucuncuoglu"?"Ucuncuoglu Real Estate":d.id==="beliz-plan"?"Beliz Installment":"Heyz Installment",
+        name:"Ucuncuoglu Real Estate",
+        total:130000,
+        category:"custom",
+        folder:"Ufak Tefek",
+        installments:[],
+        payments:(d.payments||[]).map(({installmentId,installmentLabel,...payment})=>payment)
+      }:movedIds.has(d.id)?{
+        ...d,
+        name:d.id==="ruhsat"?"Annem Ruhsat Installmenti":d.id==="beliz-plan"?"Beliz Installment":"Heyz Installment",
         category:"installment",
         group:"Installments"
       } :lurkIds.has(d.id)?{...d,category:"lurk",folder:"LURK"}:fiddleIds.has(d.id)?{
