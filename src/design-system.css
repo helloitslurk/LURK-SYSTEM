@@ -4865,3 +4865,60 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
  .lurk-app .lurk-tables-screen .lurk-tables-toolbar-actions{gap:6px!important}
  .lurk-app .lurk-tables-screen .lurk-takeaway-inline,.lurk-app .lurk-tables-screen .lurk-add-table-inline{font-size:11px!important;padding:8px 9px!important;white-space:nowrap!important}
 }
+
+
+/* Personal Finance: calm, progress-first overview. Keep the remaining balance behind a deliberate detail action. */
+.personal-finance.pf-redesign .pf-overview-card{
+  margin:12px 16px 22px!important;
+  padding:20px 22px 15px!important;
+  border:1px solid rgba(150,181,139,.22)!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#24352b 0%,#1b2921 100%)!important;
+  color:#f3f7ef!important;
+  box-shadow:0 7px 22px rgba(9,20,12,.12)!important;
+}
+.personal-finance.pf-redesign .pf-overview-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+}
+.personal-finance.pf-redesign .pf-overview-eyebrow{
+  display:block!important;color:#a8c29a!important;font-size:9px!important;font-weight:800!important;letter-spacing:.15em!important;margin-bottom:5px!important;
+}
+.personal-finance.pf-redesign .pf-overview-heading h2{
+  margin:0!important;color:#f3f7ef!important;font-size:17px!important;font-weight:750!important;letter-spacing:-.3px!important;
+}
+.personal-finance.pf-redesign .pf-overview-percent{
+  color:#b7df53!important;font-size:25px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important;
+}
+.personal-finance.pf-redesign .pf-overview-track{
+  height:8px!important;margin:17px 0 9px!important;overflow:hidden!important;border-radius:20px!important;background:rgba(255,255,255,.12)!important;
+}
+.personal-finance.pf-redesign .pf-overview-track i{
+  display:block!important;height:100%!important;border-radius:20px!important;background:#a9d83f!important;transition:width .25s ease!important;
+}
+.personal-finance.pf-redesign .pf-overview-progress-meta{
+  display:flex!important;justify-content:space-between!important;gap:12px!important;color:#bdcbbd!important;font-size:10px!important;font-variant-numeric:tabular-nums!important;
+}
+.personal-finance.pf-redesign .pf-overview-divider{
+  height:1px!important;margin:16px 0 13px!important;background:rgba(255,255,255,.12)!important;
+}
+.personal-finance.pf-redesign .pf-overview-stats{
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;
+}
+.personal-finance.pf-redesign .pf-overview-stats>div{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+.personal-finance.pf-redesign .pf-overview-stats>div+div{border-left:1px solid rgba(255,255,255,.12)!important;padding-left:16px!important}
+.personal-finance.pf-redesign .pf-overview-stats span{
+  color:#a9b9aa!important;font-size:9px!important;font-weight:800!important;letter-spacing:.1em!important;
+}
+.personal-finance.pf-redesign .pf-overview-stats strong{
+  color:#f4f7f1!important;font-size:18px!important;font-weight:750!important;font-variant-numeric:tabular-nums!important;overflow-wrap:anywhere!important;
+}
+.personal-finance.pf-redesign .pf-overview-detail-link{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;margin:14px 0 0!important;padding:0!important;border:0!important;background:transparent!important;color:#b9d98a!important;font-size:10px!important;font-weight:650!important;cursor:pointer!important;
+}
+.personal-finance.pf-redesign .pf-overview-detail-link span{font-size:13px!important}
+@media(max-width:600px){
+  .personal-finance.pf-redesign .pf-overview-card{margin:10px 12px 18px!important;padding:17px 16px 13px!important}
+  .personal-finance.pf-redesign .pf-overview-heading h2{font-size:15px!important}
+  .personal-finance.pf-redesign .pf-overview-stats strong{font-size:16px!important}
+  .personal-finance.pf-redesign .pf-overview-progress-meta{font-size:9px!important}
+}
