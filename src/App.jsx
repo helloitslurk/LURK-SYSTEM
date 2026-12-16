@@ -2382,8 +2382,8 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const personalDebtPool=debts.filter(d=>d.category!=="lurk"&&d.category!=="installment"&&d.category!=="fiddle"&&d.category!=="freedom"&&d.category!=="custom"&&!freedomIds.includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")&&(filter==="All"||d.group===filter));
   const completedPersonalDebts=personalDebtPool.filter(d=>remaining(d)<=0);
   const visibleDebts=sortDebtRows(personalDebtPool.filter(d=>remaining(d)>0),"personal").sort((a,b)=>{
-    const ao=a.sortOrder!==undefined?Number(a.sortOrder):null;
-    const bo=b.sortOrder!==undefined?Number(b.sortOrder):null;
+    const ao=a.sortGroup==="personal"&&a.sortOrder!==undefined?Number(a.sortOrder):null;
+    const bo=b.sortGroup==="personal"&&b.sortOrder!==undefined?Number(b.sortOrder):null;
     if(ao!==null&&bo!==null)return ao-bo;
     if(ao!==null)return -1;if(bo!==null)return 1;
     return remaining(a)-remaining(b);
