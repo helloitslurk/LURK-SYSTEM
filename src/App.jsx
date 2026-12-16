@@ -2394,6 +2394,20 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         <button onClick={()=>{setUnlocked(false);setV("home");}} className="pf-personal-lock">Lock</button>
       </div>
     </div>
+    <section className="pf-overview-card" aria-label="Finansal ilerleme özeti">
+      <div className="pf-overview-heading">
+        <div><span className="pf-overview-eyebrow">GENEL İLERLEME</span><h2>Özgürleşme Operasyonu</h2></div>
+        <strong className="pf-overview-percent">%{progressPct.toFixed(0)}</strong>
+      </div>
+      <div className="pf-overview-track"><i style={{width:progressPct+"%"}}/></div>
+      <div className="pf-overview-progress-meta"><span>{money(paidTotal)} ödendi</span><span>{money(originalTotal)} başlangıç toplamı</span></div>
+      <div className="pf-overview-divider"/>
+      <div className="pf-overview-stats">
+        <div><span>TOPLAM ÖDENEN</span><strong>{money(paidTotal)}</strong></div>
+        <div><span>AKTİF KAYIT</span><strong>{debts.filter(d=>remaining(d)>0).length}</strong></div>
+      </div>
+      <button className="pf-overview-detail-link" onClick={()=>setShowDebtBreakdown(true)}>Kalan tutarların detayını görüntüle <span>↗</span></button>
+    </section>
     <div id="pf-all-debts" style={{padding:"0 16px 16px",width:"100%",maxWidth:"none",margin:0,boxSizing:"border-box"}}>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FREEDOM PLAN</h3>
         <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeFreedomDebts,...completedFreedomDebts].map(d=>renderFolderDebtTile(d,false,false))}</div>
@@ -2440,17 +2454,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
           
         </article>})}
       </div>
-      <section className="pf-personal-summary pf-personal-summary-bottom">
-        <div className="pf-personal-metrics">
-          <article className="pf-total-debt-trigger" role="button" tabIndex={0} onClick={()=>setShowDebtBreakdown(true)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setShowDebtBreakdown(true);}}} aria-label="Toplam kalan borç detaylarını aç"><span>TOPLAM KALAN BORÇ</span><strong>{money(total)}</strong><small>{debts.filter(d=>remaining(d)>0).length} aktif kayıt · Detayları gör ↗</small></article>
-          <article><span>TOPLAM ÖDENEN</span><strong>{money(paidTotal)}</strong><small>Kaydedilen tüm ödemeler</small></article>
-        </div>
-        <section className="pf-personal-progress">
-          <div className="pf-personal-progress-top"><b>Özgürleşme Operasyonu</b><strong>%{progressPct.toFixed(0)}</strong></div>
-          <div className="pf-progress-track"><div style={{width:progressPct+"%"}}/></div>
-          <div className="pf-personal-progress-foot"><span>{money(paidTotal)} ödendi</span><span>{money(originalTotal)} toplam borç</span></div>
-        </section>
-      </section>
+
     </div>
 {expandedTile&&<div className="pf-tile-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setExpandedTile(null);}}><div className="pf-tile-modal" role="dialog" aria-modal="true" aria-label="Payment detail"><button className="pf-tile-modal-close" onClick={()=>setExpandedTile(null)} aria-label="Close">×</button>{expandedTile.type==="folder"&&(()=>{const d=expandedTile.debt;const isPaid=remaining(d)<=0;return <article className={"pf-installment-tile pf-folder-debt-tile pf-tile-expanded"+(isPaid?" is-paid":"")}>{isPaid&&<div className="pf-tile-state">✓</div>}<b className="pf-tile-label">{d.name}</b><strong>{money(d.total)}</strong><span className="pf-tile-date">{isPaid?"TAMAMLANDI":money(remaining(d))+" KALDI"}</span><div className="pf-folder-debt-progress"><i style={{width:pct(d)+"%"}}/></div><small className="pf-folder-debt-paid">{pct(d).toFixed(0)}% · {money(paid(d))} / {money(d.total)}</small><div className="pf-folder-debt-actions">{!isPaid&&<button className="pf-tile-pay" onClick={()=>{setPaymentFor(d);setAmount("");setNotee("");setExpandedTile(null);}}>PAYMENT</button>}<button className="pf-folder-debt-action" onClick={()=>{openDebtEditor(d);setExpandedTile(null);}}>EDIT</button><button className="pf-folder-debt-action" onClick={()=>{setHistoryDebt(d);setExpandedTile(null);}}>HAREKETLER</button></div></article>;})()}{expandedTile.type==="installment"&&(()=>{const {debt:d,inst,index}=expandedTile;const isPaid=Number(inst.paid||0)>=Number(inst.amount||0);return <article className={"pf-installment-tile pf-tile-expanded"+(isPaid?" is-paid":"")}>{isPaid&&<div className="pf-tile-state">✓</div>}<b className="pf-tile-label">{inst.label||((index+1)+". Taksit")}</b><strong>{money(inst.amount)}</strong><span className="pf-tile-date">{inst.due?new Date(inst.due+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):"Tarih yok"}</span>{isPaid?<div className="pf-tile-complete">ÖDENDİ</div>:<button className="pf-tile-pay" onClick={()=>{payInstallment(d,inst);setExpandedTile(null);}}>PAYMENT</button>}<div className="pf-tile-expanded-meta">Ödenen: {money(inst.paid)}<br/>Kalan: {money(Math.max(0,Number(inst.amount||0)-Number(inst.paid||0)))}</div></article>;})()}{expandedTile.type==="personal"&&(()=>{const d=expandedTile.debt;const done=remaining(d)<=0;return <article className={"lurk-achievement-card pf-personal-achievement-card pf-tile-expanded"+(done?" is-paid":"")}><div className="pf-achievement-card-top"><div className="pf-achievement-card-icon">{done?"✓":d.group==="Personal"?"👤":"◈"}</div><span className={"pf-achievement-status"+(done?" is-paid":"")}>{done?"COMPLETED":d.group.toUpperCase()}</span></div><div className="pf-achievement-debt-name">{d.name}</div><div className="pf-achievement-amount">{money(remaining(d))}<small>REMAINING</small></div><div className="pf-achievement-total">TOTAL · {money(d.total)}</div><div className="pf-achievement-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-achievement-progress-meta"><span>PAID {money(paid(d))}</span><b>%{pct(d).toFixed(0)}</b></div>{(d.installments||[]).length>0&&<div className="pf-achievement-installments"><div className="pf-tile-expanded-meta">INSTALLMENTS · {(d.installments||[]).filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length}/{d.installments.length} PAID</div>{(d.installments||[]).map(inst=>{const paidInst=Number(inst.paid||0)>=Number(inst.amount||0);return <div className="pf-achievement-installment" key={inst.id}><div><b>{inst.label}</b><small>{inst.due||"Date yok"} · {money(inst.paid)} / {money(inst.amount)}</small></div>{!paidInst&&<button onClick={()=>{payInstallment(d,inst);setExpandedTile(null);}}>PAY</button>}</div>})}</div>}<div className="pf-achievement-actions">{!done&&<button className="pf-achievement-pay" onClick={()=>{setPaymentFor(d);setAmount("");setNotee("");setExpandedTile(null);}}>+ PAYMENT</button>}<button onClick={()=>{openDebtEditor(d);setExpandedTile(null);}}>EDIT</button><button onClick={()=>{setHistoryDebt(d);setExpandedTile(null);}}>HAREKETLER</button></div></article>;})()}</div></div>}{showDebtBreakdown&&<Modal><div className="lurk-simple-modal pf-debt-breakdown-modal">
       <div className="lurk-eyebrow">PERSONAL FINANCE · BREAKDOWN</div>
