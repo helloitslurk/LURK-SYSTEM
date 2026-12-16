@@ -4971,3 +4971,30 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-row-heading:before{content:'⠿';color:#718477;font-size:16px;line-height:1;margin-right:7px;flex-shrink:0}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-row-heading{justify-content:flex-start}
 .lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-row-subtitle,.lurk-root .lurk-app .personal-finance.pf-redesign .pf-debt-row[draggable="true"] .pf-debt-complete-tag{margin-left:auto}
+
+
+/* Expandable installment plans */
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan{width:100%;min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.10);border-radius:13px;background:linear-gradient(110deg,#18231c,#111a14);color:#edf4ee}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan-summary{display:flex;align-items:center;gap:16px;width:100%;padding:15px 17px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan-summary .pf-debt-row-main{flex:1;min-width:0}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan-chevron{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border:1px solid rgba(255,255,255,.12);border-radius:50%;color:#a9b9ad;font-size:18px;line-height:1}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan.is-open{border-color:rgba(112,217,139,.3)}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-list{padding:0 14px 12px;border-top:1px solid rgba(255,255,255,.08)}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-row{display:flex;align-items:center;gap:14px;min-width:0;padding:12px 3px;border-bottom:1px solid rgba(255,255,255,.065)}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-row:last-child{border-bottom:0}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-info,.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-amount{display:grid;gap:4px;min-width:0}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-info{flex:1}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-info b{font-size:12px;color:#edf4ee}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-info span,.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-amount small{font-size:10px;color:#91a095}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-amount{text-align:right}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-amount strong{font-size:12px;font-variant-numeric:tabular-nums}
+.lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-row .pf-debt-row-pay{min-width:92px;min-height:32px}
+@media(max-width:700px){
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan-summary{padding:13px;gap:9px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan-summary .pf-debt-row-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-plan-summary .pf-debt-row-subtitle{white-space:normal;margin-left:0}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-row{gap:8px;flex-wrap:wrap}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-info{flex-basis:40%}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-amount{flex:1}
+ .lurk-root .lurk-app .personal-finance.pf-redesign .pf-installment-detail-row .pf-debt-row-pay{min-width:82px;padding:0 8px}
+}
