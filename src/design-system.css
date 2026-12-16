@@ -5299,3 +5299,18 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
  .lurk-root .lurk-app .pf-tile-modal{width:calc(100vw - 28px)!important;padding-top:46px!important}
  .lurk-root .lurk-app .pf-tile-modal>.pf-tile-expanded{padding:20px!important}
 }
+
+
+/* Sidebar logo asset is dark artwork; invert it for the dark navigation surface. */
+.lurk-root .lurk-shell-sidebar .lurk-shell-brand img{
+  display:block!important;
+  width:112px!important;
+  height:42px!important;
+  max-height:42px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  filter:brightness(0) invert(1)!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.lurk-root-collapsed .lurk-shell-sidebar .lurk-shell-brand img{display:none!important}
