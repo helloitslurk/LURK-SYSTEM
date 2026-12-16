@@ -5266,3 +5266,36 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
  .lurk-app .lurk-modal-panel:has(.pf-history-modal){width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(88dvh - 10px)!important;padding:16px 14px 22px!important}
  .lurk-app .pf-history-modal .pf-history-modal-row{gap:8px!important}
 }
+
+
+/* Personal Finance card detail: remove the nested popup shell.
+   The expanded debt card itself is the single visible surface. */
+.lurk-root .lurk-app .pf-tile-modal{
+  width:min(460px,calc(100vw - 32px))!important;
+  max-width:460px!important;
+  padding:50px 0 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.lurk-root .lurk-app .pf-tile-modal>.pf-tile-expanded{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  border:1px solid rgba(151,190,128,.3)!important;
+  border-radius:20px!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.38)!important;
+}
+.lurk-root .lurk-app .pf-tile-modal-close{
+  top:4px!important;
+  right:0!important;
+  background:#243b2d!important;
+  border:1px solid rgba(220,238,220,.24)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.25)!important;
+}
+@media(max-width:600px){
+ .lurk-root .lurk-app .pf-tile-modal{width:calc(100vw - 28px)!important;padding-top:46px!important}
+ .lurk-root .lurk-app .pf-tile-modal>.pf-tile-expanded{padding:20px!important}
+}
