@@ -2409,10 +2409,10 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
     </section>
     <div id="pf-all-debts" style={{padding:"0 16px 16px",width:"100%",maxWidth:"none",margin:0,boxSizing:"border-box"}}>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FREEDOM PLAN</h3>
-        <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeFreedomDebts,...completedFreedomDebts].map(d=>renderFolderDebtTile(d,false,false))}</div>
+        <div className="pf-installment-tiles pf-folder-debt-tiles">{activeFreedomDebts.map(d=>renderFolderDebtTile(d,false,false))}</div>{completedFreedomDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFreedomDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedFreedomDebts.map(d=>renderFolderDebtTile(d,false,false))}</div></details>}
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">LURK</h3>
-        <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeLurkDebts,...completedLurkDebts].map(d=>renderFolderDebtTile(d,false,false))}</div>
+        <div className="pf-installment-tiles pf-folder-debt-tiles">{activeLurkDebts.map(d=>renderFolderDebtTile(d,false,false))}</div>{completedLurkDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedLurkDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedLurkDebts.map(d=>renderFolderDebtTile(d,false,false))}</div></details>}
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">INSTALLMENTS</h3>
         <div className="pf-installment-plans">{installmentDebts.map(d=><section className="pf-plan-row" key={d.id}>
@@ -2431,7 +2431,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
           </section>)}</div>
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FIDDLE III</h3>
-        <div className="pf-installment-tiles pf-folder-debt-tiles">{[...activeFiddleDebts,...completedFiddleDebts].map(d=>renderFolderDebtTile(d,true,false))}</div>
+        <div className="pf-installment-tiles pf-folder-debt-tiles">{activeFiddleDebts.map(d=>renderFolderDebtTile(d,true,false))}</div>{completedFiddleDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedFiddleDebts.length}</span></summary><div className="pf-installment-tiles pf-folder-debt-tiles">{completedFiddleDebts.map(d=>renderFolderDebtTile(d,true,false))}</div></details>}
       </section>
       {[...new Set(debts.filter(d=>d.category==="custom"&&d.folder).map(d=>d.folder))].map(folder=><section className="pf-folder-section" key={folder}><h3 className="pf-folder-heading">{folder}</h3><div className="pf-installment-tiles pf-folder-debt-tiles">{debts.filter(d=>d.category==="custom"&&d.folder===folder).map(renderFolderDebtTile)}</div></section>)}
 <div className="lurk-personal-debt-list pf-achievement-debt-grid">
