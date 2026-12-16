@@ -2182,6 +2182,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const [showCompletedInstallments,setShowCompletedInstallments]=useState(false);
   const [showCompletedFiddle,setShowCompletedFiddle]=useState(false);
   const [showInstallments,setShowInstallments]=useState(true);
+  const [expandedInstallmentPlan,setExpandedInstallmentPlan]=useState(null);
   const [showFiddle,setShowFiddle]=useState(true);
   const [showFreedom,setShowFreedom]=useState(true);
   const [filter,setFilter]=useState("All");
@@ -2416,9 +2417,16 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         <div className="pf-debt-row-list">{sortDebtRows(activeLurkDebts,"lurk").map(d=>renderFolderDebtTile(d,false,false,sortDebtRows(activeLurkDebts,"lurk"),"lurk"))}</div>{completedLurkDebts.length>0&&<details className="pf-completed-records"><summary>TAMAMLANANLAR <span>{completedLurkDebts.length}</span></summary><div className="pf-debt-row-list">{sortDebtRows(completedLurkDebts,"lurk-completed").map(d=>renderFolderDebtTile(d,false,false,sortDebtRows(completedLurkDebts,"lurk-completed"),"lurk-completed"))}</div></details>}
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">INSTALLMENTS</h3>
-        <div className="pf-debt-row-list">{installmentDebts.map(d=>{const paidCount=(d.installments||[]).filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length;const next=(d.installments||[]).find(i=>Number(i.paid||0)<Number(i.amount||0));return <article className="pf-debt-row" key={d.id}>
-          <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b><span className="pf-debt-row-subtitle">{paidCount}/{(d.installments||[]).length} taksit tamamlandı</span></div><div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
-          {next?<button className="pf-debt-row-pay" onClick={()=>payInstallment(d,next)}>PAYMENT</button>:<span className="pf-debt-complete-tag">✓ TAMAMLANDI</span>}
+        <div className="pf-debt-row-list pf-installment-plan-list">{installmentDebts.map(d=>{const items=d.installments||[];const paidCount=items.filter(i=>Number(i.paid||0)>=Number(i.amount||0)).length;const next=items.find(i=>Number(i.paid||0)<Number(i.amount||0));const nextDate=next?.due?new Date(next.due+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"numeric"}):"Tarih yok";const isOpen=expandedInstallmentPlan===d.id;return <article className={"pf-installment-plan"+(isOpen?" is-open":"")} key={d.id}>
+          <button type="button" className="pf-installment-plan-summary" aria-expanded={isOpen} onClick={()=>setExpandedInstallmentPlan(isOpen?null:d.id)}>
+            <div className="pf-debt-row-main"><div className="pf-debt-row-heading"><b>{d.name}</b><span className="pf-debt-row-subtitle">{paidCount}/{items.length} TAKSİT · {next?"SIRADAKİ "+nextDate:"TAMAMLANDI"}</span></div><div className="pf-debt-row-progress"><i style={{width:pct(d)+"%"}}/></div><div className="pf-debt-row-values"><span><small>ÖDENEN</small><strong>{money(paid(d))}</strong></span><span><small>KALAN</small><strong>{money(remaining(d))}</strong></span><span><small>TAMAMLANMA</small><strong>%{pct(d).toFixed(0)}</strong></span></div></div>
+            <span className="pf-installment-plan-chevron">{isOpen?"−":"＋"}</span>
+          </button>
+          {isOpen&&<div className="pf-installment-detail-list">{items.map((inst,index)=>{const itemPaid=Number(inst.paid||0);const itemAmount=Number(inst.amount||0);const itemDone=itemPaid>=itemAmount;const itemLeft=Math.max(0,itemAmount-itemPaid);return <div className={"pf-installment-detail-row"+(itemDone?" is-paid":"")} key={inst.id||index}>
+              <div className="pf-installment-detail-info"><b>{inst.label||((index+1)+". Taksit")}</b><span>{inst.due?new Date(inst.due+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):"Tarih yok"}</span></div>
+              <div className="pf-installment-detail-amount"><strong>{money(itemAmount)}</strong><small>{itemDone?"ÖDENDİ":itemPaid>0?money(itemPaid)+" ödendi · "+money(itemLeft)+" kaldı":"ÖDENMEDİ"}</small></div>
+              {itemDone?<span className="pf-debt-complete-tag">✓</span>:<button type="button" className="pf-debt-row-pay" onClick={()=>payInstallment(d,inst)}>PAYMENT</button>}
+            </div>})}</div>}
         </article>})}</div>
       </section>
 <section className="pf-folder-section"><h3 className="pf-folder-heading">FIDDLE III</h3>
