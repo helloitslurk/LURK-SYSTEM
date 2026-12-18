@@ -1408,7 +1408,8 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  const revenueExcluded=o=>!!o.revenueExcluded||isNovemberLurkPlusOrder(o);
  const todayOrders=orders.filter(o=>o.date===today&&!o.partialPayment&&o.status!=="cancelled");
  const todayRevenue=todayOrders.reduce((sum,o)=>sum+(revenueExcluded(o)?0:(Number(o.total)||0)),0);
- const avgOrder=todayOrders.length?todayRevenue/todayOrders.length:0;
+ const monthOrders=orders.filter(o=>String(o.date||"").slice(0,7)===clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0")&&!o.partialPayment&&o.status!=="cancelled");
+ const monthRevenue=monthOrders.reduce((sum,o)=>sum+(revenueExcluded(o)?0:(Number(o.total)||0)),0);
  const money=v=>balancesVisible?fm(v):"••••••";
  const openTables=tables.filter(t=>t.s==="o"&&!t.isTakeAway);
  const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
@@ -1417,18 +1418,22 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  const topProducts=[...productTotals.values()].sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name,"tr")).slice(0,10);
  return <div className="lurk-screen lurk-home-screen ds-home lurk-dashboard-v2">
   <div className="lurk-dashboard-heading"><div className="lurk-dashboard-brand"><img src="/lurk-logo.svg" alt="LURK." className="lurk-dashboard-logo" /></div><button type="button" className={"lurk-open-status lurk-day-toggle "+(day?"is-open":"")} onClick={toggleDay} aria-label={day?"İşletme gününü kapat":"İşletme gününü aç"} title={day?"İşletme açık":"İşletme kapalı"}><span className="lurk-day-state-dot" aria-hidden="true"/><span>{day?"ON":"OFF"}</span></button></div>
-  <section className="lurk-kpi-grid lurk-home-kpis" style={{display:"block",width:"100%",maxWidth:"none",minWidth:0,gridColumn:"1 / -1",boxSizing:"border-box"}}>
-   <article className="lurk-kpi-card lurk-kpi-primary lurk-kpi-combined" style={{display:"block",width:"100%",maxWidth:"none",minWidth:0,boxSizing:"border-box",padding:0}}>
-    <div className="lurk-home-kpi-metrics" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",width:"100%",minWidth:0,boxSizing:"border-box"}}>
-     <div className="lurk-home-kpi-metric is-revenue"><span>Today's Revenue</span><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders</small></div>
-     <div className="lurk-home-kpi-metric"><span>Orders</span><strong>{todayOrders.length}</strong><small>Today</small></div>
-     <div className="lurk-home-kpi-metric"><span>Average Order Value</span><strong>{money(avgOrder)}</strong><small>Today</small></div>
-    </div>
-   </article>
+  <section className="lurk-home-revenue-card">
+   <div className="lurk-home-revenue-metric">
+    <span>TODAY'S REVENUE</span>
+    <strong>{money(todayRevenue)}</strong>
+    <small>{clock.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</small>
+   </div>
+   <div className="lurk-home-revenue-divider"/>
+   <div className="lurk-home-revenue-metric">
+    <span>THIS MONTH</span>
+    <strong>{money(monthRevenue)}</strong>
+    <small>{clock.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})}</small>
+   </div>
   </section>
   <section className="lurk-dashboard-lower">
    
-   <article className="lurk-chart-card" style={{gridColumn:"1 / -1"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:12}}><div><div style={{display:"flex",alignItems:"center",gap:9,flexWrap:"wrap"}}><h2 style={{margin:0}}>TOP 10 BEST-SELLING PRODUCTS</h2><span style={{display:"inline-flex",alignItems:"center",padding:"6px 9px",border:"1px solid #e3edcf",borderRadius:999,background:"#f3f8e9",color:"#70952c",fontSize:8,letterSpacing:".1em",fontWeight:900,whiteSpace:"nowrap"}}>{clock.toLocaleDateString("en-US",{month:"long"}).toUpperCase()} BEST SELLERS</span></div><small style={{color:"#7c887f",fontSize:10}}>{clock.toLocaleDateString("en-US",{month:"long"})} · Live sales count</small></div><span style={{fontSize:9,fontWeight:800,color:"#168d35",background:"#e8f5e9",borderRadius:20,padding:"6px 9px"}}>LIVE</span></div>{topProducts.length?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:"0 18px"}}>{topProducts.map((p,i)=><div key={p.name} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderTop:"1px solid #edf0ec",minWidth:0}}><span style={{width:25,height:25,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:i<3?"#e5f3e6":"#f1f4f1",color:i<3?"#168d35":"#68756b",fontSize:10,fontWeight:900}}>{i+1}</span><span style={{fontSize:12,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span><b style={{fontSize:12,color:"#168d35",whiteSpace:"nowrap"}}>{p.qty} pcs</b></div>)}</div>:<div style={{padding:"18px 0",fontSize:12,color:"#7c887f"}}>No completed sales this month yet.</div>}</article>
+   <article className="lurk-chart-card" style={{gridColumn:"1 / -1"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:12}}><div><div style={{display:"flex",alignItems:"center",gap:9,flexWrap:"wrap"}}><h2 style={{margin:0}}>TOP 10 BEST-SELLING PRODUCTS</h2><span style={{display:"inline-flex",alignItems:"center",padding:"6px 9px",border:"1px solid #e3edcf",borderRadius:999,background:"#f3f8e9",color:"#70952c",fontSize:8,letterSpacing:".1em",fontWeight:900,whiteSpace:"nowrap"}}>{clock.toLocaleDateString("en-US",{month:"long"}).toUpperCase()} BEST SELLERS</span></div><small style={{color:"#7c887f",fontSize:10}}>{clock.toLocaleDateString("en-US",{month:"long"})} · Live sales count</small></div><span style={{fontSize:9,fontWeight:800,color:"#168d35",background:"#e8f5e9",borderRadius:20,padding:"6px 9px"}}>LIVE</span></div>{topProducts.length?<div className="lurk-home-best-sellers-list" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:"0 18px"}}>{topProducts.map((p,i)=><div key={p.name} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderTop:"1px solid #edf0ec",minWidth:0}}><span style={{width:25,height:25,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:i<3?"#e5f3e6":"#f1f4f1",color:i<3?"#168d35":"#68756b",fontSize:10,fontWeight:900}}>{i+1}</span><span style={{fontSize:12,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span><b style={{fontSize:12,color:"#168d35",whiteSpace:"nowrap"}}>{p.qty} pcs</b></div>)}</div>:<div style={{padding:"18px 0",fontSize:12,color:"#7c887f"}}>No completed sales this month yet.</div>}</article>
   </section>
  </div>;
 }
