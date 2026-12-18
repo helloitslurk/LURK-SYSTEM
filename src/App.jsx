@@ -1417,9 +1417,9 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  const topProducts=[...productTotals.values()].sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name,"tr")).slice(0,10);
  return <div className="lurk-screen lurk-home-screen ds-home lurk-dashboard-v2">
   <div className="lurk-dashboard-heading"><div className="lurk-dashboard-brand"><img src="/lurk-logo.svg" alt="LURK." className="lurk-dashboard-logo" /></div><button type="button" className={"lurk-open-status lurk-day-toggle "+(day?"is-open":"")} onClick={toggleDay} aria-label={day?"İşletme gününü kapat":"İşletme gününü aç"} title={day?"İşletme açık":"İşletme kapalı"}><span className="lurk-day-state-dot" aria-hidden="true"/><span>{day?"ON":"OFF"}</span></button></div>
-  <section className="lurk-kpi-grid lurk-home-kpis">
-   <article className="lurk-kpi-card lurk-kpi-primary lurk-kpi-combined">
-    <div className="lurk-home-kpi-metrics">
+  <section className="lurk-kpi-grid lurk-home-kpis" style={{display:"block",width:"100%",maxWidth:"none",minWidth:0,gridColumn:"1 / -1",boxSizing:"border-box"}}>
+   <article className="lurk-kpi-card lurk-kpi-primary lurk-kpi-combined" style={{display:"block",width:"100%",maxWidth:"none",minWidth:0,boxSizing:"border-box",padding:0}}>
+    <div className="lurk-home-kpi-metrics" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",width:"100%",minWidth:0,boxSizing:"border-box"}}>
      <div className="lurk-home-kpi-metric is-revenue"><span>Today's Revenue</span><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders</small></div>
      <div className="lurk-home-kpi-metric"><span>Orders</span><strong>{todayOrders.length}</strong><small>Today</small></div>
      <div className="lurk-home-kpi-metric"><span>Average Order Value</span><strong>{money(avgOrder)}</strong><small>Today</small></div>
