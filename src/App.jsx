@@ -1433,7 +1433,10 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
  const today=tod();
  const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
  const todayRevenue=collectedRevenueForPeriod(orders,creditEntries,lurkPlusMembers,today).total;
- const monthRevenue=collectedRevenueForPeriod(orders,creditEntries,lurkPlusMembers,monthKey).total;
+ // Match the LURK+ top-up source used by Reports: monetary balance top-ups only.
+ const monthRevenueData=collectedRevenueForPeriod(orders,creditEntries,lurkPlusMembers,monthKey);
+ const reportsMonthTopups=lurkPlusMembers.flatMap(m=>(m.history||[]).filter(h=>h.type==="topup"&&h.date&&collectionDateKey(h.date).slice(0,7)===monthKey)).reduce((sum,h)=>sum+(Number(h.amount)||0),0);
+ const monthRevenue=monthRevenueData.total-monthRevenueData.topupTotal+reportsMonthTopups;
  const money=v=>balancesVisible?fm(v):"••••••";
  const openTables=tables.filter(t=>t.s==="o"&&!t.isTakeAway);
  const productTotals=new Map();
