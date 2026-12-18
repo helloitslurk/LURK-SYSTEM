@@ -2126,21 +2126,21 @@ const PERSONAL_DEBT_SEED=[
   {id:"ruhsat",group:"Personal",name:"Annem Ruhsat Installmenti",total:119000,note:"14 installments × TRY 8,500; first 3 installments completed.",payments:[],installments:Array.from({length:14},(_,i)=>({id:"ruhsat-"+(i+1),label:(i+1)+". Installment",amount:8500,due:"",paid:i<3?8500:0}))}
 ];
 const GENERAL_ACHIEVEMENTS=[
-{id:"general-first-payment",title:"İlk Ödeme",icon:"💳",initial:true},
-{id:"general-first-installment",title:"İlk Taksit",icon:"🎖️",initial:true},
-{id:"general-debt-free-card",title:"Borçsuz Kart",icon:"🏆",initial:true},
-{id:"general-first-big-close",title:"İlk Büyük Kapanış · 10.000 TL",icon:"💥",initial:true},
-{id:"general-25k",title:"25K Özgürlük",icon:"🟢",initial:true,threshold:25000},
+{id:"general-first-payment",title:"İlk Ödeme",icon:"💳"},
+{id:"general-first-installment",title:"İlk Taksit",icon:"🎖️"},
+{id:"general-debt-free-card",title:"Borçsuz Kart",icon:"🏆"},
+{id:"general-first-big-close",title:"İlk Büyük Kapanış · 10.000 TL",icon:"💥"},
+{id:"general-25k",title:"25K Özgürlük",icon:"🟢",threshold:25000},
 {id:"general-50k",title:"50K Özgürlük",icon:"🟢",threshold:50000},
 {id:"general-100k",title:"100K Özgürlük",icon:"🟢",threshold:100000},
 {id:"general-early-payment",title:"Erken Ödeme",icon:"⏩"},
 {id:"general-150k",title:"150K Özgürlük",icon:"🟢",threshold:150000},
 {id:"general-200k",title:"200K Özgürlük",icon:"🟢",threshold:200000},
 {id:"general-250k",title:"250K Özgürlük",icon:"🟢",threshold:250000},
-{id:"general-two-day",title:"Bir Günde 2 Ödeme",icon:"📅",initial:true},
-{id:"general-three-week",title:"Bir Haftada 3 Ödeme",icon:"📆",initial:true},
-{id:"general-five-month",title:"Aynı Ayda 5 Ödeme",icon:"🗓️",initial:true},
-{id:"general-10k-reduction",title:"İlk 10.000 TL Borç Azaltma",icon:"📉",initial:true},
+{id:"general-two-day",title:"Bir Günde 2 Ödeme",icon:"📅"},
+{id:"general-three-week",title:"Bir Haftada 3 Ödeme",icon:"📆"},
+{id:"general-five-month",title:"Aynı Ayda 5 Ödeme",icon:"🗓️"},
+{id:"general-10k-reduction",title:"İlk 10.000 TL Borç Azaltma",icon:"📉",threshold:10000},
 {id:"general-half-debt",title:"Toplam Borcun Yarısı",icon:"⚖️"},
 {id:"general-last-debt",title:"Son Borç",icon:"🔓"},
 {id:"general-payment-record",title:"Ödeme Rekoru",icon:"📈"},
@@ -2181,7 +2181,7 @@ const progressEvents=events.filter(e=>e.date.toISOString().slice(0,10)>="2026-11
 const progressPaid=progressEvents.reduce((sum,e)=>sum+e.amount,0);
 const totalDebt=debts.reduce((s,d)=>s+(Number(d.total)||0),0);
 const general=GENERAL_ACHIEVEMENTS.map(a=>{
-let unlocked=!!a.initial;
+let unlocked=false;
 if(a.threshold)unlocked=unlocked||progressPaid>=a.threshold;
 if(a.id==="general-first-payment")unlocked=unlocked||progressPaid>0;
 if(a.id==="general-first-installment")unlocked=unlocked||debts.some(d=>(d.installments||[]).some(i=>Number(i.amount)>0&&Number(i.paid)>=Number(i.amount)));
