@@ -197,9 +197,13 @@ function lurkPlusUrl(member,token,members=[]){
 }
 function fm(v){return(v||0).toLocaleString("en-US",{minimumFractionDigits:2})+" TL";}
 function paymentAmount(order,method){if(Array.isArray(order.payments))return order.payments.filter(p=>p.method===method).reduce((sum,p)=>sum+(Number(p.amount)||0),0);return order.pt===method?(Number(order.total)||0):0;}
+function collectionDateKey(value){
+  const raw=String(value||"");if(!raw)return "";
+  if(raw.includes("T")){const d=new Date(raw);if(!Number.isNaN(d.getTime()))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  return raw.slice(0,10);
+}
 function collectedRevenueForPeriod(orders=[],creditEntries=[],lurkPlusMembers=[],period=""){
-  const dateKey=value=>{const raw=String(value||"");if(!raw)return "";if(raw.includes("T")){const d=new Date(raw);if(!Number.isNaN(d.getTime()))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}return raw.slice(0,10);};
-  const inPeriod=date=>dateKey(date).slice(0,period.length)===period;
+  const inPeriod=date=>collectionDateKey(date).slice(0,period.length)===period;
   const excludedLurkPlusOrder=o=>!!o.revenueExcluded||(String(o.date||"").slice(0,7)==="2026-11"&&(o.pt==="lurkPlus"||(Array.isArray(o.payments)&&o.payments.some(p=>p.method==="lurkPlus"))));
   const orderCash=(orders||[]).filter(o=>inPeriod(o.date)&&o.status!=="cancelled"&&!excludedLurkPlusOrder(o)).reduce((sum,o)=>sum+paymentAmount(o,"cash"),0);
   const orderCard=(orders||[]).filter(o=>inPeriod(o.date)&&o.status!=="cancelled"&&!excludedLurkPlusOrder(o)).reduce((sum,o)=>sum+paymentAmount(o,"card"),0);
@@ -1973,8 +1977,8 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
   const me=sel+"-"+String(new Date(parseInt(sel.slice(0,4)),parseInt(sel.slice(5,7)),0).getDate()).padStart(2,"0");
   const mo=orders.filter(o=>o.date&&o.date>=ms&&o.date<=me);
   const ml2=logs.filter(l=>l.date&&l.date>=ms&&l.date<=me);
-  const monthLedger=creditEntries.filter(e=>(e.date||"").slice(0,7)===sel);
-  const lurkPlusTopups=lurkPlusMembers.flatMap(m=>(m.history||[]).filter(h=>h.type==="topup"&&h.date&&(h.date||"").slice(0,7)===sel).map(h=>({...h,method:h.method||"cash",memberName:m.name})));
+  const monthLedger=creditEntries.filter(e=>collectionDateKey(e.date).slice(0,7)===sel);
+  const lurkPlusTopups=lurkPlusMembers.flatMap(m=>(m.history||[]).filter(h=>h.type==="topup"&&h.date&&collectionDateKey(h.date).slice(0,7)===sel).map(h=>({...h,method:h.method||"cash",memberName:m.name})));
   const collected=collectedRevenueForPeriod(orders,creditEntries,lurkPlusMembers,sel);
   const totalInc=collected.total;
   const totalCash=collected.cash;
@@ -1984,10 +1988,12 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
   const topupCard=collected.topupCard;
   const isNovemberLurkPlusOrder=o=>String(o.date||"").slice(0,7)==="2026-11"&&(o.pt==="lurkPlus"||(Array.isArray(o.payments)&&o.payments.some(p=>p.method==="lurkPlus")));
   const dayMap={};
-  lurkPlusTopups.forEach(e=>{const d=(e.date||"").slice(0,10);if(!d)return;if(!dayMap[d])dayMap[d]={date:d,orders:[],inc:0};dayMap[d].inc+=(Number(e.amount)||0);if(!dayMap[d].topups)dayMap[d].topups=[];dayMap[d].topups.push(e);});
+  lurkPlusTopups.forEach(e=>{const d=collectionDateKey(e.date);if(!d)return;if(!dayMap[d])dayMap[d]={date:d,orders:[],inc:0};dayMap[d].inc+=(Number(e.amount)||0);if(!dayMap[d].topups)dayMap[d].topups=[];dayMap[d].topups.push(e);});
   mo.forEach(o=>{if(!dayMap[o.date])dayMap[o.date]={date:o.date,orders:[],inc:0};dayMap[o.date].orders.push(o);if(!isNovemberLurkPlusOrder(o))dayMap[o.date].inc+=Number(o.total)||0;});
   ml2.forEach(l=>{if(!dayMap[l.date])dayMap[l.date]={date:l.date,orders:[],inc:l.inc||0,log:l};else{if(!dayMap[l.date].inc)dayMap[l.date].inc=l.inc||0;dayMap[l.date].log=l;}});
-  monthLedger.filter(e=>e.type==="manual_cash"&&e.date).forEach(e=>{const d=e.date.slice(0,10);if(!dayMap[d])dayMap[d]={date:d,orders:[],inc:0};dayMap[d].inc+=(Number(e.amount)||0);if(!dayMap[d].manualCash)dayMap[d].manualCash=[];dayMap[d].manualCash.push(e);});
+  monthLedger.filter(e=>e.type==="manual_cash"&&e.date).forEach(e=>{const d=collectionDateKey(e.date);if(!dayMap[d])dayMap[d]={date:d,orders:[],inc:0};if(!dayMap[d].manualCash)dayMap[d].manualCash=[];dayMap[d].manualCash.push(e);});
+  monthLedger.filter(e=>e.type==="payment"&&e.date).forEach(e=>{const d=collectionDateKey(e.date);if(!dayMap[d])dayMap[d]={date:d,orders:[],inc:0};});
+  Object.values(dayMap).forEach(day=>{day.inc=collectedRevenueForPeriod(orders,creditEntries,lurkPlusMembers,day.date).total;});
   const days=Object.values(dayMap).sort((a,b)=>b.date.localeCompare(a.date));
 
   return(
