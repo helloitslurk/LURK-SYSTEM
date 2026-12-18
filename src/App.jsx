@@ -1367,7 +1367,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {toast&&<div style={{position:"fixed",top:16,left:"50%",transform:"translateX(-50%)",background:"#34C759",color:"#fff",padding:"9px 18px",borderRadius:20,fontSize:13,fontWeight:700,zIndex:999,whiteSpace:"nowrap",boxShadow:"0 4px 20px rgba(52,199,89,0.45)"}}>{toast}</div>}
       <button type="button" role="status" aria-live="polite" onClick={async()=>{if(saveStatus!=="error")return;const entries=Object.entries(failedWrites.current);if(!entries.length){setSaveStatus("saved");return;}pendingSaves.failed=false;await Promise.all(entries.map(([key,value])=>persistDirect(key,value)));}} style={{position:"absolute",top:12,right:12,zIndex:90,padding:"5px 9px",borderRadius:20,fontSize:10,fontWeight:750,background:saveStatus==="error"?"rgba(255,59,48,.16)":saveStatus==="saving"?"rgba(255,149,0,.16)":"rgba(121,166,106,.13)",color:saveStatus==="error"?T.danger:saveStatus==="saving"?T.warn:T.accentL,border:"1px solid "+(saveStatus==="error"?"rgba(255,59,48,.3)":saveStatus==="saving"?"rgba(255,149,0,.3)":"rgba(52,199,89,.25)" ),cursor:saveStatus==="error"?"pointer":"default"}}>{saveStatus==="error"?"↻ Tekrar dene":saveStatus==="saving"?"Saving…":"Saved"}</button>
 
-      {view==="home"&&<HomeScreen tables={tables} orders={orders} creditEntries={creditEntries} lurkPlusMembers={lurkPlusMembers} logs={logs} day={day} openDay={openDay} closeDay={closeDay} setV={setV} onLock={onLock} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible}/>}
+      {view==="home"&&<HomeScreen tables={tables} orders={orders} creditEntries={creditEntries} lurkPlusMembers={lurkPlusMembers} logs={logs} day={day} openDay={openDay} closeDay={closeDay} setV={setV} onLock={onLock} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible} achievements={buildAchievements(personalDebts)} notifications={notifications}/>}
       {view==="tables"&&<TablesScreen tables={tables.filter(t=>!t.isTakeAway)} customers={customers} lurkPlusMembers={lurkPlusMembers} setTbl={setTbl} setCustomers={setCustomers} setV={setV} setSel={setSel} onTakeAway={openTakeAway} msg={msg}/>}
       {(view==="order"||view==="takeaway")&&(view==="takeaway"?takeAwayTable:curT)&&<OrderScreen table={view==="takeaway"?takeAwayTable:curT} tables={tables} menu={menu} cats={cats} customers={customers} lurkPlusMembers={lurkPlusMembers} setTableCustomer={setTableCustomer} addItem={addItem} chQ={chQ} pay={pay} moveTableOrder={moveTableOrder} setTbl={setTbl} setV={setV} setSel={setSel}/>}
       {view==="reports"&&<ReportsScreen orders={orders} setOrders={setOrd} logs={logs} setLogs={setLogs} creditEntries={creditEntries} setCreditEntries={setCreditEntries} lurkPlusMembers={lurkPlusMembers} customers={customers} setV={setV}/>}
@@ -1420,10 +1420,11 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 
 /* ─── HOME ─── */
-function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,openDay,closeDay,setV,onLock,balancesVisible,setBalancesVisible}){
+function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,openDay,closeDay,setV,onLock,balancesVisible,setBalancesVisible,achievements=[],notifications=[]}){
  const toggleDay=()=>{const action=day?"kapatmak":"başlatmak";if(!window.confirm("Günü "+action+" istiyor musunuz?"))return;if(day)closeDay();else openDay();};
  const [clock,setClock]=useState(()=>new Date());
  const [bestSellersPage,setBestSellersPage]=useState(0);
+ const monthAchievements=notifications.filter(n=>n.badgeId&&n.date&&(()=>{const d=new Date(n.date);return !Number.isNaN(d.getTime())&&d.getFullYear()===clock.getFullYear()&&d.getMonth()===clock.getMonth();})()).map(n=>({...n,badge:achievements.find(a=>a.id===n.badgeId)})).filter(n=>n.badge).sort((a,b)=>new Date(b.date)-new Date(a.date));
  useEffect(()=>{const timer=setInterval(()=>setClock(new Date()),60000);return()=>clearInterval(timer);},[]);
  const today=tod();
  const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
@@ -1468,6 +1469,20 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
      <span style={{fontSize:9,color:"#7c887f",fontWeight:700}}>SHOWING {bestSellersPage*5+1}–{Math.min(bestSellersPage*5+5,topProducts.length)} OF {topProducts.length}</span>
      <button type="button" onClick={()=>setBestSellersPage(p=>p===0?1:0)} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 10px",fontSize:10,fontWeight:800,cursor:"pointer"}}>{bestSellersPage===0?"NEXT 5 →":"← PREVIOUS 5"}</button>
     </div>}
+   </article>
+   <article className="lurk-chart-card" style={{gridColumn:"1 / -1",padding:"12px 14px"}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}>
+     <div><h2 style={{margin:0,fontSize:13,letterSpacing:"-.2px"}}>THIS MONTH'S ACHIEVEMENTS</h2><small style={{display:"block",fontSize:9,color:"#7c887f",marginTop:3}}>{clock.toLocaleDateString("en-US",{month:"long",year:"numeric"})} · Unlocked badges</small></div>
+     <button type="button" onClick={()=>setV("achievements")} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 9px",fontSize:9,fontWeight:800,cursor:"pointer",whiteSpace:"nowrap"}}>VIEW ALL ↗</button>
+    </div>
+    {monthAchievements.length?<div style={{display:"flex",flexDirection:"column"}}>
+     {monthAchievements.slice(0,4).map(n=><div key={n.id} style={{display:"flex",alignItems:"center",gap:9,padding:"7px 0",borderTop:"1px solid #edf0ec",minWidth:0}}>
+      <span style={{width:29,height:29,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:"#f1f5e9",fontSize:17}}>{n.badge.icon||"🏅"}</span>
+      <span style={{fontSize:11,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{n.badge.title}</span>
+      <span style={{fontSize:9,color:"#7c887f",whiteSpace:"nowrap"}}>{new Date(n.date).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</span>
+     </div>)}
+    </div>:<div style={{padding:"10px 0",fontSize:11,color:"#7c887f",borderTop:"1px solid #edf0ec"}}>No badges unlocked this month yet.</div>}
+    {monthAchievements.length>4&&<div style={{fontSize:9,color:"#7c887f",paddingTop:7,borderTop:"1px solid #edf0ec"}}>+{monthAchievements.length-4} MORE UNLOCKED THIS MONTH</div>}
    </article>
   </section>
  </div>;
