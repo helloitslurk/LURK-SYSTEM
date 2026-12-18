@@ -211,9 +211,13 @@ function collectedRevenueForPeriod(orders=[],creditEntries=[],lurkPlusMembers=[]
   const manualCash=ledger.filter(e=>e.type==="manual_cash").reduce((sum,e)=>sum+(Number(e.amount)||0),0);
   const ledgerCash=ledger.filter(e=>e.type==="payment"&&e.method==="cash").reduce((sum,e)=>sum+(Number(e.amount)||0),0);
   const ledgerCard=ledger.filter(e=>e.type==="payment"&&e.method==="card").reduce((sum,e)=>sum+(Number(e.amount)||0),0);
-  const topups=(lurkPlusMembers||[]).flatMap(m=>(m.history||[]).filter(h=>h.type==="topup"&&inPeriod(h.date)));
-  const topupCash=topups.filter(e=>(e.method||"cash")==="cash").reduce((sum,e)=>sum+(Number(e.amount)||0),0);
-  const topupCard=topups.filter(e=>(e.method||"cash")==="card").reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  // LURK+ monetary balance loads are revenue when the member funds their wallet.
+  // Coffee-credit loads are intentionally excluded because they are not TRY amounts.
+  const topups=(lurkPlusMembers||[]).flatMap(m=>(m.history||[]).filter(h=>
+    ["topup","balance_topup","balanceTopup","top_up"].includes(String(h.type||""))&&inPeriod(h.date)
+  ));
+  const topupCash=topups.filter(e=>(e.method||"cash")==="cash").reduce((sum,e)=>sum+Math.max(0,Number(e.amount)||0),0);
+  const topupCard=topups.filter(e=>e.method==="card").reduce((sum,e)=>sum+Math.max(0,Number(e.amount)||0),0);
   const cash=orderCash+manualCash+ledgerCash+topupCash;
   const card=orderCard+ledgerCard+topupCard;
   return {cash,card,total:cash+card,manualCash,topupTotal:topupCash+topupCard,topupCash,topupCard};
