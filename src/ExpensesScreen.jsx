@@ -65,6 +65,58 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
 
       @media(max-width:850px){.le-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.le-analysis{grid-template-columns:1fr}}
       @media(max-width:560px){.lurk-expenses-screen{padding:18px 12px 100px!important}.le-title{font-size:23px}.le-card{padding:12px}.le-pie-wrap{gap:11px;align-items:flex-start}.le-pie{width:108px;height:108px;flex-basis:108px}.le-pie:after{inset:21px}.le-legend{gap:6px}.le-legend-row{font-size:10px}}
+
+      /* Expenses visual language aligned with Personal Finance */
+      .lurk-app .lurk-expenses-screen{color:#edf4ee!important}
+      .lurk-app .lurk-expenses-screen .le-eyebrow{color:#9caf9f!important}
+      .lurk-app .lurk-expenses-screen .le-title{color:#f1f6f1!important}
+      .lurk-app .lurk-expenses-screen .le-card,
+      .lurk-app .lurk-expenses-screen .le-table-wrap{
+        background:linear-gradient(110deg,#18231c,#111a14)!important;
+        border:1px solid rgba(255,255,255,.10)!important;
+        border-radius:14px!important;box-shadow:none!important;color:#edf4ee!important
+      }
+      .lurk-app .lurk-expenses-screen .le-label{color:#a9b9ab!important}
+      .lurk-app .lurk-expenses-screen .le-value{color:#f3f7f1!important}
+      .lurk-app .lurk-expenses-screen .le-note,.lurk-app .lurk-expenses-screen .le-muted{color:#9aab9d!important}
+      .lurk-app .lurk-expenses-screen .le-section-title{color:#eef5ef!important}
+      .lurk-app .lurk-expenses-screen .le-btn{background:#287b43!important;border:1px solid #3b9657!important;color:#f4fff5!important;border-radius:9px!important}
+      .lurk-app .lurk-expenses-screen .le-btn.alt,
+      .lurk-app .lurk-expenses-screen .le-action{background:#203126!important;color:#dce9de!important;border:1px solid #405744!important}
+      .lurk-app .lurk-expenses-screen .le-control,
+      .lurk-app .lurk-expenses-screen .le-field input,
+      .lurk-app .lurk-expenses-screen .le-field select,
+      .lurk-app .lurk-expenses-screen .le-field textarea{
+        background:#101a13!important;color:#edf4ee!important;border:1px solid #405744!important;color-scheme:dark
+      }
+      .lurk-app .lurk-expenses-screen .le-table-wrap{overflow:visible!important;padding:8px!important}
+      .lurk-app .lurk-expenses-screen .le-table{width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0 8px!important}
+      .lurk-app .lurk-expenses-screen .le-table thead th{background:transparent!important;color:#9eaf9f!important;border:0!important}
+      .lurk-app .lurk-expenses-screen .le-table tbody tr{background:linear-gradient(110deg,#1a2a20,#142018)!important;outline:1px solid rgba(255,255,255,.08)!important}
+      .lurk-app .lurk-expenses-screen .le-table tbody td{background:transparent!important;color:#e6efe7!important;border-top:0!important;padding:13px 11px!important}
+      .lurk-app .lurk-expenses-screen .le-table tbody td b{color:#f1f6f1!important}
+      .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(2) span{background:#263d2d!important;color:#bce9c2!important}
+      .lurk-app .lurk-expenses-screen .le-pie:after{background:#18251c!important}
+      .lurk-app .lurk-expenses-screen .le-legend-row{color:#dce8dd!important}
+      .lurk-app .lurk-expenses-screen .le-empty{color:#a7b8a9!important}
+      .lurk-app .lurk-expenses-screen .le-modal{background:#17251b!important;border:1px solid #405744!important;color:#edf4ee!important}
+      .lurk-app .lurk-expenses-screen .le-field label{color:#c3d2c5!important}
+      .lurk-app .lurk-expenses-screen .le-cat-row{border-color:#304536!important}
+      .lurk-app .lurk-expenses-screen .le-cat-row b{color:#e4eee5!important}
+      @media(max-width:700px){
+        .lurk-app .lurk-expenses-screen .le-table thead{display:none!important}
+        .lurk-app .lurk-expenses-screen .le-table,
+        .lurk-app .lurk-expenses-screen .le-table tbody{display:block!important;width:100%!important}
+        .lurk-app .lurk-expenses-screen .le-table tbody tr{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 10px!important;padding:8px 10px!important;border-radius:11px!important;margin-bottom:9px!important}
+        .lurk-app .lurk-expenses-screen .le-table tbody td{display:block!important;padding:7px 2px!important;white-space:normal!important;min-width:0!important;overflow-wrap:anywhere!important}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(1):before{content:"TARİH";display:block;color:#8fa391;font-size:8px;font-weight:850;letter-spacing:.7px;margin-bottom:4px}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(2):before{content:"KATEGORİ";display:block;color:#8fa391;font-size:8px;font-weight:850;letter-spacing:.7px;margin-bottom:4px}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(3){grid-column:1/-1}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(3):before{content:"AÇIKLAMA";display:block;color:#8fa391;font-size:8px;font-weight:850;letter-spacing:.7px;margin-bottom:4px}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(4):before{content:"TUTAR";display:block;color:#8fa391;font-size:8px;font-weight:850;letter-spacing:.7px;margin-bottom:4px}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(5){grid-column:1/-1;text-align:left!important}
+        .lurk-app .lurk-expenses-screen .le-table tbody td:nth-child(5):before{content:"İŞLEMLER";display:block;color:#8fa391;font-size:8px;font-weight:850;letter-spacing:.7px;margin-bottom:5px}
+      }
     `}</style>
     <div className="le-head"><div><div className="le-eyebrow">LURK / OPERATIONS</div><h1 className="le-title">Expenses</h1></div><button className="le-btn" onClick={openNew}>＋ Harcama Ekle</button></div>
     <div className="le-controls" style={{marginTop:0}}>
