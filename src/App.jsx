@@ -1346,7 +1346,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {toast&&<div style={{position:"fixed",top:16,left:"50%",transform:"translateX(-50%)",background:"#34C759",color:"#fff",padding:"9px 18px",borderRadius:20,fontSize:13,fontWeight:700,zIndex:999,whiteSpace:"nowrap",boxShadow:"0 4px 20px rgba(52,199,89,0.45)"}}>{toast}</div>}
       <button type="button" role="status" aria-live="polite" onClick={async()=>{if(saveStatus!=="error")return;const entries=Object.entries(failedWrites.current);if(!entries.length){setSaveStatus("saved");return;}pendingSaves.failed=false;await Promise.all(entries.map(([key,value])=>persistDirect(key,value)));}} style={{position:"absolute",top:12,right:12,zIndex:90,padding:"5px 9px",borderRadius:20,fontSize:10,fontWeight:750,background:saveStatus==="error"?"rgba(255,59,48,.16)":saveStatus==="saving"?"rgba(255,149,0,.16)":"rgba(121,166,106,.13)",color:saveStatus==="error"?T.danger:saveStatus==="saving"?T.warn:T.accentL,border:"1px solid "+(saveStatus==="error"?"rgba(255,59,48,.3)":saveStatus==="saving"?"rgba(255,149,0,.3)":"rgba(52,199,89,.25)" ),cursor:saveStatus==="error"?"pointer":"default"}}>{saveStatus==="error"?"↻ Tekrar dene":saveStatus==="saving"?"Saving…":"Saved"}</button>
 
-      {view==="home"&&<HomeScreen tables={tables} orders={orders} logs={logs} day={day} openDay={openDay} closeDay={closeDay} setV={setV} onLock={onLock} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible}/>}
+      {view==="home"&&<HomeScreen tables={tables} orders={orders} creditEntries={creditEntries} logs={logs} day={day} openDay={openDay} closeDay={closeDay} setV={setV} onLock={onLock} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible}/>}
       {view==="tables"&&<TablesScreen tables={tables.filter(t=>!t.isTakeAway)} customers={customers} lurkPlusMembers={lurkPlusMembers} setTbl={setTbl} setCustomers={setCustomers} setV={setV} setSel={setSel} onTakeAway={openTakeAway} msg={msg}/>}
       {(view==="order"||view==="takeaway")&&(view==="takeaway"?takeAwayTable:curT)&&<OrderScreen table={view==="takeaway"?takeAwayTable:curT} tables={tables} menu={menu} cats={cats} customers={customers} lurkPlusMembers={lurkPlusMembers} setTableCustomer={setTableCustomer} addItem={addItem} chQ={chQ} pay={pay} moveTableOrder={moveTableOrder} setTbl={setTbl} setV={setV} setSel={setSel}/>}
       {view==="reports"&&<ReportsScreen orders={orders} setOrders={setOrd} logs={logs} setLogs={setLogs} creditEntries={creditEntries} setCreditEntries={setCreditEntries} lurkPlusMembers={lurkPlusMembers} customers={customers} setV={setV}/>}
@@ -1399,7 +1399,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 
 /* ─── HOME ─── */
-function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balancesVisible,setBalancesVisible}){
+function HomeScreen({tables,orders,creditEntries=[],logs,day,openDay,closeDay,setV,onLock,balancesVisible,setBalancesVisible}){
  const toggleDay=()=>{const action=day?"kapatmak":"başlatmak";if(!window.confirm("Günü "+action+" istiyor musunuz?"))return;if(day)closeDay();else openDay();};
  const [clock,setClock]=useState(()=>new Date());
  useEffect(()=>{const timer=setInterval(()=>setClock(new Date()),60000);return()=>clearInterval(timer);},[]);
@@ -1408,8 +1408,13 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  const revenueExcluded=o=>!!o.revenueExcluded||isNovemberLurkPlusOrder(o);
  const todayOrders=orders.filter(o=>o.date===today&&!o.partialPayment&&o.status!=="cancelled");
  const todayRevenue=todayOrders.reduce((sum,o)=>sum+(revenueExcluded(o)?0:(Number(o.total)||0)),0);
- const monthOrders=orders.filter(o=>String(o.date||"").slice(0,7)===clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0")&&!o.partialPayment&&o.status!=="cancelled");
- const monthRevenue=monthOrders.reduce((sum,o)=>sum+(revenueExcluded(o)?0:(Number(o.total)||0)),0);
+ const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
+ const monthOrders=orders.filter(o=>String(o.date||"").slice(0,7)===monthKey);
+ const monthOpenOrders=tables.flatMap(t=>(t.order||[]).length?[{total:(t.order||[]).reduce((sum,item)=>sum+(item.revenueExcluded?0:(Number(item.price)||0)*(Number(item.qty)||0)),0)}]:[]);
+ const monthClosedRevenue=monthOrders.reduce((sum,o)=>sum+((o.revenueExcluded||isNovemberLurkPlusOrder(o))?0:(Number(o.total)||0)),0);
+ const monthOpenRevenue=monthOpenOrders.reduce((sum,o)=>sum+(Number(o.total)||0),0);
+ const monthManualCash=creditEntries.filter(e=>e.type==="manual_cash"&&String(e.date||"").slice(0,7)===monthKey).reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+ const monthRevenue=monthClosedRevenue+monthOpenRevenue+monthManualCash;
  const money=v=>balancesVisible?fm(v):"••••••";
  const openTables=tables.filter(t=>t.s==="o"&&!t.isTakeAway);
  const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
