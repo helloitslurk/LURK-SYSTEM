@@ -1458,6 +1458,7 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
     <span>THIS MONTH</span>
     <strong>{money(monthRevenue)}</strong>
     <small>{clock.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})}</small>
+    <small style={{display:"block",fontSize:10,fontWeight:750,color:"#347345",marginTop:4,whiteSpace:"normal"}}>LURK+ top-ups included: +{money(reportsMonthTopups)}</small>
    </div>
   </section>
   <section className="lurk-dashboard-lower">
