@@ -1471,18 +1471,20 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
     </div>}
    </article>
    <article className="lurk-chart-card" style={{gridColumn:"1 / -1",padding:"12px 14px"}}>
-    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}>
-     <div><h2 style={{margin:0,fontSize:13,letterSpacing:"-.2px"}}>THIS MONTH'S ACHIEVEMENTS</h2><small style={{display:"block",fontSize:9,color:"#7c887f",marginTop:3}}>{clock.toLocaleDateString("en-US",{month:"long",year:"numeric"})} · Unlocked badges</small></div>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:10}}>
+     <h2 style={{margin:0,fontSize:13,letterSpacing:"-.2px"}}>THIS MONTH'S ACHIEVEMENTS</h2>
      <button type="button" onClick={()=>setV("achievements")} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 9px",fontSize:9,fontWeight:800,cursor:"pointer",whiteSpace:"nowrap"}}>VIEW ALL ↗</button>
     </div>
-    {monthAchievements.length?<div style={{display:"flex",flexDirection:"column"}}>
-     {monthAchievements.slice(0,4).map(n=><div key={n.id} style={{display:"flex",alignItems:"center",gap:9,padding:"7px 0",borderTop:"1px solid #edf0ec",minWidth:0}}>
-      <span style={{width:29,height:29,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:"#f1f5e9",fontSize:17}}>{n.badge.icon||"🏅"}</span>
-      <span style={{fontSize:11,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{n.badge.title}</span>
-      <span style={{fontSize:9,color:"#7c887f",whiteSpace:"nowrap"}}>{new Date(n.date).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</span>
+    {monthAchievements.length?<div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
+     {monthAchievements.slice(0,6).map(n=><div key={n.id} style={{display:"grid",gridTemplateColumns:"48px minmax(0,1fr)",alignItems:"center",gap:9,padding:"9px 8px",border:"1px solid #e8ede7",borderRadius:10,background:"#fafcf9",minWidth:0}}>
+      <span style={{width:44,height:44,display:"grid",placeItems:"center",borderRadius:10,background:"#f1f5e9",fontSize:27}}>{n.badge.icon||"🏅"}</span>
+      <span style={{minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
+       <b style={{fontSize:10,fontWeight:800,color:"#253229",overflowWrap:"anywhere",lineHeight:1.25}}>{n.badge.title}</b>
+       <small style={{fontSize:9,color:"#7c887f"}}>{new Date(n.date).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</small>
+      </span>
      </div>)}
     </div>:<div style={{padding:"10px 0",fontSize:11,color:"#7c887f",borderTop:"1px solid #edf0ec"}}>No badges unlocked this month yet.</div>}
-    {monthAchievements.length>4&&<div style={{fontSize:9,color:"#7c887f",paddingTop:7,borderTop:"1px solid #edf0ec"}}>+{monthAchievements.length-4} MORE UNLOCKED THIS MONTH</div>}
+    {monthAchievements.length>6&&<div style={{fontSize:9,color:"#7c887f",paddingTop:7}}>+{monthAchievements.length-6} MORE UNLOCKED THIS MONTH</div>}
    </article>
   </section>
  </div>;
