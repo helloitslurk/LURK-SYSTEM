@@ -5444,3 +5444,60 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
  .lurk-dashboard-v2 .lurk-home-kpi-metric>strong{font-size:clamp(14px,4vw,19px)!important;line-height:1.15!important;overflow-wrap:anywhere!important}
  .lurk-dashboard-v2 .lurk-home-kpi-metric>small{font-size:8px!important;line-height:1.2!important}
 }
+
+
+/* LURK POS 11: keep the home KPI summary as one full-width horizontal card. */
+.lurk-dashboard-v2>section.lurk-home-kpis{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+.lurk-dashboard-v2>section.lurk-home-kpis>.lurk-kpi-combined{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+.lurk-dashboard-v2 .lurk-home-kpi-metrics{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:16px 14px!important;
+  box-sizing:border-box!important;
+}
+.lurk-dashboard-v2 .lurk-home-kpi-metric{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  min-width:0!important;
+  padding:8px 12px!important;
+  gap:6px!important;
+  box-sizing:border-box!important;
+}
+.lurk-dashboard-v2 .lurk-home-kpi-metric:first-child{padding-left:0!important}
+.lurk-dashboard-v2 .lurk-home-kpi-metric:last-child{padding-right:0!important}
+.lurk-dashboard-v2 .lurk-home-kpi-metric+.lurk-home-kpi-metric{
+  border-left:1px solid #303030!important;
+  border-top:0!important;
+}
+.lurk-dashboard-v2 .lurk-home-kpi-metric>span{
+  font-size:clamp(8px,1.5vw,10px)!important;
+  line-height:1.3!important;
+  letter-spacing:.04em!important;
+  overflow-wrap:normal!important;
+}
+.lurk-dashboard-v2 .lurk-home-kpi-metric>strong{
+  font-size:clamp(15px,3.4vw,25px)!important;
+  line-height:1.15!important;
+  overflow-wrap:anywhere!important;
+}
+.lurk-dashboard-v2 .lurk-home-kpi-metric>small{
+  font-size:clamp(8px,1.4vw,10px)!important;
+  line-height:1.25!important;
+}
