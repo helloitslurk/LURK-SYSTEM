@@ -195,7 +195,7 @@ function lurkPlusUrl(member,token,members=[]){
   const slug=duplicate?base+"-"+String(member?.id||"").slice(-5):base;
   return LURK_PLUS_ORIGIN+"/"+slug+"?lurkplus="+encodeURIComponent(token);
 }
-function fm(v){return(v||0).toLocaleString("en-US",{minimumFractionDigits:2})+" TL";}
+function fm(v){return Math.round(Number(v)||0).toLocaleString("tr-TR",{maximumFractionDigits:0})+" TL";}
 function paymentAmount(order,method){if(Array.isArray(order.payments))return order.payments.filter(p=>p.method===method).reduce((sum,p)=>sum+(Number(p.amount)||0),0);return order.pt===method?(Number(order.total)||0):0;}
 function collectionDateKey(value){
   const raw=String(value||"");if(!raw)return "";
