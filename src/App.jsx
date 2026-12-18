@@ -198,7 +198,8 @@ function lurkPlusUrl(member,token,members=[]){
 function fm(v){return(v||0).toLocaleString("en-US",{minimumFractionDigits:2})+" TL";}
 function paymentAmount(order,method){if(Array.isArray(order.payments))return order.payments.filter(p=>p.method===method).reduce((sum,p)=>sum+(Number(p.amount)||0),0);return order.pt===method?(Number(order.total)||0):0;}
 function collectedRevenueForPeriod(orders=[],creditEntries=[],lurkPlusMembers=[],period=""){
-  const inPeriod=date=>String(date||"").slice(0,period.length)===period;
+  const dateKey=value=>{const raw=String(value||"");if(!raw)return "";if(raw.includes("T")){const d=new Date(raw);if(!Number.isNaN(d.getTime()))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}return raw.slice(0,10);};
+  const inPeriod=date=>dateKey(date).slice(0,period.length)===period;
   const excludedLurkPlusOrder=o=>!!o.revenueExcluded||(String(o.date||"").slice(0,7)==="2026-11"&&(o.pt==="lurkPlus"||(Array.isArray(o.payments)&&o.payments.some(p=>p.method==="lurkPlus"))));
   const orderCash=(orders||[]).filter(o=>inPeriod(o.date)&&o.status!=="cancelled"&&!excludedLurkPlusOrder(o)).reduce((sum,o)=>sum+paymentAmount(o,"cash"),0);
   const orderCard=(orders||[]).filter(o=>inPeriod(o.date)&&o.status!=="cancelled"&&!excludedLurkPlusOrder(o)).reduce((sum,o)=>sum+paymentAmount(o,"card"),0);
