@@ -1982,6 +1982,7 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
   const topupTotalDisplay=collected.topupTotal;
   const topupCash=collected.topupCash;
   const topupCard=collected.topupCard;
+  const isNovemberLurkPlusOrder=o=>String(o.date||"").slice(0,7)==="2026-11"&&(o.pt==="lurkPlus"||(Array.isArray(o.payments)&&o.payments.some(p=>p.method==="lurkPlus")));
   const dayMap={};
   lurkPlusTopups.forEach(e=>{const d=(e.date||"").slice(0,10);if(!d)return;if(!dayMap[d])dayMap[d]={date:d,orders:[],inc:0};dayMap[d].inc+=(Number(e.amount)||0);if(!dayMap[d].topups)dayMap[d].topups=[];dayMap[d].topups.push(e);});
   mo.forEach(o=>{if(!dayMap[o.date])dayMap[o.date]={date:o.date,orders:[],inc:0};dayMap[o.date].orders.push(o);if(!isNovemberLurkPlusOrder(o))dayMap[o.date].inc+=Number(o.total)||0;});
