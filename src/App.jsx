@@ -691,6 +691,7 @@ function POSApp({onLock}){
     {k:"reports",label:"Reports",icon:"≡"},
     {k:"expenses",label:"Expenses",icon:"↗"},
     {k:"tables",label:"Tables",icon:"⊞"},
+    {k:"personal",label:"Personal Finance",icon:"₺"},
     {k:"lurkPlus",label:"LURK+",icon:"＋"},
   ];
 
