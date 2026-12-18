@@ -1416,11 +1416,15 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  orders.filter(o=>String(o.date||"").slice(0,7)===monthKey&&!o.partialPayment&&o.status!=="cancelled").forEach(o=>(o.items||[]).forEach(item=>{const name=String(item.name||"").trim();const qty=Math.max(0,Number(item.qty)||0);if(!name||!qty)return;const key=name.toLocaleLowerCase("tr-TR");const current=productTotals.get(key)||{name,qty:0};current.qty+=qty;productTotals.set(key,current);}));
  const topProducts=[...productTotals.values()].sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name,"tr")).slice(0,10);
  return <div className="lurk-screen lurk-home-screen ds-home lurk-dashboard-v2">
-  <div className="lurk-dashboard-heading"><div className="lurk-dashboard-brand"><img src="/lurk-logo.svg" alt="LURK." className="lurk-dashboard-logo" /></div><button type="button" className={"lurk-open-status lurk-day-toggle "+(day?"is-open":"")} onClick={toggleDay} aria-label={day?"Close business day":"Open business day"}>{day?"Business Open · Close Day":"Business Closed · Open Day"}</button></div>
-  <section className="lurk-kpi-grid">
-   <article className="lurk-kpi-card lurk-kpi-primary"><span>Today's Revenue</span><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders</small></article>
-   <article className="lurk-kpi-card pf-kpi-card"><span>Orders</span><strong>{todayOrders.length}</strong><small>Today</small></article>
-   <article className="lurk-kpi-card"><span>Average Order Value</span><strong>{money(avgOrder)}</strong><small>Today</small></article>
+  <div className="lurk-dashboard-heading"><div className="lurk-dashboard-brand"><img src="/lurk-logo.svg" alt="LURK." className="lurk-dashboard-logo" /></div><button type="button" className={"lurk-open-status lurk-day-toggle "+(day?"is-open":"")} onClick={toggleDay} aria-label={day?"İşletme gününü kapat":"İşletme gününü aç"} title={day?"İşletme açık":"İşletme kapalı"}><span className="lurk-day-state-dot" aria-hidden="true"/><span>{day?"ON":"OFF"}</span></button></div>
+  <section className="lurk-kpi-grid lurk-home-kpis">
+   <article className="lurk-kpi-card lurk-kpi-primary lurk-kpi-combined">
+    <div className="lurk-home-kpi-metrics">
+     <div className="lurk-home-kpi-metric is-revenue"><span>Today's Revenue</span><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders</small></div>
+     <div className="lurk-home-kpi-metric"><span>Orders</span><strong>{todayOrders.length}</strong><small>Today</small></div>
+     <div className="lurk-home-kpi-metric"><span>Average Order Value</span><strong>{money(avgOrder)}</strong><small>Today</small></div>
+    </div>
+   </article>
   </section>
   <section className="lurk-dashboard-lower">
    
