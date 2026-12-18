@@ -1423,6 +1423,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,openDay,closeDay,setV,onLock,balancesVisible,setBalancesVisible}){
  const toggleDay=()=>{const action=day?"kapatmak":"başlatmak";if(!window.confirm("Günü "+action+" istiyor musunuz?"))return;if(day)closeDay();else openDay();};
  const [clock,setClock]=useState(()=>new Date());
+ const [bestSellersPage,setBestSellersPage]=useState(0);
  useEffect(()=>{const timer=setInterval(()=>setClock(new Date()),60000);return()=>clearInterval(timer);},[]);
  const today=tod();
  const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
@@ -1450,7 +1451,24 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
   </section>
   <section className="lurk-dashboard-lower">
    
-   <article className="lurk-chart-card" style={{gridColumn:"1 / -1"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:12}}><div><div style={{display:"flex",alignItems:"center",gap:9,flexWrap:"wrap"}}><h2 style={{margin:0}}>TOP 10 BEST-SELLING PRODUCTS</h2><span style={{display:"inline-flex",alignItems:"center",padding:"6px 9px",border:"1px solid #e3edcf",borderRadius:999,background:"#f3f8e9",color:"#70952c",fontSize:8,letterSpacing:".1em",fontWeight:900,whiteSpace:"nowrap"}}>{clock.toLocaleDateString("en-US",{month:"long"}).toUpperCase()} BEST SELLERS</span></div><small style={{color:"#7c887f",fontSize:10}}>{clock.toLocaleDateString("en-US",{month:"long"})} · Live sales count</small></div><span style={{fontSize:9,fontWeight:800,color:"#168d35",background:"#e8f5e9",borderRadius:20,padding:"6px 9px"}}>LIVE</span></div>{topProducts.length?<div className="lurk-home-best-sellers-list" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:"0 18px"}}>{topProducts.map((p,i)=><div key={p.name} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderTop:"1px solid #edf0ec",minWidth:0}}><span style={{width:25,height:25,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:i<3?"#e5f3e6":"#f1f4f1",color:i<3?"#168d35":"#68756b",fontSize:10,fontWeight:900}}>{i+1}</span><span style={{fontSize:12,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span><b style={{fontSize:12,color:"#168d35",whiteSpace:"nowrap"}}>{p.qty} pcs</b></div>)}</div>:<div style={{padding:"18px 0",fontSize:12,color:"#7c887f"}}>No completed sales this month yet.</div>}</article>
+
+   <article className="lurk-chart-card" style={{gridColumn:"1 / -1",padding:"12px 14px"}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:7}}>
+     <div style={{minWidth:0}}><h2 style={{margin:0,fontSize:13,letterSpacing:"-.2px"}}>TOP 10 BEST-SELLING PRODUCTS</h2><small style={{display:"block",color:"#7c887f",fontSize:9,marginTop:3}}>{clock.toLocaleDateString("en-US",{month:"long"})} · Live sales count</small></div>
+     <span style={{fontSize:8,fontWeight:800,color:"#168d35",background:"#e8f5e9",borderRadius:20,padding:"5px 8px",flexShrink:0}}>LIVE</span>
+    </div>
+    {topProducts.length?<div className="lurk-home-best-sellers-list" style={{display:"flex",flexDirection:"column"}}>
+     {topProducts.slice(bestSellersPage*5,bestSellersPage*5+5).map((p,i)=>{const rank=bestSellersPage*5+i;return <div key={p.name} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 0",borderTop:"1px solid #edf0ec",minWidth:0}}>
+      <span style={{width:21,height:21,flexShrink:0,display:"grid",placeItems:"center",borderRadius:6,background:rank<3?"#e5f3e6":"#f1f4f1",color:rank<3?"#168d35":"#68756b",fontSize:9,fontWeight:900}}>{rank+1}</span>
+      <span style={{fontSize:11,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span>
+      <b style={{fontSize:11,color:"#168d35",whiteSpace:"nowrap"}}>{p.qty} pcs</b>
+     </div>})}
+    </div>:<div style={{padding:"12px 0",fontSize:11,color:"#7c887f"}}>No completed sales this month yet.</div>}
+    {topProducts.length>5&&<div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderTop:"1px solid #edf0ec",paddingTop:8,marginTop:4}}>
+     <span style={{fontSize:9,color:"#7c887f",fontWeight:700}}>SHOWING {bestSellersPage*5+1}–{Math.min(bestSellersPage*5+5,topProducts.length)} OF {topProducts.length}</span>
+     <button type="button" onClick={()=>setBestSellersPage(p=>p===0?1:0)} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 10px",fontSize:10,fontWeight:800,cursor:"pointer"}}>{bestSellersPage===0?"NEXT 5 →":"← PREVIOUS 5"}</button>
+    </div>}
+   </article>
   </section>
  </div>;
 }
