@@ -1410,21 +1410,47 @@ function HomeScreen({tables,orders,logs,day,openDay,closeDay,setV,onLock,balance
  const todayRevenue=todayOrders.reduce((sum,o)=>sum+(revenueExcluded(o)?0:(Number(o.total)||0)),0);
  const avgOrder=todayOrders.length?todayRevenue/todayOrders.length:0;
  const money=v=>balancesVisible?fm(v):"••••••";
- const openTables=tables.filter(t=>t.s==="o"&&!t.isTakeAway);
+ const openTables=tables.filter(t=>t.s==="o"&&!t.isTakeAway&&!t.paidClosed);
+ const freeTables=tables.filter(t=>t.s!=="o"&&!t.isTakeAway&&!t.paidClosed);
  const monthKey=clock.getFullYear()+"-"+String(clock.getMonth()+1).padStart(2,"0");
  const productTotals=new Map();
  orders.filter(o=>String(o.date||"").slice(0,7)===monthKey&&!o.partialPayment&&o.status!=="cancelled").forEach(o=>(o.items||[]).forEach(item=>{const name=String(item.name||"").trim();const qty=Math.max(0,Number(item.qty)||0);if(!name||!qty)return;const key=name.toLocaleLowerCase("tr-TR");const current=productTotals.get(key)||{name,qty:0};current.qty+=qty;productTotals.set(key,current);}));
- const topProducts=[...productTotals.values()].sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name,"tr")).slice(0,10);
- return <div className="lurk-screen lurk-home-screen ds-home lurk-dashboard-v2">
-  <div className="lurk-dashboard-heading"><div className="lurk-dashboard-brand"><img src="/lurk-logo.svg" alt="LURK." className="lurk-dashboard-logo" /></div><button type="button" className={"lurk-open-status lurk-day-toggle "+(day?"is-open":"")} onClick={toggleDay} aria-label={day?"Close business day":"Open business day"}>{day?"Business Open · Close Day":"Business Closed · Open Day"}</button></div>
-  <section className="lurk-kpi-grid">
-   <article className="lurk-kpi-card lurk-kpi-primary"><span>Today's Revenue</span><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders</small></article>
-   <article className="lurk-kpi-card pf-kpi-card"><span>Orders</span><strong>{todayOrders.length}</strong><small>Today</small></article>
-   <article className="lurk-kpi-card"><span>Average Order Value</span><strong>{money(avgOrder)}</strong><small>Today</small></article>
+ const topProducts=[...productTotals.values()].sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name,"tr")).slice(0,5);
+ const hour=clock.getHours();
+ const greeting=hour<11?"GOOD MORNING":hour<18?"GOOD AFTERNOON":"GOOD EVENING";
+ const dateLabel=clock.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+ return <div className="lurk-screen lurk-home-screen ds-home lurk-dashboard-v2 lurk-home-refresh">
+  <section className="lurk-home-hero">
+   <div className="lurk-home-hero-copy">
+    <div className="lurk-home-eyebrow"><span className="lurk-home-live-dot"/> LURK POS · LIVE OVERVIEW</div>
+    <div className="lurk-home-greeting">{greeting}<span>.</span></div>
+    <p>Your space, your numbers. Here's what's happening today.</p>
+    <div className="lurk-home-hero-meta"><span>{dateLabel}</span><span className="lurk-home-meta-divider"/> <span>{day?"BUSINESS IS OPEN":"BUSINESS IS CLOSED"}</span></div>
+   </div>
+   <div className="lurk-home-hero-art" aria-hidden="true"><div className="lurk-home-orbit orbit-one"/><div className="lurk-home-orbit orbit-two"/><div className="lurk-home-orbit orbit-three"/><div className="lurk-home-monogram">L<span>.</span></div><div className="lurk-home-art-caption">COFFEE<br/>CULTURE</div></div>
+   <button type="button" className={"lurk-home-day-button "+(day?"is-open":"")} onClick={toggleDay}><span className="lurk-home-day-indicator"/>{day?"BUSINESS OPEN · CLOSE DAY":"BUSINESS CLOSED · OPEN DAY"}<b>↗</b></button>
   </section>
-  <section className="lurk-dashboard-lower">
-   
-   <article className="lurk-chart-card" style={{gridColumn:"1 / -1"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:12}}><div><div style={{display:"flex",alignItems:"center",gap:9,flexWrap:"wrap"}}><h2 style={{margin:0}}>TOP 10 BEST-SELLING PRODUCTS</h2><span style={{display:"inline-flex",alignItems:"center",padding:"6px 9px",border:"1px solid #e3edcf",borderRadius:999,background:"#f3f8e9",color:"#70952c",fontSize:8,letterSpacing:".1em",fontWeight:900,whiteSpace:"nowrap"}}>{clock.toLocaleDateString("en-US",{month:"long"}).toUpperCase()} BEST SELLERS</span></div><small style={{color:"#7c887f",fontSize:10}}>{clock.toLocaleDateString("en-US",{month:"long"})} · Live sales count</small></div><span style={{fontSize:9,fontWeight:800,color:"#168d35",background:"#e8f5e9",borderRadius:20,padding:"6px 9px"}}>LIVE</span></div>{topProducts.length?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,230px),1fr))",gap:"0 18px"}}>{topProducts.map((p,i)=><div key={p.name} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderTop:"1px solid #edf0ec",minWidth:0}}><span style={{width:25,height:25,flexShrink:0,display:"grid",placeItems:"center",borderRadius:8,background:i<3?"#e5f3e6":"#f1f4f1",color:i<3?"#168d35":"#68756b",fontSize:10,fontWeight:900}}>{i+1}</span><span style={{fontSize:12,fontWeight:750,color:"#253229",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span><b style={{fontSize:12,color:"#168d35",whiteSpace:"nowrap"}}>{p.qty} pcs</b></div>)}</div>:<div style={{padding:"18px 0",fontSize:12,color:"#7c887f"}}>No completed sales this month yet.</div>}</article>
+  <div className="lurk-home-section-heading"><div><span>THE DAILY PULSE</span><h2>Today at a glance</h2></div><button className="lurk-home-visibility" onClick={()=>setBalancesVisible(v=>!v)} aria-label={balancesVisible?"Hide amounts":"Show amounts"}>{balancesVisible?"◉":"◎"} <span>{balancesVisible?"Hide amounts":"Show amounts"}</span></button></div>
+  <section className="lurk-kpi-grid lurk-home-kpis">
+   <article className="lurk-kpi-card lurk-kpi-primary"><div className="lurk-home-kpi-top"><span>Today's revenue</span><i>↗</i></div><strong>{money(todayRevenue)}</strong><small>{todayOrders.length} completed orders <b>·</b> today</small><div className="lurk-home-kpi-glow"/></article>
+   <article className="lurk-kpi-card"><div className="lurk-home-kpi-top"><span>Orders</span><i>▤</i></div><strong>{todayOrders.length}</strong><small>Completed today</small></article>
+   <article className="lurk-kpi-card"><div className="lurk-home-kpi-top"><span>Average order</span><i>◈</i></div><strong>{money(avgOrder)}</strong><small>Revenue per order</small></article>
+   <article className="lurk-kpi-card"><div className="lurk-home-kpi-top"><span>Tables in use</span><i>▦</i></div><strong>{openTables.length}<em> / {openTables.length+freeTables.length}</em></strong><small>{freeTables.length} available right now</small></article>
+  </section>
+  <section className="lurk-home-quick">
+   <div className="lurk-home-section-heading"><div><span>YOUR WORKSPACE</span><h2>Jump right in</h2></div><small>QUICK ACCESS</small></div>
+   <div className="lurk-home-quick-grid">
+    <button onClick={()=>setV("tables")}><span className="lurk-home-quick-icon">▦</span><span><b>Tables & orders</b><small>Manage your floor</small></span><i>↗</i></button>
+    <button onClick={()=>setV("reports")}><span className="lurk-home-quick-icon">▥</span><span><b>Reports</b><small>Explore performance</small></span><i>↗</i></button>
+    <button onClick={()=>setV("expenses")}><span className="lurk-home-quick-icon">↗</span><span><b>Expenses</b><small>Keep costs in check</small></span><i>↗</i></button>
+    <button onClick={()=>setV("personal")}><span className="lurk-home-quick-icon">₺</span><span><b>Personal finance</b><small>Your money overview</small></span><i>↗</i></button>
+   </div>
+  </section>
+  <section className="lurk-home-bottom">
+   <article className="lurk-chart-card lurk-home-bestsellers"><div className="lurk-home-card-heading"><div><span>WHAT'S MOVING</span><h2>Monthly bestsellers</h2><small>{clock.toLocaleDateString("en-US",{month:"long",year:"numeric"})} · Units sold</small></div><span className="lurk-home-live-tag">LIVE</span></div>
+    {topProducts.length?<div className="lurk-home-product-list">{topProducts.map((p,i)=><div className="lurk-home-product-row" key={p.name}><span className={"lurk-home-product-rank "+(i===0?"first":"")}>{String(i+1).padStart(2,"0")}</span><b>{p.name}</b><span className="lurk-home-product-track"><i style={{width:(p.qty/topProducts[0].qty*100)+"%"}}/></span><strong>{p.qty}<small> pcs</small></strong></div>)}</div>:<div className="lurk-home-empty">Your bestsellers will show up here once sales roll in.</div>}
+   </article>
+   <aside className="lurk-home-side-note"><span className="lurk-home-side-symbol">✳</span><span>THE LURK NOTE</span><h3>Good coffee.<br/>Good people.<br/><i>Good things happen.</i></h3><p>Keep the rhythm going. Every cup counts.</p><div className="lurk-home-side-foot">LURK COFFEE <b>·</b> EST. 2025</div></aside>
   </section>
  </div>;
 }
