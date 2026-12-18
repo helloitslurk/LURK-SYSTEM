@@ -772,7 +772,6 @@ function POSApp({onLock}){
             <button className="lurk-profile-avatar" onClick={()=>setProfileOpen(v=>!v)} aria-expanded={profileOpen} aria-label="Open profile menu">L</button>
             {profileOpen&&<div className="lurk-profile-menu">
               <div className="lurk-profile-menu-heading">LURK POS</div>
-              <button onClick={()=>{setV("achievements");setProfileOpen(false);}}>Achievements</button>
               <button onClick={()=>{setV("settings");setProfileOpen(false);}}>Settings</button>
               <button onClick={()=>{setProfileOpen(false);onLock();}}>Lock Screen</button>
             </div>}
@@ -1380,7 +1379,6 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {view==="monthReview"&&<MonthReviewScreen orders={orders} tables={tables} creditEntries={creditEntries} setV={setV}/>}
       {view==="lurkPlus"&&<LurkPlusScreen members={lurkPlusMembers} setMembers={setLurkPlusMembers} msg={msg} setV={setV}/>}
       {view==="personal"&&<PersonalFinanceScreen debts={personalDebts} setDebts={setPersonalDebts} setV={setV} msg={msg}/>}
-      {view==="achievements"&&<AchievementsScreen debts={personalDebts} setV={setV}/>}
       {view==="customers"&&<CustomersScreen orders={orders} customers={customers} setCustomers={setCustomers} setV={setV} msg={msg} balancesVisible={balancesVisible}/>}
       {view==="menu"&&<MenuScreen menu={menu} setMenu={setMenu} setV={setV}/>}
       {view==="settings"&&<SettingsScreen setV={setV} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible} printerSettings={printerSettings} setPrinterSettings={setPrinterSettings} tables={tables} orders={orders} logs={logs} customers={customers} creditEntries={creditEntries} menu={menu} day={day} personalDebts={personalDebts} setPersonalDebts={setPersonalDebts} setTables={setTbl} setOrders={setOrd} setLogs={setLogs} setCustomers={setCustomers} setCreditEntries={setCreditEntries} setMenu={setMenu} setDay={setDay}/>}
@@ -1481,22 +1479,7 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
      <button type="button" onClick={()=>setBestSellersPage(p=>p===0?1:0)} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 10px",fontSize:10,fontWeight:800,cursor:"pointer"}}>{bestSellersPage===0?"NEXT 5 →":"← PREVIOUS 5"}</button>
     </div>}
    </article>
-   <article className="lurk-chart-card" style={{gridColumn:"1 / -1",padding:"12px 14px"}}>
-    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:10}}>
-     <h2 style={{margin:0,fontSize:13,letterSpacing:"-.2px"}}>THIS MONTH'S ACHIEVEMENTS</h2>
-     <button type="button" onClick={()=>setV("achievements")} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 9px",fontSize:9,fontWeight:800,cursor:"pointer",whiteSpace:"nowrap"}}>VIEW ALL ↗</button>
-    </div>
-    {monthAchievements.length?<div style={{display:"grid",gridTemplateColumns:window.innerWidth<600?"1fr":"repeat(2,minmax(0,1fr))",gap:8}}>
-     {monthAchievements.slice(0,6).map(n=><div key={n.id} style={{display:"grid",gridTemplateColumns:"56px minmax(0,1fr)",alignItems:"center",gap:12,padding:"12px 12px",border:"1px solid #dce5dc",borderRadius:12,background:"#fbfdfb",minWidth:0}}>
-      <span style={{width:52,height:52,display:"grid",placeItems:"center",borderRadius:12,background:"#edf3e8",fontSize:30,flexShrink:0}}>{n.badge.icon||"🏅"}</span>
-      <span style={{minWidth:0,display:"flex",flexDirection:"column",gap:5}}>
-       <b style={{fontSize:13,fontWeight:850,color:"#17251b",overflowWrap:"anywhere",lineHeight:1.3}}>{n.badge.title}</b>
-       <small style={{fontSize:11,fontWeight:650,color:"#4b5a4e"}}>{new Date(n.date).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</small>
-      </span>
-     </div>)}
-    </div>:<div style={{padding:"10px 0",fontSize:11,color:"#7c887f",borderTop:"1px solid #edf0ec"}}>No badges unlocked this month yet.</div>}
-    {monthAchievements.length>6&&<div style={{fontSize:9,color:"#7c887f",paddingTop:7}}>+{monthAchievements.length-6} MORE UNLOCKED THIS MONTH</div>}
-   </article>
+
   </section>
  </div>;
 }
