@@ -1475,12 +1475,12 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
      <h2 style={{margin:0,fontSize:13,letterSpacing:"-.2px"}}>THIS MONTH'S ACHIEVEMENTS</h2>
      <button type="button" onClick={()=>setV("achievements")} style={{border:"1px solid #dce5d9",background:"#f7faf5",color:"#315b37",borderRadius:7,padding:"6px 9px",fontSize:9,fontWeight:800,cursor:"pointer",whiteSpace:"nowrap"}}>VIEW ALL ↗</button>
     </div>
-    {monthAchievements.length?<div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
-     {monthAchievements.slice(0,6).map(n=><div key={n.id} style={{display:"grid",gridTemplateColumns:"48px minmax(0,1fr)",alignItems:"center",gap:9,padding:"9px 8px",border:"1px solid #e8ede7",borderRadius:10,background:"#fafcf9",minWidth:0}}>
-      <span style={{width:44,height:44,display:"grid",placeItems:"center",borderRadius:10,background:"#f1f5e9",fontSize:27}}>{n.badge.icon||"🏅"}</span>
-      <span style={{minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
-       <b style={{fontSize:10,fontWeight:800,color:"#253229",overflowWrap:"anywhere",lineHeight:1.25}}>{n.badge.title}</b>
-       <small style={{fontSize:9,color:"#7c887f"}}>{new Date(n.date).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</small>
+    {monthAchievements.length?<div style={{display:"grid",gridTemplateColumns:window.innerWidth<600?"1fr":"repeat(2,minmax(0,1fr))",gap:8}}>
+     {monthAchievements.slice(0,6).map(n=><div key={n.id} style={{display:"grid",gridTemplateColumns:"56px minmax(0,1fr)",alignItems:"center",gap:12,padding:"12px 12px",border:"1px solid #dce5dc",borderRadius:12,background:"#fbfdfb",minWidth:0}}>
+      <span style={{width:52,height:52,display:"grid",placeItems:"center",borderRadius:12,background:"#edf3e8",fontSize:30,flexShrink:0}}>{n.badge.icon||"🏅"}</span>
+      <span style={{minWidth:0,display:"flex",flexDirection:"column",gap:5}}>
+       <b style={{fontSize:13,fontWeight:850,color:"#17251b",overflowWrap:"anywhere",lineHeight:1.3}}>{n.badge.title}</b>
+       <small style={{fontSize:11,fontWeight:650,color:"#4b5a4e"}}>{new Date(n.date).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</small>
       </span>
      </div>)}
     </div>:<div style={{padding:"10px 0",fontSize:11,color:"#7c887f",borderTop:"1px solid #edf0ec"}}>No badges unlocked this month yet.</div>}
