@@ -5501,3 +5501,81 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
   font-size:clamp(8px,1.4vw,10px)!important;
   line-height:1.25!important;
 }
+
+
+/* Home dashboard: daily + monthly revenue in one full-width bar, best sellers below */
+.lurk-dashboard-v2>.lurk-home-revenue-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:0 0 14px!important;
+  padding:20px 24px!important;
+  background:#050505!important;
+  border:1px solid #303030!important;
+  border-radius:16px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.10)!important;
+}
+.lurk-dashboard-v2 .lurk-home-revenue-metric{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  min-width:0!important;
+  gap:7px!important;
+}
+.lurk-dashboard-v2 .lurk-home-revenue-metric:first-child{padding-right:24px!important}
+.lurk-dashboard-v2 .lurk-home-revenue-metric:last-child{padding-left:24px!important}
+.lurk-dashboard-v2 .lurk-home-revenue-metric>span{
+  color:#a8a8a8!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:.09em!important;
+}
+.lurk-dashboard-v2 .lurk-home-revenue-metric>strong{
+  color:#fff!important;
+  font-size:clamp(23px,3vw,34px)!important;
+  line-height:1.1!important;
+  letter-spacing:-.04em!important;
+  font-weight:900!important;
+  overflow-wrap:anywhere!important;
+}
+.lurk-dashboard-v2 .lurk-home-revenue-metric>small{
+  color:#929292!important;
+  font-size:10px!important;
+  font-weight:650!important;
+}
+.lurk-dashboard-v2 .lurk-home-revenue-divider{
+  width:1px!important;
+  align-self:stretch!important;
+  background:#343434!important;
+}
+.lurk-dashboard-v2 .lurk-dashboard-lower{display:block!important;width:100%!important}
+.lurk-dashboard-v2 .lurk-dashboard-lower>.lurk-chart-card{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+  background:#111!important;border:1px solid #292929!important;border-radius:16px!important;
+  color:#f5f5f5!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important;
+}
+.lurk-dashboard-v2 .lurk-chart-card h2{color:#f5f5f5!important}
+.lurk-dashboard-v2 .lurk-home-best-sellers-list>div{border-top-color:#303030!important}
+.lurk-dashboard-v2 .lurk-home-best-sellers-list>div>span:first-child{
+  background:#242424!important;color:#ddd!important;
+}
+.lurk-dashboard-v2 .lurk-home-best-sellers-list>div>b{color:#eee!important}
+@media(max-width:600px){
+  .lurk-dashboard-v2>.lurk-home-revenue-card{
+    grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)!important;
+    padding:16px 13px!important;margin-bottom:12px!important;
+  }
+  .lurk-dashboard-v2 .lurk-home-revenue-metric:first-child{padding-right:10px!important}
+  .lurk-dashboard-v2 .lurk-home-revenue-metric:last-child{padding-left:10px!important}
+  .lurk-dashboard-v2 .lurk-home-revenue-metric>span{font-size:8px!important;letter-spacing:.05em!important}
+  .lurk-dashboard-v2 .lurk-home-revenue-metric>strong{font-size:clamp(16px,4.8vw,23px)!important}
+  .lurk-dashboard-v2 .lurk-home-revenue-metric>small{font-size:8px!important}
+  .lurk-dashboard-v2 .lurk-dashboard-lower>.lurk-chart-card{padding:15px!important}
+}
+.lurk-app[data-theme="dark"] .lurk-dashboard-v2>.lurk-home-revenue-card{
+  background:#050505!important;border-color:#303030!important;
+}
