@@ -280,6 +280,29 @@ function POSApp({onLock}){
   const[view,setV]=useState("home");
   const[sidebarCollapsed,setSidebarCollapsed]=useState(false);
   const[mobileMenuOpen,setMobileMenuOpen]=useState(false);
+  const touchStart=useRef(null);
+  const handleMobileTouchStart=e=>{
+    if(window.innerWidth>999||!e.touches?.length)return;
+    const t=e.touches[0];
+    touchStart.current={x:t.clientX,y:t.clientY};
+  };
+  const handleMobileTouchEnd=e=>{
+    const start=touchStart.current;
+    touchStart.current=null;
+    if(window.innerWidth>999||!start||!e.changedTouches?.length)return;
+    const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
+    if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
+    if(start.x<=28&&dx>0)setMobileMenuOpen(true);
+    else if(mobileMenuOpen&&dx<0)setMobileMenuOpen(false);
+  };
+  useEffect(()=>{
+    if(!mobileMenuOpen)return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    const onKeyDown=e=>{if(e.key==="Escape")setMobileMenuOpen(false);};
+    window.addEventListener("keydown",onKeyDown);
+    return()=>{document.body.style.overflow=previous;window.removeEventListener("keydown",onKeyDown);};
+  },[mobileMenuOpen]);
   const[theme,setTheme]=useState(()=>{try{return localStorage.getItem("lurk_theme")==="dark"?"dark":"light";}catch(e){return "light";}});
   const toggleTheme=()=>setTheme(v=>v==="light"?"dark":"light");
   useEffect(()=>{try{localStorage.setItem("lurk_theme",theme);}catch(e){};const pageBg=theme==="dark"?"#101512":"#F7F8F6";document.documentElement.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;document.body.style.minHeight="100%";document.documentElement.style.minHeight="100%";Object.assign(T,theme==="dark"?{bg:"#101512",bg2:"#18211B",bg3:"#202B23",border:"#2B382E",border2:"#3A4A3D",accent:"#55B96B",accentL:"#68C77B",accentD:"#328D49",text:"#EAF1EA",textSub:"#B0BDB2",textDim:"#849387"}:{bg:"#F7F8F6",bg2:"#FFFFFF",bg3:"#EEF3EE",border:"#E4EAE4",border2:"#D4DED4",accent:"#168D35",accentL:"#258E3D",accentD:"#126C2B",text:"#172019",textSub:"#68756B",textDim:"#929C94"});},[theme]);
@@ -696,7 +719,7 @@ function POSApp({onLock}){
   ];
 
   return(
-    <div className={"lurk-root"+(sidebarCollapsed?" lurk-root-collapsed":"")} data-theme={theme}>
+    <div className={"lurk-root"+(sidebarCollapsed?" lurk-root-collapsed":"")} data-theme={theme} onTouchStart={handleMobileTouchStart} onTouchEnd={handleMobileTouchEnd}>
       <aside className="lurk-shell-sidebar" aria-label="Ana gezinme">
         <div className="lurk-shell-brand">
           <img src="/lurk-logo.svg" alt="LURK."/>
