@@ -2104,7 +2104,6 @@ const PERSONAL_DEBT_SEED=[
   {id:"holdon",group:"Business",name:"Holdon Coffee",total:7000,payments:[],installments:[]},
   {id:"mozaik",group:"Business",name:"Mozaik Occupational Health",total:7000,payments:[],installments:[]},
   {id:"yemeksepeti",group:"Business",name:"Yemeksepeti",total:3879,note:"November 2",payments:[],installments:[]},
-  {id:"kyk",group:"Business",name:"KYK",total:9400,installments:[1,2,3,4].map(n=>({id:"kyk-"+n,label:n+". Installment",amount:2350,due:"",paid:0})),payments:[]},
   {id:"ucuncuoglu",group:"Business",name:"Ucuncuoglu Real Estate",total:130000,installments:Array.from({length:9},(_,i)=>({id:"uc-"+(i+1),label:(i+1)+". Installment",amount:i===8?10000:15000,due:["2026-11-11","2026-12-01","2027-01-01","2027-02-01","2027-03-01","2027-04-01","2027-05-01","2027-06-01","2027-07-01"][i],paid:0})),payments:[]},
   {id:"heyz",group:"Business",name:"Heyz Installment",total:60000,installments:Array.from({length:6},(_,i)=>({id:"heyz-"+(i+1),label:(i+1)+". Installment",amount:10000,due:["2026-11-10","2026-12-10","2027-01-10","2027-02-10","2027-03-10","2027-04-10"][i],paid:0})),payments:[]},
   {id:"fiddle",group:"Personal",name:"Taha Fiddle III Installment",total:55000,note:"20.000 TL paid · 27 Ekim 2026",payments:[{id:"fiddle-paid-1",amount:20000,date:"2026-10-27",note:"Previously paid"}],installments:[]},
@@ -2144,7 +2143,8 @@ function migratePersonalDebtRecords(source){
 const raw=Array.isArray(source)?source:[];
 const deletedRecord=raw.find(d=>d?.id==="__deleted_personal_debt_ids__");
 const deletedIds=new Set(Array.isArray(deletedRecord?.ids)?deletedRecord.ids:[]);
-const list=raw.filter(d=>d?.id!=="__deleted_personal_debt_ids__").map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[],installments:Array.isArray(d.installments)?d.installments:[]}));
+deletedIds.add("kyk");
+const list=raw.filter(d=>d?.id!=="__deleted_personal_debt_ids__"&&!deletedIds.has(d?.id)).map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[],installments:Array.isArray(d.installments)?d.installments:[]}));
 const get=id=>list.find(d=>d.id===id);
 const ensure=(id,defaults)=>{let d=get(id);if(!d&&deletedIds.has(id))return {...defaults,payments:[],installments:[],__deletedSkip:true};if(!d){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
 const setPaid=(id,target)=>{const d=get(id);if(!d)return;const non=(d.payments||[]).filter(p=>!p.installmentId);const others=non.filter(p=>!p.historical);const otherTotal=others.reduce((s,p)=>s+(Number(p.amount)||0),0);const hist=Math.max(0,Math.round((target-otherTotal)*100)/100);d.payments=[...(d.payments||[]).filter(p=>p.installmentId||!p.historical),...(hist>0?[{id:"migration-"+id+"-paid",amount:hist,date:null,note:"Previously paid amount",historical:true}]:[])];};
@@ -2153,11 +2153,12 @@ let d=ensure("beliz",{id:"beliz",group:"Personal",name:"BELIZ",total:10000});d.n
 ensure("ablam",{id:"ablam",group:"Personal",name:"ABLAM",total:5000});
 d=ensure("ahmet-bakkal",{id:"ahmet-bakkal",group:"Personal",name:"AHMET ABİ BAKKAL",total:1500});d.name="AHMET ABİ BAKKAL";d.total=1500;setPaid("ahmet-bakkal",500);
 d=ensure("heyz",{id:"heyz",group:"Business",name:"HEYZ",total:60000});d.name="HEYZ";d.total=60000;mergeInstallments(d,Array.from({length:6},(_,i)=>({id:"heyz-"+(i+1),label:"Taksit "+(i+1),amount:i===5?5000:11000,due:["2026-11-10","2026-12-10","2027-01-10","2027-02-10","2027-03-10","2027-04-10"][i],paid:i===0?11000:0,paidDate:i===0?"2026-11-10":undefined})));
+d=ensure("vergi",{id:"vergi",group:"Installments",name:"VERGİ",total:22815});d.name="VERGİ";d.total=22815;mergeInstallments(d,Array.from({length:9},(_,i)=>({id:"vergi-"+(i+1),label:"Taksit "+(i+1),amount:2535,due:["2027-02-28","2027-03-31","2027-04-30","2027-05-31","2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31"][i],paid:0})));
 d=ensure("beliz-plan",{id:"beliz-plan",group:"Installments",name:"BELIZ Installment",total:80000});d.name="BELIZ Installment";d.total=80000;mergeInstallments(d,Array.from({length:10},(_,i)=>({id:"beliz-"+(i+1),label:(i+1)+". Taksit",amount:8000,due:["2026-10-05","2026-11-05","2026-12-05","2027-01-05","2027-02-05","2027-03-05","2027-04-05","2027-05-05","2027-06-05","2027-07-05"][i],paid:i<2?8000:0})));
 d=ensure("ruhsat",{id:"ruhsat",group:"Installments",name:"Annem Ruhsat Taksiti",total:119000});d.name="Annem Ruhsat Taksiti";d.total=119000;mergeInstallments(d,Array.from({length:14},(_,i)=>({id:"ruhsat-"+(i+1),label:(i+1)+". Taksit",amount:8500,due:["2026-08-15","2026-09-15","2026-10-15","2026-11-15","2026-12-15","2027-01-15","2027-02-15","2027-03-15","2027-04-15","2027-05-15","2027-06-15","2027-07-15","2027-08-15","2027-09-15"][i],paid:i<4?8500:0})));
 d=ensure("yemeksepeti",{id:"yemeksepeti",group:"Business",name:"Yemeksepeti",total:12000});d.name="Yemeksepeti";d.total=12000;setPaid("yemeksepeti",8000);
 d=ensure("mozaik",{id:"mozaik",group:"Business",name:"Mozaik İş Sağlığı",total:7000});
-d=ensure("kyk",{id:"kyk",group:"Freedom Plan",name:"KYK",total:15000});d.name="KYK";d.total=15000;mergeInstallments(d,Array.from({length:8},(_,i)=>({id:"kyk-"+(i+1),label:"Taksit "+(i+1),amount:1875,due:"",paid:0})));
+
 d=get("ucuncuoglu");if(d){d.total=130000;d.installments=Array.from({length:9},(_,i)=>({id:"uc-"+(i+1),label:"Taksit "+(i+1),amount:i===8?10000:15000,due:["2026-11-11","2026-12-01","2027-01-01","2027-02-01","2027-03-01","2027-04-01","2027-05-01","2027-06-01","2027-07-01"][i],paid:Number(d.installments?.[i]?.paid)||0}));}
 d=get("fiddle");if(d){d.name="Fiddle III Installment";d.total=55000;setPaid("fiddle",20000);}
 d=get("fiddle-insurance");if(d){d.name="Insurance";d.total=11500;}
@@ -2340,10 +2341,10 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   }
   useEffect(()=>{
     if(!unlocked)return;
-    const movedIds=new Set(["beliz-plan","ruhsat","heyz"]);
+    const movedIds=new Set(["beliz-plan","ruhsat","heyz","vergi"]);
     const lurkIds=new Set(["holdon","yemeksepeti","mozaik"]);
     const fiddleIds=new Set(["fiddle","fiddle-tyres","fiddle-stop","fiddle-insurance","fiddle-inspection","a2"]);
-    const freedomIds=new Set(["vodafone","hepsiburada-limiti","hepsifinans","kyk","beliz","ablam","peep"]);
+    const freedomIds=new Set(["vodafone","hepsiburada-limiti","hepsifinans","beliz","ablam","peep"]);
     const placeholderIds=new Set(["lurk-installment-annem","lurk-installment-ucuncuoglu","lurk-installment-beliz"]);
     setDebts(prev=>migratePersonalDebtRecords(prev)
       .filter(d=>!placeholderIds.has(d.id)&&d.id!=="yildiz")
@@ -2357,7 +2358,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         payments:(d.payments||[]).map(({installmentId,installmentLabel,...payment})=>payment)
       }:movedIds.has(d.id)?{
         ...d,
-        name:d.id==="ruhsat"?"Annem Ruhsat Installmenti":d.id==="beliz-plan"?"Beliz Installment":"Heyz Installment",
+        name:d.id==="ruhsat"?"Annem Ruhsat Installmenti":d.id==="beliz-plan"?"Beliz Installment":d.id==="vergi"?"VERGİ":"Heyz Installment",
         category:"installment",
         group:"Installments"
       } :lurkIds.has(d.id)?{...d,category:"lurk",folder:"LURK"}:fiddleIds.has(d.id)?{
@@ -2421,7 +2422,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const progressPct=originalTotal>0?Math.min(100,paidTotal/originalTotal*100):0;
   const lurkOrder=["holdon","yemeksepeti","mozaik"];
   const lurkDebts=sortDebtRows(debts.filter(d=>d.category==="lurk"&&d.id!=="holdon"),"lurk",lurkOrder);
-  const installmentDebts=debts.filter(d=>d.category==="installment").sort((a,b)=>["beliz-plan","ruhsat","ucuncuoglu","heyz"].indexOf(a.id)-["beliz-plan","ruhsat","ucuncuoglu","heyz"].indexOf(b.id));
+  const installmentDebts=debts.filter(d=>d.category==="installment").sort((a,b)=>["beliz-plan","ruhsat","ucuncuoglu","heyz","vergi"].indexOf(a.id)-["beliz-plan","ruhsat","ucuncuoglu","heyz","vergi"].indexOf(b.id));
   const fiddleOrder=["fiddle","fiddle-tyres","fiddle-stop","fiddle-insurance","fiddle-inspection","a2"];
   const fiddleDebts=sortDebtRows(debts.filter(d=>d.category==="fiddle"),"fiddle",fiddleOrder);
   const folderStats=list=>{
@@ -2440,7 +2441,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const completedFiddleDebts=fiddleDebts.filter(d=>remaining(d)<=0);
   const installmentStats=folderStats(installmentDebts);
   const fiddleStats=folderStats(fiddleDebts);
-  const freedomIds=["kyk","hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"];
+  const freedomIds=["hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"];
   const freedomDebts=sortDebtRows(debts.filter(d=>d.category==="freedom"||freedomIds.includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")),"freedom");  const activeFreedomDebts=freedomDebts.filter(d=>remaining(d)>0);
   const completedFreedomDebts=freedomDebts.filter(d=>remaining(d)<=0);
   const freedomStats=folderStats(freedomDebts);
@@ -2540,7 +2541,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
       <div className="lurk-eyebrow">PERSONAL FINANCE · BREAKDOWN</div>
       <h2>Toplam kalan borç</h2>
       <div className="pf-breakdown-total">{money(total)}<small>{debts.filter(d=>remaining(d)>0).length} aktif kayıt</small></div>
-      {(()=>{const groups=[{key:"freedom",label:"FREEDOM PLAN",match:d=>d.category==="freedom"||["kyk","hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")},{key:"lurk",label:"LURK",match:d=>d.category==="lurk"},{key:"installment",label:"INSTALLMENTS",match:d=>d.category==="installment"},{key:"fiddle",label:"FIDDLE III",match:d=>d.category==="fiddle"},{key:"custom",label:"ÖZEL KLASÖRLER",match:d=>d.category==="custom"},{key:"other",label:"DİĞER KAYITLAR",match:d=>!["freedom","lurk","installment","fiddle","custom"].includes(d.category)&&!["kyk","hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")}];return groups.map(g=>{const items=debts.filter(d=>remaining(d)>0&&g.match(d));const sum=items.reduce((v,d)=>v+remaining(d),0);if(!items.length)return null;return <section className="pf-breakdown-group" key={g.key}><div className="pf-breakdown-group-head"><b>{g.label}</b><strong>{money(sum)}</strong></div>{items.map(d=><div className="pf-breakdown-row" key={d.id}><span>{d.name}{d.category==="custom"&&d.folder?<small>{d.folder}</small>:null}</span><strong>{money(remaining(d))}</strong></div>)}</section>;});})()}
+      {(()=>{const groups=[{key:"freedom",label:"FREEDOM PLAN",match:d=>d.category==="freedom"||["hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")},{key:"lurk",label:"LURK",match:d=>d.category==="lurk"},{key:"installment",label:"INSTALLMENTS",match:d=>d.category==="installment"},{key:"fiddle",label:"FIDDLE III",match:d=>d.category==="fiddle"},{key:"custom",label:"ÖZEL KLASÖRLER",match:d=>d.category==="custom"},{key:"other",label:"DİĞER KAYITLAR",match:d=>!["freedom","lurk","installment","fiddle","custom"].includes(d.category)&&!["hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")}];return groups.map(g=>{const items=debts.filter(d=>remaining(d)>0&&g.match(d));const sum=items.reduce((v,d)=>v+remaining(d),0);if(!items.length)return null;return <section className="pf-breakdown-group" key={g.key}><div className="pf-breakdown-group-head"><b>{g.label}</b><strong>{money(sum)}</strong></div>{items.map(d=><div className="pf-breakdown-row" key={d.id}><span>{d.name}{d.category==="custom"&&d.folder?<small>{d.folder}</small>:null}</span><strong>{money(remaining(d))}</strong></div>)}</section>;});})()}
       <button className="lurk-modal-cancel" onClick={()=>setShowDebtBreakdown(false)}>Kapat</button>
     </div></Modal>}{addDebtOpen&&<Modal><div className="lurk-simple-modal pf-add-debt-modal">
       <div className="lurk-eyebrow">NEW FINANCIAL RECORD</div><h2>Yeni borç ekle</h2>
