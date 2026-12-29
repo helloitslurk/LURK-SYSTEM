@@ -2100,7 +2100,7 @@ const PERSONAL_DEBT_SEED=[
   {id:"ahmet-bakkal",group:"Personal",name:"Ahmet Abi Bakkal",total:1500,payments:[],installments:[]},
   {id:"vodafone",group:"Personal",name:"Vodafone",total:23856,note:"30 Ekim",payments:[],installments:[]},
   {id:"hepsiburada-limiti",group:"Personal",name:"Allburada Limiti",total:22000,payments:[{id:"hepsiburada-history",amount:15120,date:null,note:"Previously paid amount (date not specified)",historical:true}],installments:[]},
-  {id:"hepsifinans",group:"Personal",name:"Allfinans",total:56500,note:"30 Ekim",payments:[],installments:[]},
+  {id:"hepsifinans",group:"Installments",name:"HEPSİFİNANS",total:60100,note:"",payments:[],installments:Array.from({length:7},(_,i)=>({id:"hepsifinans-"+(i+1),label:"Taksit "+(i+1),amount:i===0?6100:9000,due:["2027-01-04","2027-02-04","2027-03-04","2027-04-04","2027-05-04","2027-06-04","2027-07-04"][i],paid:0}))},
   {id:"holdon",group:"Business",name:"Holdon Coffee",total:7000,payments:[],installments:[]},
   {id:"mozaik",group:"Business",name:"Mozaik Occupational Health",total:7000,payments:[],installments:[]},
   {id:"yemeksepeti",group:"Business",name:"Yemeksepeti",total:3879,note:"November 2",payments:[],installments:[]},
@@ -2164,7 +2164,7 @@ d=get("fiddle");if(d){d.name="Fiddle III Installment";d.total=55000;setPaid("fid
 d=get("fiddle-insurance");if(d){d.name="Insurance";d.total=11500;}
 d=get("fiddle-inspection");if(d){d.name="Vehicle Inspection";d.total=1500;}
 d=get("hepsiburada-limiti");if(d){d.name="HEPSİBURADA LİMİTİ";d.total=22000;setPaid("hepsiburada-limiti",16285);}
-d=get("hepsifinans");if(d){d.name="HEPSİFİNANS";d.total=56500;}
+d=ensure("hepsifinans",{id:"hepsifinans",group:"Installments",name:"HEPSİFİNANS",total:60100});d.name="HEPSİFİNANS";d.total=60100;mergeInstallments(d,Array.from({length:7},(_,i)=>({id:"hepsifinans-"+(i+1),label:"Taksit "+(i+1),amount:i===0?6100:9000,due:["2027-01-04","2027-02-04","2027-03-04","2027-04-04","2027-05-04","2027-06-04","2027-07-04"][i],paid:0})));
 d=get("vodafone");if(d){d.name="VODAFONE";d.total=23856;}
 return deletedIds.size?[...list,{id:"__deleted_personal_debt_ids__",category:"system",ids:[...deletedIds]}]:list;
 }
@@ -2341,10 +2341,10 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   }
   useEffect(()=>{
     if(!unlocked)return;
-    const movedIds=new Set(["beliz-plan","ruhsat","heyz","vergi"]);
+    const movedIds=new Set(["beliz-plan","ruhsat","heyz","vergi","hepsifinans"]);
     const lurkIds=new Set(["holdon","yemeksepeti","mozaik"]);
     const fiddleIds=new Set(["fiddle","fiddle-tyres","fiddle-stop","fiddle-insurance","fiddle-inspection","a2"]);
-    const freedomIds=new Set(["vodafone","hepsiburada-limiti","hepsifinans","beliz","ablam","peep"]);
+    const freedomIds=new Set(["vodafone","hepsiburada-limiti","beliz","ablam","peep"]);
     const placeholderIds=new Set(["lurk-installment-annem","lurk-installment-ucuncuoglu","lurk-installment-beliz"]);
     setDebts(prev=>migratePersonalDebtRecords(prev)
       .filter(d=>!placeholderIds.has(d.id)&&d.id!=="yildiz")
@@ -2358,7 +2358,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         payments:(d.payments||[]).map(({installmentId,installmentLabel,...payment})=>payment)
       }:movedIds.has(d.id)?{
         ...d,
-        name:d.id==="ruhsat"?"Annem Ruhsat Installmenti":d.id==="beliz-plan"?"Beliz Installment":d.id==="vergi"?"VERGİ":"Heyz Installment",
+        name:d.id==="ruhsat"?"Annem Ruhsat Installmenti":d.id==="beliz-plan"?"Beliz Installment":d.id==="vergi"?"VERGİ":d.id==="hepsifinans"?"HEPSİFİNANS":"Heyz Installment",
         category:"installment",
         group:"Installments"
       } :lurkIds.has(d.id)?{...d,category:"lurk",folder:"LURK"}:fiddleIds.has(d.id)?{
@@ -2422,7 +2422,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const progressPct=originalTotal>0?Math.min(100,paidTotal/originalTotal*100):0;
   const lurkOrder=["holdon","yemeksepeti","mozaik"];
   const lurkDebts=sortDebtRows(debts.filter(d=>d.category==="lurk"&&d.id!=="holdon"),"lurk",lurkOrder);
-  const installmentDebts=debts.filter(d=>d.category==="installment").sort((a,b)=>["beliz-plan","ruhsat","ucuncuoglu","heyz","vergi"].indexOf(a.id)-["beliz-plan","ruhsat","ucuncuoglu","heyz","vergi"].indexOf(b.id));
+  const installmentDebts=debts.filter(d=>d.category==="installment").sort((a,b)=>["beliz-plan","ruhsat","ucuncuoglu","heyz","vergi","hepsifinans"].indexOf(a.id)-["beliz-plan","ruhsat","ucuncuoglu","heyz","vergi","hepsifinans"].indexOf(b.id));
   const fiddleOrder=["fiddle","fiddle-tyres","fiddle-stop","fiddle-insurance","fiddle-inspection","a2"];
   const fiddleDebts=sortDebtRows(debts.filter(d=>d.category==="fiddle"),"fiddle",fiddleOrder);
   const folderStats=list=>{
@@ -2441,7 +2441,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
   const completedFiddleDebts=fiddleDebts.filter(d=>remaining(d)<=0);
   const installmentStats=folderStats(installmentDebts);
   const fiddleStats=folderStats(fiddleDebts);
-  const freedomIds=["hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"];
+  const freedomIds=["vodafone","hepsiburada-limiti","beliz","ablam","peep"];
   const freedomDebts=sortDebtRows(debts.filter(d=>d.category==="freedom"||freedomIds.includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")),"freedom");  const activeFreedomDebts=freedomDebts.filter(d=>remaining(d)>0);
   const completedFreedomDebts=freedomDebts.filter(d=>remaining(d)<=0);
   const freedomStats=folderStats(freedomDebts);
@@ -2541,7 +2541,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
       <div className="lurk-eyebrow">PERSONAL FINANCE · BREAKDOWN</div>
       <h2>Toplam kalan borç</h2>
       <div className="pf-breakdown-total">{money(total)}<small>{debts.filter(d=>remaining(d)>0).length} aktif kayıt</small></div>
-      {(()=>{const groups=[{key:"freedom",label:"FREEDOM PLAN",match:d=>d.category==="freedom"||["hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")},{key:"lurk",label:"LURK",match:d=>d.category==="lurk"},{key:"installment",label:"INSTALLMENTS",match:d=>d.category==="installment"},{key:"fiddle",label:"FIDDLE III",match:d=>d.category==="fiddle"},{key:"custom",label:"ÖZEL KLASÖRLER",match:d=>d.category==="custom"},{key:"other",label:"DİĞER KAYITLAR",match:d=>!["freedom","lurk","installment","fiddle","custom"].includes(d.category)&&!["hepsifinans","vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")}];return groups.map(g=>{const items=debts.filter(d=>remaining(d)>0&&g.match(d));const sum=items.reduce((v,d)=>v+remaining(d),0);if(!items.length)return null;return <section className="pf-breakdown-group" key={g.key}><div className="pf-breakdown-group-head"><b>{g.label}</b><strong>{money(sum)}</strong></div>{items.map(d=><div className="pf-breakdown-row" key={d.id}><span>{d.name}{d.category==="custom"&&d.folder?<small>{d.folder}</small>:null}</span><strong>{money(remaining(d))}</strong></div>)}</section>;});})()}
+      {(()=>{const groups=[{key:"freedom",label:"FREEDOM PLAN",match:d=>d.category==="freedom"||["vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)||String(d.name||"").toUpperCase().includes("PEEP")},{key:"lurk",label:"LURK",match:d=>d.category==="lurk"},{key:"installment",label:"INSTALLMENTS",match:d=>d.category==="installment"},{key:"fiddle",label:"FIDDLE III",match:d=>d.category==="fiddle"},{key:"custom",label:"ÖZEL KLASÖRLER",match:d=>d.category==="custom"},{key:"other",label:"DİĞER KAYITLAR",match:d=>!["freedom","lurk","installment","fiddle","custom"].includes(d.category)&&!["vodafone","hepsiburada-limiti","beliz","ablam","peep"].includes(d.id)&&!String(d.name||"").toUpperCase().includes("PEEP")}];return groups.map(g=>{const items=debts.filter(d=>remaining(d)>0&&g.match(d));const sum=items.reduce((v,d)=>v+remaining(d),0);if(!items.length)return null;return <section className="pf-breakdown-group" key={g.key}><div className="pf-breakdown-group-head"><b>{g.label}</b><strong>{money(sum)}</strong></div>{items.map(d=><div className="pf-breakdown-row" key={d.id}><span>{d.name}{d.category==="custom"&&d.folder?<small>{d.folder}</small>:null}</span><strong>{money(remaining(d))}</strong></div>)}</section>;});})()}
       <button className="lurk-modal-cancel" onClick={()=>setShowDebtBreakdown(false)}>Kapat</button>
     </div></Modal>}{addDebtOpen&&<Modal><div className="lurk-simple-modal pf-add-debt-modal">
       <div className="lurk-eyebrow">NEW FINANCIAL RECORD</div><h2>Yeni borç ekle</h2>
