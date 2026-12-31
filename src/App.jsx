@@ -362,8 +362,8 @@ function POSApp({onLock}){
 
   function save(k,v){
     if(!loaded.current)return;
-    if(k==="lurk_expenses")storePendingWrite(k,v);
     if(skipNextSave.current.has(k)){skipNextSave.current.delete(k);return;}
+    if(k==="lurk_expenses")storePendingWrite(k,v);
     if(k==="lurk_personal_debts")storePendingWrite(k,v);
     clearTimeout(timers.current[k]);
     const saveDelay=k==="lurk_personal_debts"?0:800;
