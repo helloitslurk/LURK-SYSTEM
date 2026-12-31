@@ -1381,7 +1381,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       {view==="personal"&&<PersonalFinanceScreen debts={personalDebts} setDebts={setPersonalDebts} setV={setV} msg={msg}/>}
       {view==="customers"&&<CustomersScreen orders={orders} customers={customers} setCustomers={setCustomers} setV={setV} msg={msg} balancesVisible={balancesVisible}/>}
       {view==="menu"&&<MenuScreen menu={menu} setMenu={setMenu} setV={setV}/>}
-      {view==="settings"&&<SettingsScreen setV={setV} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible} printerSettings={printerSettings} setPrinterSettings={setPrinterSettings} tables={tables} orders={orders} logs={logs} customers={customers} creditEntries={creditEntries} menu={menu} day={day} personalDebts={personalDebts} setPersonalDebts={setPersonalDebts} setTables={setTbl} setOrders={setOrd} setLogs={setLogs} setCustomers={setCustomers} setCreditEntries={setCreditEntries} setMenu={setMenu} setDay={setDay}/>}
+      {view==="settings"&&<SettingsScreen setV={setV} balancesVisible={balancesVisible} setBalancesVisible={setBalancesVisible} printerSettings={printerSettings} setPrinterSettings={setPrinterSettings} tables={tables} orders={orders} logs={logs} customers={customers} creditEntries={creditEntries} menu={menu} day={day} personalDebts={personalDebts} expenseCategories={expenseCategories} setExpenseCategories={setExpenseCategories} setPersonalDebts={setPersonalDebts} setTables={setTbl} setOrders={setOrd} setLogs={setLogs} setCustomers={setCustomers} setCreditEntries={setCreditEntries} setMenu={setMenu} setDay={setDay}/>}
       <style>{`
         @media(max-width:999px){
           .lurk-app{padding-bottom:0!important}
@@ -2982,8 +2982,9 @@ function MenuScreen({menu,setMenu,setV}){
  </div>;
 }
 /* ─── SETTINGS ─── */
-function SettingsScreen({setV,balancesVisible,setBalancesVisible,printerSettings,setPrinterSettings,tables,orders,logs,customers,creditEntries,menu,day,personalDebts,setTables,setOrders,setLogs,setCustomers,setCreditEntries,setMenu,setDay,setPersonalDebts}){
+function SettingsScreen({setV,balancesVisible,setBalancesVisible,printerSettings,setPrinterSettings,tables,orders,logs,customers,creditEntries,menu,day,personalDebts,expenseCategories,setExpenseCategories,setTables,setOrders,setLogs,setCustomers,setCreditEntries,setMenu,setDay,setPersonalDebts}){
   const [backupMsg,setBackupMsg]=useState("");
+  const [newExpenseCategory,setNewExpenseCategory]=useState("");
   const [importMsg,setImportMsg]=useState("");
   const [pendingImport,setPendingImport]=useState(null);
   const [importBusy,setImportBusy]=useState(false);
@@ -3066,6 +3067,19 @@ function SettingsScreen({setV,balancesVisible,setBalancesVisible,printerSettings
           <div><div style={{fontSize:14,fontWeight:700}}>Menu & Products</div><div style={{fontSize:12,color:T.textSub,marginTop:2}}>Add products and manage prices</div></div>
           <div style={{marginLeft:"auto",fontSize:18,color:T.textDim}}>›</div>
         </button>
+        <div style={{fontSize:10,fontWeight:700,color:T.textSub,textTransform:"uppercase",letterSpacing:"1.2px",margin:"20px 0 10px"}}>Expense Categories</div>
+        <div style={{background:T.bg2,border:"1px solid rgba(255,255,255,.07)",borderRadius:14,padding:14,marginBottom:18}}>
+          <div style={{fontSize:12,color:T.textSub,marginBottom:12}}>Manage the categories available when adding an expense.</div>
+          <div style={{display:"flex",gap:8,marginBottom:10}}>
+            <input value={newExpenseCategory} onChange={e=>setNewExpenseCategory(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){const name=newExpenseCategory.trim().toLocaleUpperCase("tr-TR");if(name&&!expenseCategories.some(x=>x.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"))){setExpenseCategories(prev=>[...prev,name]);setNewExpenseCategory("");}}}} placeholder="New category" style={{flex:1,minWidth:0,padding:11,background:T.bg3,color:T.text,border:"1px solid "+T.border,borderRadius:9}}/>
+            <button onClick={()=>{const name=newExpenseCategory.trim().toLocaleUpperCase("tr-TR");if(!name)return;if(expenseCategories.some(x=>x.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR")))return;setExpenseCategories(prev=>[...prev,name]);setNewExpenseCategory("");}} style={{padding:"0 16px",background:T.accent,color:"#fff",border:0,borderRadius:9,fontWeight:800,cursor:"pointer"}}>＋ Add</button>
+          </div>
+          {expenseCategories.map(category=><div key={category} style={{display:"flex",alignItems:"center",gap:8,padding:"9px 0",borderTop:"1px solid rgba(255,255,255,.06)"}}>
+            <div style={{flex:1,minWidth:0,fontSize:12,fontWeight:700,color:T.text}}>{category}</div>
+            <button onClick={()=>{const raw=window.prompt("Rename expense category",category);if(raw===null)return;const name=raw.trim().toLocaleUpperCase("tr-TR");if(!name||expenseCategories.some(x=>x!==category&&x.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR")))return;setExpenseCategories(prev=>prev.map(x=>x===category?name:x));}} style={{padding:"7px 10px",background:T.bg3,color:T.text,border:"1px solid "+T.border,borderRadius:8,fontSize:10,fontWeight:700,cursor:"pointer"}}>Edit</button>
+            <button onClick={()=>{if(expenseCategories.length<=1){window.alert("At least one category must remain.");return;}if(!window.confirm("Delete category "+category+"? Existing expense records will be kept."))return;setExpenseCategories(prev=>prev.filter(x=>x!==category));}} style={{padding:"7px 10px",background:"transparent",color:T.danger,border:"1px solid "+T.danger,borderRadius:8,fontSize:10,fontWeight:700,cursor:"pointer"}}>Delete</button>
+          </div>)}
+        </div>
         <div style={{fontSize:10,fontWeight:700,color:T.textSub,textTransform:"uppercase",letterSpacing:"1.2px",margin:"20px 0 10px"}}>Customer Management</div>
         <div style={{background:T.bg2,border:"1px solid rgba(255,255,255,.07)",borderRadius:14,padding:14,marginBottom:18}}>
           <div style={{fontSize:13,color:T.textSub,marginBottom:10}}>{customers.length} registered customers · You can edit their details here.</div>
