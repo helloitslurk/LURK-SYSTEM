@@ -155,11 +155,7 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
         <section className="le-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Harcama dağılımı</h2><div className="le-muted">Seçili ayın kategori kırılımı</div></div></div>
           {chartTotal?<div className="le-pie-wrap"><div className="le-pie" style={{background:pie}}/><div className="le-legend">{chartRows.map(([name,amount],i)=><div className="le-legend-row" key={name}><span style={{display:"flex",alignItems:"center",minWidth:0}}><i className="le-dot" style={{background:COLORS[i%COLORS.length]}}/>{name}</span><b>{money(amount)}</b></div>)}<div className="le-legend-row le-grand-total"><span>TOPLAM</span><span>{money(chartTotal)}</span></div></div></div>:<div className="le-empty">Bu ay için henüz harcama kaydı yok.</div>}
         </section>
-        <section className="le-card le-category-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Kategoriler</h2><div className="le-muted">{cats.length} kategori tanımlı</div></div><button className="le-btn alt" onClick={()=>setCategoriesOpen(v=>!v)}>{categoriesOpen?"Kapat":"Yönet"}</button></div>
-          {categoriesOpen?<div className="le-category-manage"><div className="le-add-category"><input className="le-control" value={newCategory} onChange={e=>setNewCategory(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addCategory();}} placeholder="Yeni kategori adı"/><button className="le-btn" onClick={addCategory}>Ekle</button></div>
-            {cats.map(name=><div className="le-cat-row" key={name} draggable onDragStart={()=>setDragged(name)} onDragOver={e=>e.preventDefault()} onDrop={()=>reorder(name)} onDragEnd={()=>setDragged(null)} style={{opacity:dragged===name?0.45:1}}><span className="le-drag-handle">⠿</span><b>{name}</b><button className="le-action" onClick={()=>renameCategory(name)}>Düzenle</button><button className="le-action le-delete-action" onClick={()=>deleteCategory(name)}>Sil</button></div>)}
-          </div>:<div className="le-category-chips">{cats.map((name,i)=><span key={name}><i className="le-dot" style={{background:COLORS[i%COLORS.length]}}/>{name}<b>{rows.filter(x=>x.category===name).length}</b></span>)}</div>}
-        </section>
+
       </div>}
     </section>
     <section className="le-history-section">
