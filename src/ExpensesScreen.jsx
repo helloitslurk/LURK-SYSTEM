@@ -143,12 +143,6 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       <div className="le-period-date"><button aria-label="Önceki ay" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setMonth(d.getMonth()-1);setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01");}}>‹</button><input className="le-control" type="month" value={anchor.slice(0,7)} onChange={e=>setAnchor(e.target.value+"-01")}/><button aria-label="Sonraki ay" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setMonth(d.getMonth()+1);setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01");}}>›</button></div>
       <span className="le-muted">{dateLabel(from)} – {dateLabel(to)}</span>
     </section>
-    <div className="le-kpis">
-      <div className="le-card le-kpi-main"><div className="le-label">AYLIK TOPLAM</div><div className="le-value">{money(total)}</div><div className="le-note">Seçili ayın harcaması</div></div>
-      <div className="le-card le-kpi-main"><div className="le-label">{selectedYear} YILI TOPLAMI</div><div className="le-value">{money(yearTotal)}</div><div className="le-note">{selectedYear} yılı toplam harcaması</div></div>
-      <div className="le-card"><div className="le-label">AYLIK KAYIT</div><div className="le-value">{inPeriod.length}</div><div className="le-note">Harcama işlemi</div></div>
-      <div className="le-card"><div className="le-label">EN YÜKSEK KATEGORİ</div><div className="le-value" style={{fontSize:top?16:22}}>{top?top[0]:"—"}</div><div className="le-note">{top?money(top[1]):"Henüz kayıt yok"}</div></div>
-    </div>
     <section className="le-accordion">
       <button className="le-accordion-head" onClick={()=>setAnalysisOpen(v=>!v)}><span><b>Kategori analizi</b><small>Dağılım grafiği ve kategori kırılımı</small></span><i>{analysisOpen?"−":"＋"}</i></button>
       {analysisOpen&&<div className="le-analysis le-accordion-body">
@@ -166,6 +160,10 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
         {expandedExpense===x.id&&<div className="le-expense-detail"><div><small>TARİH</small><b>{dateLabel(x.date)}</b></div><div><small>KATEGORİ</small><b>{x.category}</b></div><div><small>FİRMA / SATICI</small><b>{x.vendor||"—"}</b></div><div><small>AÇIKLAMA</small><b>{x.description||"—"}</b></div><div className="le-expense-actions"><button className="le-action" onClick={()=>openEdit(x)}>Düzenle</button><button className="le-action le-delete-action" onClick={()=>removeExpense(x)}>Sil</button></div></div>}
       </article>)}{!filtered.length&&<div className="le-empty le-no-expenses">Bu dönemde eşleşen harcama bulunamadı.</div>}</div>
     </section>
+    <div className="le-kpis" style={{gridTemplateColumns:"repeat(2,minmax(0,1fr))",marginTop:18}}>
+      <div className="le-card le-kpi-main"><div className="le-label">AYLIK TOPLAM</div><div className="le-value">{money(total)}</div><div className="le-note">Seçili ayın harcaması</div></div>
+      <div className="le-card le-kpi-main"><div className="le-label">{selectedYear} YILI TOPLAMI</div><div className="le-value">{money(yearTotal)}</div><div className="le-note">{selectedYear} yılı toplam harcaması</div></div>
+    </div>
     {modal&&<div className="le-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(false);}}><form className="le-modal" onSubmit={submit}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:15}}><div><div className="le-eyebrow">LURK / EXPENSE ENTRY</div><h2 className="le-section-title" style={{fontSize:19,margin:0}}>{editing?"Harcamayı düzenle":"Yeni harcama"}</h2></div><button type="button" className="le-action" onClick={()=>setModal(false)}>Kapat ✕</button></div>
       <div className="le-field"><label>Tarih</label><input type="date" value={form.date} onChange={e=>setForm(v=>({...v,date:e.target.value}))} required/></div>
