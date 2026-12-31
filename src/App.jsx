@@ -271,12 +271,12 @@ function POSLogin({onLogin}){
   return <div style={{minHeight:"100vh",background:"#f5f7f8",display:"flex",alignItems:"center",justifyContent:"center",padding:24,fontFamily:"Manrope, Inter, sans-serif",color:"#181f25",boxSizing:"border-box"}}>
     <form onSubmit={submit} style={{width:"100%",maxWidth:390,background:"#FFFFFF",border:"1px solid #dde1e5",borderRadius:24,padding:"38px 30px 30px",boxSizing:"border-box",textAlign:"center",boxShadow:"0 12px 36px rgba(13,23,36,.07)"}}>
       <img src="/lurk-logo.svg" alt="LURK." style={{display:"block",width:205,maxWidth:"72vw",height:"auto",margin:"0 auto 15px"}} />
-      <div style={{fontSize:10,fontWeight:800,letterSpacing:3,color:"#255a8e",marginBottom:34}}>POINT OF SALE</div>
+      <div style={{fontSize:10,fontWeight:800,letterSpacing:3,color:"#65A9E8",marginBottom:34}}>POINT OF SALE</div>
       <div style={{fontSize:15,fontWeight:650,color:"#181f25",marginBottom:7}}>Welcome back.</div>
       <div style={{fontSize:13,color:"#686f76",marginBottom:22}}>Enter your PIN to access LURK POS.</div>
       <input type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e=>setPin(e.target.value)} placeholder="••••••" maxLength={32} autoFocus style={{width:"100%",boxSizing:"border-box",padding:"16px 14px",borderRadius:14,border:"1px solid #c7cdd2",background:"#f5f7f8",color:"#181f25",fontSize:22,letterSpacing:9,textAlign:"center",outline:"none"}}/>
       {error&&<div role="alert" style={{fontSize:12,color:"#D94841",marginTop:12}}>{error}</div>}
-      <button type="submit" disabled={busy||pin.length<6} style={{width:"100%",padding:16,marginTop:18,border:0,borderRadius:14,background:"#255a8e",color:"#FFFFFF",fontWeight:800,fontSize:14,cursor:"pointer",opacity:busy||pin.length<6?.55:1,boxShadow:"0 5px 13px rgba(101,169,232,.16)"}}>{busy?"Checking…":"Sign In"}</button>
+      <button type="submit" disabled={busy||pin.length<6} style={{width:"100%",padding:16,marginTop:18,border:0,borderRadius:14,background:"#65A9E8",color:"#FFFFFF",fontWeight:800,fontSize:14,cursor:"pointer",opacity:busy||pin.length<6?.55:1,boxShadow:"0 5px 13px rgba(101,169,232,.16)"}}>{busy?"Checking…":"Sign In"}</button>
       <div style={{fontSize:10,color:"#92979c",marginTop:22,letterSpacing:1.2}}>LURK · POS SYSTEM</div>
     </form>
   </div>;
@@ -330,7 +330,7 @@ function POSApp({onLock}){
   },[mobileMenuOpen]);
   const[theme,setTheme]=useState(()=>{try{return localStorage.getItem("lurk_theme")==="dark"?"dark":"light";}catch(e){return "light";}});
   const toggleTheme=()=>setTheme(v=>v==="light"?"dark":"light");
-  useEffect(()=>{try{localStorage.setItem("lurk_theme",theme);}catch(e){};const pageBg=theme==="dark"?"#101215":"#f6f7f8";document.documentElement.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;document.body.style.minHeight="100%";document.documentElement.style.minHeight="100%";Object.assign(T,theme==="dark"?{bg:"#101215",bg2:"#181d21",bg3:"#20262b",border:"#2b3238",border2:"#3a424a",accent:"#5587b9",accentL:"#6898c7",accentD:"#32608d",text:"#eaeef1",textSub:"#b0b7bd",textDim:"#848c93"}:{bg:"#f6f7f8",bg2:"#FFFFFF",bg3:"#eef1f3",border:"#e4e7ea",border2:"#d4d9de",accent:"#16528d",accentL:"#255a8e",accentD:"#123f6c",text:"#171c20",textSub:"#686f75",textDim:"#92979c"});},[theme]);
+  useEffect(()=>{try{localStorage.setItem("lurk_theme",theme);}catch(e){};const pageBg=theme==="dark"?"#101215":"#f6f7f8";document.documentElement.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;document.body.style.minHeight="100%";document.documentElement.style.minHeight="100%";Object.assign(T,theme==="dark"?{bg:"#101215",bg2:"#181d21",bg3:"#20262b",border:"#2b3238",border2:"#3a424a",accent:"#5587b9",accentL:"#6898c7",accentD:"#32608d",text:"#eaeef1",textSub:"#b0b7bd",textDim:"#848c93"}:{bg:"#f6f7f8",bg2:"#FFFFFF",bg3:"#eef1f3",border:"#e4e7ea",border2:"#d4d9de",accent:"#16528d",accentL:"#65A9E8",accentD:"#123f6c",text:"#171c20",textSub:"#686f75",textDim:"#92979c"});},[theme]);
   const[balancesVisible,setBalancesVisible]=useState(()=>{try{return localStorage.getItem("lurk_amounts_visible")!=="false";}catch(e){return true;}});
   const[notifications,setNotifications]=useState(()=>{try{return JSON.parse(localStorage.getItem("lurk_notifications")||"[]");}catch(e){return [];}});
   const[notificationsOpen,setNotificationsOpen]=useState(false);
@@ -1265,7 +1265,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           box-shadow:none!important;
         }
         .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>button:nth-of-type(3){
-          background:#255a8e!important;color:#FFFFFF!important;border-color:#255a8e!important;
+          background:#65A9E8!important;color:#FFFFFF!important;border-color:#65A9E8!important;
         }
         .lurk-app[data-theme="dark"] .ds-sales-report>div:first-child>button:first-of-type{
           background:transparent!important;color:#afb8c1!important;border:0!important;
@@ -1340,7 +1340,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           background:#202931!important;color:#dfe4ea!important;border-color:#3a4651!important;
         }
         .lurk-app[data-theme="dark"] .lurk-sales-history .ds-primary-button{
-          background:#255a8e!important;color:#FFFFFF!important;border-color:#255a8e!important;
+          background:#65A9E8!important;color:#FFFFFF!important;border-color:#65A9E8!important;
         }
         .lurk-app[data-theme="dark"] .lurk-sales-history .lurk-kpi-card{
           background:#171d23!important;color:#e8ecf0!important;border:1px solid #303b46!important;box-shadow:none!important;
