@@ -2172,7 +2172,7 @@ const list=raw.filter(d=>d?.id!=="__deleted_personal_debt_ids__"&&!deletedIds.ha
 const get=id=>list.find(d=>d.id===id);
 const ensure=(id,defaults)=>{let d=get(id);if(!d&&deletedIds.has(id))return {...defaults,payments:[],installments:[],__deletedSkip:true};if(!d){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
 const setPaid=(id,target)=>{const d=get(id);if(!d)return;const non=(d.payments||[]).filter(p=>!p.installmentId);const others=non.filter(p=>!p.historical);const otherTotal=others.reduce((s,p)=>s+(Number(p.amount)||0),0);const hist=Math.max(0,Math.round((target-otherTotal)*100)/100);d.payments=[...(d.payments||[]).filter(p=>p.installmentId||!p.historical),...(hist>0?[{id:"migration-"+id+"-paid",amount:hist,date:null,note:"Previously paid amount",historical:true}]:[])];};
-const mergeInstallments=(d,seeds)=>{const existing=d.installments||[];const merged=seeds.map((seed,index)=>{const old=existing.find(item=>item.id===seed.id)||existing[index];return old?{...seed,...old}:seed;});existing.filter(old=>!merged.some(item=>item.id===old.id)).forEach(old=>merged.push(old));d.installments=merged;};
+const mergeInstallments=(d,seeds)=>{const existing=Array.isArray(d.installments)?d.installments:[];const byId=new Map();existing.forEach(item=>{if(item?.id!=null&&!byId.has(String(item.id)))byId.set(String(item.id),item);});const seedIds=new Set(seeds.map(seed=>String(seed.id)));const merged=seeds.map(seed=>{const old=byId.get(String(seed.id));return old?{...seed,...old,id:seed.id}:seed;});const extras=[];const seen=new Set();existing.forEach(item=>{const id=String(item?.id??"");if(id&&!seedIds.has(id)&&!seen.has(id)){seen.add(id);extras.push(item);}});d.installments=[...merged,...extras];};
 let d=ensure("beliz",{id:"beliz",group:"Personal",name:"BELIZ",total:10000});d.name="BELIZ";d.total=10000;setPaid("beliz",2000);
 ensure("ablam",{id:"ablam",group:"Personal",name:"ABLAM",total:5000});
 d=ensure("ahmet-bakkal",{id:"ahmet-bakkal",group:"Personal",name:"AHMET ABİ BAKKAL",total:1500});d.name="AHMET ABİ BAKKAL";d.total=1500;setPaid("ahmet-bakkal",500);
@@ -2378,7 +2378,7 @@ function PersonalFinanceScreen({debts,setDebts,setV,msg}){
         total:130000,
         category:"custom",
         folder:"Ufak Tefek",
-        installments:[],
+        installments:(d.installments||[]).map(item=>({...item})),
         payments:(d.payments||[]).map(({installmentId,installmentLabel,...payment})=>payment)
       }:movedIds.has(d.id)?{
         ...d,
