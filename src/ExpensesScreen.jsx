@@ -17,18 +17,21 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
   const now=new Date(), today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
   const cats=Array.isArray(categories)&&categories.length?categories:DEFAULT_CATEGORIES;
   const rows=Array.isArray(expenses)?expenses:[];
-  const [period,setPeriod]=useState("monthly"),[anchor,setAnchor]=useState(today),[chartMonth,setChartMonth]=useState(today.slice(0,7));
+  const [anchor,setAnchor]=useState(today),[chartMonth,setChartMonth]=useState(today.slice(0,7));
   const [query,setQuery]=useState(""),[categoryFilter,setCategoryFilter]=useState("all"),[sort,setSort]=useState("newest");
   const [analysisOpen,setAnalysisOpen]=useState(true),[filtersOpen,setFiltersOpen]=useState(false),[categoriesOpen,setCategoriesOpen]=useState(false),[expandedExpense,setExpandedExpense]=useState(null);
   const [modal,setModal]=useState(false),[editing,setEditing]=useState(null),[manage,setManage]=useState(false),[newCategory,setNewCategory]=useState(""),[dragged,setDragged]=useState(null);
   const [form,setForm]=useState({date:today,category:cats[0],vendor:"",description:"",amount:""}),[error,setError]=useState("");
-  const [from,to]=bounds(period,anchor);
+  const [from,to]=bounds("monthly",anchor);
+  const selectedYear=Number(anchor.slice(0,4));
   const inPeriod=useMemo(()=>rows.filter(x=>x.date>=from&&x.date<=to),[rows,from,to]);
+  const inYear=useMemo(()=>rows.filter(x=>String(x.date||"").slice(0,4)===String(selectedYear)),[rows,selectedYear]);
+  const yearTotal=inYear.reduce((s,x)=>s+(Number(x.amount)||0),0);
   const filtered=useMemo(()=>inPeriod.filter(x=>(categoryFilter==="all"||x.category===categoryFilter)&&(!query.trim()||[x.description,x.category,x.vendor].some(v=>String(v||"").toLocaleLowerCase("tr-TR").includes(query.trim().toLocaleLowerCase("tr-TR"))))).sort((a,b)=>sort==="oldest"?String(a.date).localeCompare(String(b.date)):sort==="highest"?Number(b.amount)-Number(a.amount):sort==="lowest"?Number(a.amount)-Number(b.amount):String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0)),[inPeriod,categoryFilter,query,sort]);
   const total=inPeriod.reduce((s,x)=>s+(Number(x.amount)||0),0), average=inPeriod.length?total/inPeriod.length:0;
   const totals={};inPeriod.forEach(x=>{totals[x.category]=(totals[x.category]||0)+(Number(x.amount)||0);});
   const top=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0];
-  const chartTotals={};rows.filter(x=>String(x.date||"").slice(0,7)===chartMonth).forEach(x=>{chartTotals[x.category]=(chartTotals[x.category]||0)+(Number(x.amount)||0);});
+  const chartTotals={};inPeriod.forEach(x=>{chartTotals[x.category]=(chartTotals[x.category]||0)+(Number(x.amount)||0);});
   const chartRows=Object.entries(chartTotals).sort((a,b)=>b[1]-a[1]),chartTotal=chartRows.reduce((s,x)=>s+x[1],0);
   let cursor=0;const stops=chartRows.map(([name,amount],i)=>{const start=cursor;cursor+=chartTotal?amount/chartTotal*100:0;return COLORS[i%COLORS.length]+" "+start+"% "+cursor+"%";});
   const pie=chartTotal?"conic-gradient("+stops.join(",")+")":"#E8EEE8";
@@ -120,7 +123,6 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       }
 
       .le-period-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:11px 13px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:linear-gradient(110deg,#18231c,#111a14)}
-      .le-period-switch{display:flex;gap:4px;padding:4px;border-radius:10px;background:#0d1711}.le-period-switch button{border:0;background:transparent;color:#9caf9f;padding:8px 13px;border-radius:7px;font-size:11px;font-weight:800;cursor:pointer}.le-period-switch button.active{background:#2b8046;color:#fff;box-shadow:0 3px 10px #0004}
       .le-period-date{display:flex;align-items:center;gap:6px}.le-period-date button{width:32px;height:32px;border-radius:8px;border:1px solid #405744;background:#203126;color:#e6f1e7;font-size:20px;cursor:pointer}.le-period-date .le-control{padding:8px 9px}
       .le-kpi-main{background:radial-gradient(circle at 100% 0%,rgba(95,176,92,.18),transparent 60%),linear-gradient(110deg,#1c3022,#111a14)!important;border-color:rgba(105,190,111,.25)!important}.le-kpi-main .le-value{color:#a9e4a8!important}
       .le-accordion,.le-history-section{border:1px solid rgba(255,255,255,.1);border-radius:15px;background:linear-gradient(110deg,#18231c,#111a14);overflow:hidden;margin:0 0 14px}
@@ -134,24 +136,23 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       .le-expense-summary{width:100%;display:grid;grid-template-columns:92px minmax(0,1fr) auto 24px;align-items:center;gap:12px;padding:14px;background:transparent;border:0;text-align:left;color:#edf4ee;cursor:pointer}
       .le-expense-date{font-size:10px;color:#a1b2a3;white-space:nowrap}.le-expense-main{display:grid;gap:4px;min-width:0}.le-expense-main b{font-size:12px;color:#f0f6f0;overflow-wrap:anywhere}.le-expense-main small{font-size:10px;color:#9caf9f}.le-expense-summary>strong{font-size:12px;color:#b9e8bd;white-space:nowrap;font-variant-numeric:tabular-nums}.le-expense-chevron{font-style:normal;color:#8eab91;font-size:17px;text-align:center}
       .le-expense-detail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:13px 14px 14px;border-top:1px solid rgba(255,255,255,.08);background:#111b14}.le-expense-detail>div{display:grid;gap:5px;min-width:0}.le-expense-detail small{font-size:8px;color:#829888;font-weight:850;letter-spacing:.7px}.le-expense-detail b{font-size:10px;color:#e5eee6;overflow-wrap:anywhere}.le-expense-actions{grid-column:1/-1;display:flex!important;justify-content:flex-end;gap:7px}.le-no-expenses{padding:28px}
-      @media(max-width:700px){.le-filter-panel{grid-template-columns:1fr}.le-expense-summary{grid-template-columns:1fr auto 22px;gap:8px;padding:12px}.le-expense-date{grid-column:1/-1;font-size:9px}.le-expense-main b{font-size:11px}.le-expense-summary>strong{font-size:11px}.le-expense-detail{grid-template-columns:1fr 1fr;gap:11px}.le-period-panel{align-items:flex-start}.le-period-switch{width:100%;justify-content:space-between}.le-period-switch button{flex:1;padding:8px 5px}.le-period-date{flex:1}.le-period-date .le-control{flex:1;width:100%}}
+      @media(max-width:700px){.le-filter-panel{grid-template-columns:1fr}.le-expense-summary{grid-template-columns:1fr auto 22px;gap:8px;padding:12px}.le-expense-date{grid-column:1/-1;font-size:9px}.le-expense-main b{font-size:11px}.le-expense-summary>strong{font-size:11px}.le-expense-detail{grid-template-columns:1fr 1fr;gap:11px}.le-period-panel{align-items:center}.le-period-date{flex:1}.le-period-date .le-control{flex:1;width:100%}}
     `}</style>
     <div className="le-head"><div><div className="le-eyebrow">LURK / OPERATIONS</div><h1 className="le-title">Expenses</h1><div className="le-muted">Harcamalarını tek ekrandan takip et.</div></div><button className="le-btn" onClick={openNew}>＋ Harcama Ekle</button></div>
     <section className="le-period-panel">
-      <div className="le-period-switch">{[["daily","Gün"],["weekly","Hafta"],["monthly","Ay"],["yearly","Yıl"]].map(([v,label])=><button key={v} className={period===v?"active":""} onClick={()=>setPeriod(v)}>{label}</button>)}</div>
-      <div className="le-period-date"><button aria-label="Önceki dönem" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setDate(d.getDate()-(period==="daily"?1:period==="weekly"?7:period==="yearly"?365: new Date(d.getFullYear(),d.getMonth(),0).getDate()));setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));}}>‹</button><input className="le-control" type="date" value={anchor} onChange={e=>setAnchor(e.target.value)}/><button aria-label="Sonraki dönem" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setDate(d.getDate()+(period==="daily"?1:period==="weekly"?7:period==="yearly"?365: new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));}}>›</button></div>
+      <div className="le-period-date"><button aria-label="Önceki ay" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setMonth(d.getMonth()-1);setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01");}}>‹</button><input className="le-control" type="month" value={anchor.slice(0,7)} onChange={e=>setAnchor(e.target.value+"-01")}/><button aria-label="Sonraki ay" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setMonth(d.getMonth()+1);setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01");}}>›</button></div>
       <span className="le-muted">{dateLabel(from)} – {dateLabel(to)}</span>
     </section>
     <div className="le-kpis">
-      <div className="le-card le-kpi-main"><div className="le-label">TOPLAM HARCAMA</div><div className="le-value">{money(total)}</div><div className="le-note">Seçili dönemde</div></div>
-      <div className="le-card"><div className="le-label">KAYIT SAYISI</div><div className="le-value">{inPeriod.length}</div><div className="le-note">Harcama işlemi</div></div>
-      <div className="le-card"><div className="le-label">ORTALAMA</div><div className="le-value">{money(average)}</div><div className="le-note">Kayıt başına</div></div>
+      <div className="le-card le-kpi-main"><div className="le-label">AYLIK TOPLAM</div><div className="le-value">{money(total)}</div><div className="le-note">Seçili ayın harcaması</div></div>
+      <div className="le-card le-kpi-main"><div className="le-label">{selectedYear} YILI TOPLAMI</div><div className="le-value">{money(yearTotal)}</div><div className="le-note">{selectedYear} yılı toplam harcaması</div></div>
+      <div className="le-card"><div className="le-label">AYLIK KAYIT</div><div className="le-value">{inPeriod.length}</div><div className="le-note">Harcama işlemi</div></div>
       <div className="le-card"><div className="le-label">EN YÜKSEK KATEGORİ</div><div className="le-value" style={{fontSize:top?16:22}}>{top?top[0]:"—"}</div><div className="le-note">{top?money(top[1]):"Henüz kayıt yok"}</div></div>
     </div>
     <section className="le-accordion">
       <button className="le-accordion-head" onClick={()=>setAnalysisOpen(v=>!v)}><span><b>Kategori analizi</b><small>Dağılım grafiği ve kategori kırılımı</small></span><i>{analysisOpen?"−":"＋"}</i></button>
       {analysisOpen&&<div className="le-analysis le-accordion-body">
-        <section className="le-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Harcama dağılımı</h2><div className="le-muted">Seçtiğin ayın kırılımı</div></div><input className="le-control" type="month" value={chartMonth} onChange={e=>setChartMonth(e.target.value)}/></div>
+        <section className="le-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Harcama dağılımı</h2><div className="le-muted">Seçili ayın kategori kırılımı</div></div></div>
           {chartTotal?<div className="le-pie-wrap"><div className="le-pie" style={{background:pie}}/><div className="le-legend">{chartRows.map(([name,amount],i)=><div className="le-legend-row" key={name}><span style={{display:"flex",alignItems:"center",minWidth:0}}><i className="le-dot" style={{background:COLORS[i%COLORS.length]}}/>{name}</span><b>{money(amount)}</b></div>)}<div className="le-legend-row le-grand-total"><span>TOPLAM</span><span>{money(chartTotal)}</span></div></div></div>:<div className="le-empty">Bu ay için henüz harcama kaydı yok.</div>}
         </section>
         <section className="le-card le-category-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Kategoriler</h2><div className="le-muted">{cats.length} kategori tanımlı</div></div><button className="le-btn alt" onClick={()=>setCategoriesOpen(v=>!v)}>{categoriesOpen?"Kapat":"Yönet"}</button></div>
