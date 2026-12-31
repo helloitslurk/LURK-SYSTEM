@@ -345,6 +345,7 @@ function POSApp({onLock}){
   const[creditEntries,setCreditEntries]=useState([]);
   const[personalDebts,setPersonalDebts]=useState([]);
   const[expenses,setExpenses]=useState([]);
+  const expensesReady=useRef(false);
   const[expenseCategories,setExpenseCategories]=useState(["TAKE AWAY / AMBALAJ","COFFEE BEANS","STUFFS","MATCHA","BILLS","MILK","ADS","MARKET"]);
   const[menu,setMenu]=useState(MENU);
   const[printerSettings,setPrinterSettings]=useState(DEFAULT_PRINTER_SETTINGS);
@@ -361,6 +362,7 @@ function POSApp({onLock}){
 
   function save(k,v){
     if(!loaded.current)return;
+    if(k==="lurk_expenses")storePendingWrite(k,v);
     if(skipNextSave.current.has(k)){skipNextSave.current.delete(k);return;}
     if(k==="lurk_personal_debts")storePendingWrite(k,v);
     clearTimeout(timers.current[k]);
@@ -420,7 +422,7 @@ function POSApp({onLock}){
       const ce=await sbGet("lurk_credit",[]);
       const lp=await sbGet("lurk_plus_members",[]);
       const pd=await sbGet("lurk_personal_debts",null).catch(()=>null);
-      const savedExpenses=await sbGet("lurk_expenses",[]).catch(()=>[]);
+      const savedExpenses=await sbGet("lurk_expenses",[]).catch(e=>{console.error("Unable to load expenses; writes paused to protect existing data.",e);return null;});
       const savedExpenseCategories=await sbGet("lurk_expense_categories",null).catch(()=>null);
       const savedPrinterSettings=await sbGet("lurk_printer_settings",null).catch(()=>null);
       if(savedPrinterSettings&&typeof savedPrinterSettings==="object")setPrinterSettings({...DEFAULT_PRINTER_SETTINGS,...savedPrinterSettings,paperWidth:58});
@@ -436,8 +438,11 @@ function POSApp({onLock}){
       setLurkPlusMembers(Array.isArray(lp)?lp:[]);
       const recoveredPersonalDebts=readPendingWrite("lurk_personal_debts",Array.isArray(pd)?pd:PERSONAL_DEBT_SEED);
       setPersonalDebts(migratePersonalDebtRecords(Array.isArray(recoveredPersonalDebts)?recoveredPersonalDebts:PERSONAL_DEBT_SEED));
-      const recoveredExpenses=readPendingWrite("lurk_expenses",savedExpenses);
+      let hasLocalExpenseBackup=false;
+      try{hasLocalExpenseBackup=!!localStorage.getItem("lurk_pending_write_lurk_expenses");}catch(e){}
+      const recoveredExpenses=readPendingWrite("lurk_expenses",savedExpenses===null?[]:savedExpenses);
       const recoveredExpenseCategories=readPendingWrite("lurk_expense_categories",savedExpenseCategories);
+      expensesReady.current=savedExpenses!==null||hasLocalExpenseBackup;
       setExpenses(Array.isArray(recoveredExpenses)?recoveredExpenses:[]);
       if(Array.isArray(recoveredExpenseCategories)&&recoveredExpenseCategories.length)setExpenseCategories(recoveredExpenseCategories);
       const existing=new Set((Array.isArray(l)?l:[]).map(x=>x.date));
@@ -527,6 +532,7 @@ function POSApp({onLock}){
               setPersonalDebts(migratePersonalDebtRecords(Array.isArray(value)?value:[])); break;
             case "lurk_expenses":
               skipNextSave.current.add(key);
+              expensesReady.current=true;
               setExpenses(Array.isArray(value)?value:[]); break;
             case "lurk_expense_categories":
               skipNextSave.current.add(key);
@@ -568,7 +574,25 @@ function POSApp({onLock}){
   useEffect(()=>{save("lurk_plus_members",lurkPlusMembers);},[lurkPlusMembers]);
   useEffect(()=>{save("lurk_credit",creditEntries);},[creditEntries]);
   useEffect(()=>{save("lurk_personal_debts",personalDebts);},[personalDebts]);
-  useEffect(()=>{save("lurk_expenses",expenses);},[expenses]);
+  useEffect(()=>{if(expensesReady.current)save("lurk_expenses",expenses);},[expenses]);
+  useEffect(()=>{
+    if(!ok||expensesReady.current)return;
+    let stopped=false;
+    const retryExpenseLoad=async()=>{
+      try{
+        const value=await sbGet("lurk_expenses",[]);
+        if(stopped)return;
+        const recovered=readPendingWrite("lurk_expenses",value);
+        expensesReady.current=true;
+        setExpenses(Array.isArray(recovered)?recovered:[]);
+      }catch(e){
+        console.warn("LURK POS expense load retry:",e.message);
+      }
+    };
+    retryExpenseLoad();
+    const interval=setInterval(retryExpenseLoad,5000);
+    return()=>{stopped=true;clearInterval(interval);};
+  },[ok]);
   useEffect(()=>{save("lurk_expense_categories",expenseCategories);},[expenseCategories]);
   useEffect(()=>{save("lurk_m",menu);},[menu]);
   useEffect(()=>{save("lurk_printer_settings",printerSettings);},[printerSettings]);
