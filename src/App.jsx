@@ -2163,34 +2163,650 @@ const GENERAL_ACHIEVEMENTS=[
 {id:"general-payment-record",title:"Ödeme Rekoru",icon:"📈"},
 {id:"general-small-wins",title:"Küçük Zaferler",icon:"✨"}
 ];
+const PERSONAL_DEBT_CODE_BACKUP = [
+  {
+    "id": "beliz",
+    "name": "BELIZ",
+    "note": "",
+    "group": "Personal",
+    "total": 10000,
+    "folder": "FREEDOM PLAN",
+    "category": "freedom",
+    "payments": [
+      {
+        "id": "pay-1798723787412-exdsf-general",
+        "date": "2026-12-31T13:29:47.412Z",
+        "note": "",
+        "amount": 600
+      },
+      {
+        "id": "migration-beliz-paid",
+        "date": null,
+        "note": "Previously paid amount",
+        "amount": 2000,
+        "historical": true
+      }
+    ],
+    "installments": []
+  },
+  {
+    "id": "vodafone",
+    "name": "VODAFONE",
+    "note": "30 Ekim",
+    "group": "Personal",
+    "total": 23856,
+    "folder": "FREEDOM PLAN",
+    "category": "freedom",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "hepsiburada-limiti",
+    "name": "HEPSİBURADA LİMİTİ",
+    "group": "Personal",
+    "total": 22000,
+    "folder": "FREEDOM PLAN",
+    "category": "freedom",
+    "payments": [
+      {
+        "id": "migration-hepsiburada-limiti-paid",
+        "date": null,
+        "note": "Previously paid amount",
+        "amount": 16285,
+        "historical": true
+      }
+    ],
+    "installments": []
+  },
+  {
+    "id": "hepsifinans",
+    "name": "HEPSİFİNANS",
+    "note": "",
+    "group": "Installments",
+    "total": 60100,
+    "category": "installment",
+    "payments": [],
+    "installments": [
+      {
+        "id": "hepsifinans-1",
+        "due": "2027-01-04",
+        "paid": 0,
+        "label": "Taksit 1",
+        "amount": 6100
+      },
+      {
+        "id": "hepsifinans-2",
+        "due": "2027-02-04",
+        "paid": 0,
+        "label": "Taksit 2",
+        "amount": 9000
+      },
+      {
+        "id": "hepsifinans-3",
+        "due": "2027-03-04",
+        "paid": 0,
+        "label": "Taksit 3",
+        "amount": 9000
+      },
+      {
+        "id": "hepsifinans-4",
+        "due": "2027-04-04",
+        "paid": 0,
+        "label": "Taksit 4",
+        "amount": 9000
+      },
+      {
+        "id": "hepsifinans-5",
+        "due": "2027-05-04",
+        "paid": 0,
+        "label": "Taksit 5",
+        "amount": 9000
+      },
+      {
+        "id": "hepsifinans-6",
+        "due": "2027-06-04",
+        "paid": 0,
+        "label": "Taksit 6",
+        "amount": 9000
+      },
+      {
+        "id": "hepsifinans-7",
+        "due": "2027-07-04",
+        "paid": 0,
+        "label": "Taksit 7",
+        "amount": 9000
+      }
+    ]
+  },
+  {
+    "id": "holdon",
+    "name": "Holdon Coffee",
+    "group": "Business",
+    "total": 7000,
+    "folder": "LURK",
+    "category": "lurk",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "mozaik",
+    "name": "Mozaik Occupational Health",
+    "group": "Business",
+    "total": 7000,
+    "folder": "LURK",
+    "category": "lurk",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "yemeksepeti",
+    "name": "Yemeksepeti",
+    "note": "November 2",
+    "group": "Business",
+    "total": 12000,
+    "folder": "LURK",
+    "category": "lurk",
+    "payments": [
+      {
+        "id": "migration-yemeksepeti-paid",
+        "date": null,
+        "note": "Previously paid amount",
+        "amount": 8000,
+        "historical": true
+      },
+      {
+        "id": "pay-1798724993492-xh5cc-general",
+        "date": "2026-12-31T13:49:53.492Z",
+        "note": "",
+        "amount": 2000
+      }
+    ],
+    "installments": []
+  },
+  {
+    "id": "heyz",
+    "name": "HEYZ",
+    "group": "Installments",
+    "total": 60000,
+    "category": "installment",
+    "payments": [],
+    "installments": [
+      {
+        "id": "heyz-1",
+        "due": "2026-11-10",
+        "paid": 11000,
+        "label": "1. Installment",
+        "amount": 11000,
+        "paidDate": "2026-11-10"
+      },
+      {
+        "id": "heyz-2",
+        "due": "2026-12-10",
+        "paid": 11000,
+        "label": "2. Installment",
+        "amount": 11000,
+        "paidDate": "2026-12-10"
+      },
+      {
+        "id": "heyz-3",
+        "due": "2027-01-10",
+        "paid": 0,
+        "label": "3. Installment",
+        "amount": 11000
+      },
+      {
+        "id": "heyz-4",
+        "due": "2027-02-10",
+        "paid": 0,
+        "label": "4. Installment",
+        "amount": 11000
+      },
+      {
+        "id": "heyz-5",
+        "due": "2027-03-10",
+        "paid": 0,
+        "label": "5. Installment",
+        "amount": 11000
+      },
+      {
+        "id": "heyz-6",
+        "due": "2027-04-10",
+        "paid": 0,
+        "label": "6. Installment",
+        "amount": 5000
+      }
+    ]
+  },
+  {
+    "id": "fiddle",
+    "name": "Fiddle III Installment",
+    "note": "20.000 TL paid · 27 Ekim 2026",
+    "group": "Personal",
+    "total": 55000,
+    "folder": "FIDDLE III",
+    "category": "fiddle",
+    "payments": [
+      {
+        "id": "fiddle-paid-1",
+        "date": "2026-10-27",
+        "note": "Previously paid",
+        "amount": 20000
+      },
+      {
+        "id": "pay-1798725069872-4irby-general",
+        "date": "2026-12-31T13:51:09.872Z",
+        "note": "",
+        "amount": 5000
+      }
+    ],
+    "installments": []
+  },
+  {
+    "id": "fiddle-tyres",
+    "name": "Tires",
+    "note": "Estimated",
+    "group": "Personal",
+    "total": 4000,
+    "folder": "FIDDLE III",
+    "category": "fiddle",
+    "payments": [
+      {
+        "id": "pay-1798725075207-ebmjg-general",
+        "date": "2026-12-31T13:51:15.207Z",
+        "note": "",
+        "amount": 2000
+      },
+      {
+        "id": "pay-1798725148806-7v6pd-general",
+        "date": "2026-12-31T13:52:28.806Z",
+        "note": "",
+        "amount": 2000
+      }
+    ],
+    "installments": []
+  },
+  {
+    "id": "fiddle-stop",
+    "name": "Front Indicator Light",
+    "note": "Estimated",
+    "group": "Personal",
+    "total": 200,
+    "folder": "FIDDLE III",
+    "category": "fiddle",
+    "payments": [
+      {
+        "id": "pay-1798725082171-fl9l1-general",
+        "date": "2026-12-31T13:51:22.171Z",
+        "note": "",
+        "amount": 200
+      }
+    ],
+    "installments": []
+  },
+  {
+    "id": "fiddle-inspection",
+    "name": "Vehicle Inspection",
+    "note": "Estimated",
+    "group": "Personal",
+    "total": 1500,
+    "folder": "FIDDLE III",
+    "category": "fiddle",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "fiddle-insurance",
+    "name": "Insurance",
+    "note": "Estimated",
+    "group": "Personal",
+    "total": 11500,
+    "folder": "FIDDLE III",
+    "category": "fiddle",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "a2",
+    "name": "Driving License · A2 Exam Fee",
+    "group": "Personal",
+    "total": 2000,
+    "folder": "FIDDLE III",
+    "category": "fiddle",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "beliz-plan",
+    "name": "BELIZ Installment",
+    "note": "Installment 1 completed; TRY 3,000 paid toward installment 2, TRY 5,000 remaining.",
+    "group": "Installments",
+    "total": 80000,
+    "category": "installment",
+    "payments": [
+      {
+        "id": "beliz-paid-1",
+        "date": "2026-10-27",
+        "note": "2. installment previously paid for installment ",
+        "amount": 3000,
+        "installmentId": "beliz-2"
+      },
+      {
+        "id": "pay-1798725012704",
+        "date": "2026-12-31T13:50:12.704Z",
+        "note": "",
+        "amount": 5000,
+        "installmentId": "beliz-2",
+        "installmentLabel": "2. Installment"
+      }
+    ],
+    "installments": [
+      {
+        "id": "beliz-1",
+        "due": "2026-10-05",
+        "paid": 8000,
+        "label": "1. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-2",
+        "due": "2026-11-05",
+        "paid": 8000,
+        "label": "2. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-3",
+        "due": "2026-12-05",
+        "paid": 0,
+        "label": "3. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-4",
+        "due": "2027-01-05",
+        "paid": 0,
+        "label": "4. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-5",
+        "due": "2027-02-05",
+        "paid": 0,
+        "label": "5. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-6",
+        "due": "2027-03-05",
+        "paid": 0,
+        "label": "6. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-7",
+        "due": "2027-04-05",
+        "paid": 0,
+        "label": "7. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-8",
+        "due": "2027-05-05",
+        "paid": 0,
+        "label": "8. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-9",
+        "due": "2027-06-05",
+        "paid": 0,
+        "label": "9. Installment",
+        "amount": 8000
+      },
+      {
+        "id": "beliz-10",
+        "due": "2027-07-05",
+        "paid": 0,
+        "label": "10. Installment",
+        "amount": 8000
+      }
+    ]
+  },
+  {
+    "id": "ruhsat",
+    "name": "Annem Ruhsat Taksiti",
+    "note": "14 installments × TRY 8,500; first 3 installments completed.",
+    "group": "Installments",
+    "total": 119000,
+    "category": "installment",
+    "payments": [],
+    "installments": [
+      {
+        "id": "ruhsat-1",
+        "due": "2026-08-15",
+        "paid": 8500,
+        "label": "1. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-2",
+        "due": "2026-09-15",
+        "paid": 8500,
+        "label": "2. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-3",
+        "due": "2026-10-15",
+        "paid": 8500,
+        "label": "3. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-4",
+        "due": "2026-11-15",
+        "paid": 8500,
+        "label": "4. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-5",
+        "due": "2026-12-15",
+        "paid": 8500,
+        "label": "5. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-6",
+        "due": "2027-01-15",
+        "paid": 0,
+        "label": "6. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-7",
+        "due": "2027-02-15",
+        "paid": 0,
+        "label": "7. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-8",
+        "due": "2027-03-15",
+        "paid": 0,
+        "label": "8. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-9",
+        "due": "2027-04-15",
+        "paid": 0,
+        "label": "9. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-10",
+        "due": "2027-05-15",
+        "paid": 0,
+        "label": "10. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-11",
+        "due": "2027-06-15",
+        "paid": 0,
+        "label": "11. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-12",
+        "due": "2027-07-15",
+        "paid": 0,
+        "label": "12. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-13",
+        "due": "2027-08-15",
+        "paid": 0,
+        "label": "13. Installment",
+        "amount": 8500
+      },
+      {
+        "id": "ruhsat-14",
+        "due": "2027-09-15",
+        "paid": 0,
+        "label": "14. Installment",
+        "amount": 8500
+      }
+    ]
+  },
+  {
+    "id": "vergi",
+    "name": "VERGİ",
+    "group": "Installments",
+    "total": 22815,
+    "category": "installment",
+    "payments": [],
+    "installments": [
+      {
+        "id": "vergi-1",
+        "due": "2027-02-28",
+        "paid": 0,
+        "label": "Taksit 1",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-2",
+        "due": "2027-03-31",
+        "paid": 0,
+        "label": "Taksit 2",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-3",
+        "due": "2027-04-30",
+        "paid": 0,
+        "label": "Taksit 3",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-4",
+        "due": "2027-05-31",
+        "paid": 0,
+        "label": "Taksit 4",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-5",
+        "due": "2027-06-30",
+        "paid": 0,
+        "label": "Taksit 5",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-6",
+        "due": "2027-07-31",
+        "paid": 0,
+        "label": "Taksit 6",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-7",
+        "due": "2027-08-31",
+        "paid": 0,
+        "label": "Taksit 7",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-8",
+        "due": "2027-09-30",
+        "paid": 0,
+        "label": "Taksit 8",
+        "amount": 2535
+      },
+      {
+        "id": "vergi-9",
+        "due": "2027-10-31",
+        "paid": 0,
+        "label": "Taksit 9",
+        "amount": 2535
+      }
+    ]
+  },
+  {
+    "id": "debt-1798725214431",
+    "name": "ÜÇÜNCÜOĞLU",
+    "group": "Personal",
+    "total": 130000,
+    "folder": "DİĞER",
+    "category": "custom",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "debt-1798725241825",
+    "name": "RYZE",
+    "group": "Personal",
+    "total": 6000,
+    "folder": "FREEDOM PLAN",
+    "category": "freedom",
+    "payments": [],
+    "installments": []
+  },
+  {
+    "id": "__deleted_personal_debt_ids__",
+    "ids": [
+      "ablam",
+      "ahmet-bakkal",
+      "kyk",
+      "ucuncuoglu",
+      "ryze"
+    ],
+    "category": "system"
+  },
+  {
+    "id": "debt-1798725293008",
+    "name": "QAPO COFFEE BEANS",
+    "group": "Personal",
+    "total": 17100,
+    "folder": "LURK",
+    "category": "lurk",
+    "payments": [],
+    "installments": []
+  }
+];
 function migratePersonalDebtRecords(source){
-const raw=Array.isArray(source)?source:[];
-const deletedRecord=raw.find(d=>d?.id==="__deleted_personal_debt_ids__");
-const deletedIds=new Set(Array.isArray(deletedRecord?.ids)?deletedRecord.ids:[]);
-deletedIds.add("kyk");
-const list=raw.filter(d=>d?.id!=="__deleted_personal_debt_ids__"&&!deletedIds.has(d?.id)).map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[],installments:Array.isArray(d.installments)?d.installments:[]}));
-const get=id=>list.find(d=>d.id===id);
-const ensure=(id,defaults)=>{let d=get(id);if(!d&&deletedIds.has(id))return {...defaults,payments:[],installments:[],__deletedSkip:true};if(!d){d={...defaults,payments:[],installments:[]};list.push(d);}return d;};
-const setPaid=(id,target)=>{const d=get(id);if(!d)return;const non=(d.payments||[]).filter(p=>!p.installmentId);if(non.some(p=>p.historical))return;const otherTotal=non.reduce((s,p)=>s+(Number(p.amount)||0),0);const hist=Math.max(0,Math.round((target-otherTotal)*100)/100);if(hist>0)d.payments=[...(d.payments||[]),{id:"migration-"+id+"-paid",amount:hist,date:null,note:"Previously paid amount",historical:true}];};
-const mergeInstallments=(d,seeds)=>{const existing=Array.isArray(d.installments)?d.installments:[];const byId=new Map();existing.forEach(item=>{if(item?.id!=null&&!byId.has(String(item.id)))byId.set(String(item.id),item);});const seedIds=new Set(seeds.map(seed=>String(seed.id)));const merged=seeds.map(seed=>{const old=byId.get(String(seed.id));return old?{...seed,...old,id:seed.id}:seed;});const extras=[];const seen=new Set();existing.forEach(item=>{const id=String(item?.id??"");if(id&&!seedIds.has(id)&&!seen.has(id)){seen.add(id);extras.push(item);}});d.installments=[...merged,...extras];};
-let d=ensure("beliz",{id:"beliz",group:"Personal",name:"BELIZ",total:10000});d.name="BELIZ";d.total=10000;setPaid("beliz",2000);
-ensure("ablam",{id:"ablam",group:"Personal",name:"ABLAM",total:5000});
-d=ensure("ahmet-bakkal",{id:"ahmet-bakkal",group:"Personal",name:"AHMET ABİ BAKKAL",total:1500});d.name="AHMET ABİ BAKKAL";d.total=1500;setPaid("ahmet-bakkal",500);
-d=ensure("heyz",{id:"heyz",group:"Business",name:"HEYZ",total:60000});d.name="HEYZ";d.total=60000;mergeInstallments(d,Array.from({length:6},(_,i)=>({id:"heyz-"+(i+1),label:"Taksit "+(i+1),amount:i===5?5000:11000,due:["2026-11-10","2026-12-10","2027-01-10","2027-02-10","2027-03-10","2027-04-10"][i],paid:i===0?11000:0,paidDate:i===0?"2026-11-10":undefined})));
-d=ensure("vergi",{id:"vergi",group:"Installments",name:"VERGİ",total:22815});d.name="VERGİ";d.total=22815;mergeInstallments(d,Array.from({length:9},(_,i)=>({id:"vergi-"+(i+1),label:"Taksit "+(i+1),amount:2535,due:["2027-02-28","2027-03-31","2027-04-30","2027-05-31","2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31"][i],paid:0})));
-d=ensure("beliz-plan",{id:"beliz-plan",group:"Installments",name:"BELIZ Installment",total:80000});d.name="BELIZ Installment";d.total=80000;mergeInstallments(d,Array.from({length:10},(_,i)=>({id:"beliz-"+(i+1),label:(i+1)+". Taksit",amount:8000,due:["2026-10-05","2026-11-05","2026-12-05","2027-01-05","2027-02-05","2027-03-05","2027-04-05","2027-05-05","2027-06-05","2027-07-05"][i],paid:i<2?8000:0})));
-d=ensure("ruhsat",{id:"ruhsat",group:"Installments",name:"Annem Ruhsat Taksiti",total:119000});d.name="Annem Ruhsat Taksiti";d.total=119000;mergeInstallments(d,Array.from({length:14},(_,i)=>({id:"ruhsat-"+(i+1),label:(i+1)+". Taksit",amount:8500,due:["2026-08-15","2026-09-15","2026-10-15","2026-11-15","2026-12-15","2027-01-15","2027-02-15","2027-03-15","2027-04-15","2027-05-15","2027-06-15","2027-07-15","2027-08-15","2027-09-15"][i],paid:i<4?8500:0})));
-d=ensure("yemeksepeti",{id:"yemeksepeti",group:"Business",name:"Yemeksepeti",total:12000});d.name="Yemeksepeti";d.total=12000;setPaid("yemeksepeti",8000);
-d=ensure("mozaik",{id:"mozaik",group:"Business",name:"Mozaik İş Sağlığı",total:7000});
-
-d=get("ucuncuoglu");if(d){d.total=130000;d.installments=Array.from({length:9},(_,i)=>({id:"uc-"+(i+1),label:"Taksit "+(i+1),amount:i===8?10000:15000,due:["2026-11-11","2026-12-01","2027-01-01","2027-02-01","2027-03-01","2027-04-01","2027-05-01","2027-06-01","2027-07-01"][i],paid:Number(d.installments?.[i]?.paid)||0}));}
-d=get("fiddle");if(d){d.name="Fiddle III Installment";d.total=55000;setPaid("fiddle",20000);}
-d=get("fiddle-insurance");if(d){d.name="Insurance";d.total=11500;}
-d=get("fiddle-inspection");if(d){d.name="Vehicle Inspection";d.total=1500;}
-d=get("hepsiburada-limiti");if(d){d.name="HEPSİBURADA LİMİTİ";d.total=22000;setPaid("hepsiburada-limiti",16285);}
-d=ensure("hepsifinans",{id:"hepsifinans",group:"Installments",name:"HEPSİFİNANS",total:60100});d.name="HEPSİFİNANS";d.total=60100;mergeInstallments(d,Array.from({length:7},(_,i)=>({id:"hepsifinans-"+(i+1),label:"Taksit "+(i+1),amount:i===0?6100:9000,due:["2027-01-04","2027-02-04","2027-03-04","2027-04-04","2027-05-04","2027-06-04","2027-07-04"][i],paid:0})));
-d=get("vodafone");if(d){d.name="VODAFONE";d.total=23856;}
-return deletedIds.size?[...list,{id:"__deleted_personal_debt_ids__",category:"system",ids:[...deletedIds]}]:list;
+  const raw = Array.isArray(source) && source.length ? source : PERSONAL_DEBT_CODE_BACKUP;
+  const deletedRecord = raw.find(d => d?.id === "__deleted_personal_debt_ids__");
+  const deletedIds = new Set(Array.isArray(deletedRecord?.ids) ? deletedRecord.ids : []);
+  return raw
+    .filter(d => d?.id === "__deleted_personal_debt_ids__" || !deletedIds.has(d?.id))
+    .map(d => d?.id === "__deleted_personal_debt_ids__" ? d : ({
+      ...d,
+      payments: Array.isArray(d.payments) ? d.payments : [],
+      installments: Array.isArray(d.installments) ? d.installments : []
+    }));
 }
 function achievementPaymentEvents(debts){return debts.flatMap(d=>(d.payments||[]).filter(p=>Number(p.amount)>0&&p.date).map(p=>({amount:Number(p.amount),date:new Date(p.date),debtId:d.id,installmentId:p.installmentId}))).filter(p=>!Number.isNaN(p.date.getTime()));}
 function buildAchievements(debts){
