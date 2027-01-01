@@ -282,15 +282,16 @@ function POSLogin({onLogin}){
   </div>;
 }
 function LurkNavIcon({name,size=20}){
-  const common={width:size,height:size,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true};
+  const common={width:size,height:size,viewBox:"0 0 24 24",fill:"currentColor","aria-hidden":true,focusable:"false"};
   const paths={
-    home:<><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></>,
-    reports:<><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h8"/></>,
-    expenses:<><path d="M4 6h16v14H4z"/><path d="M8 3v6M16 3v6M4 10h16"/><path d="m8 15 2 2 5-5"/></>,
-    tables:<><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></>,
-    takeaway:<><path d="M4 8h16l-1.5 12h-13z"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M9 13h6"/></>,
-    lurkPlus:<><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></>,
-    achievements:<><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/></>
+    home:<path d="M2.8 10.2 12 2.7l9.2 7.5a1.5 1.5 0 0 1-1.9 2.3l-.8-.7V20a1.5 1.5 0 0 1-1.5 1.5h-3.5v-6h-3v6H7A1.5 1.5 0 0 1 5.5 20v-8.2l-.8.7a1.5 1.5 0 1 1-1.9-2.3Z"/>,
+    reports:<><path d="M6 2.5h8.8L20 7.7v13.8H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z"/><path d="M14 2.8v5h5" fill="#fff" opacity=".55"/><rect x="7.5" y="11" width="2.4" height="7" rx=".7" fill="#fff" opacity=".8"/><rect x="11" y="13" width="2.4" height="5" rx=".7" fill="#fff" opacity=".8"/><rect x="14.5" y="9.5" width="2.4" height="8.5" rx=".7" fill="#fff" opacity=".8"/></>,
+    expenses:<><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a2 2 0 0 1 2 2v2H6a2 2 0 0 0-2 2v9.5A2.5 2.5 0 0 0 6.5 21H19a2 2 0 0 0 2-2V10H6a2 2 0 0 1-2-2V5.5Z"/><path d="M4 8h17v3H7a3 3 0 0 1-3-3Z"/><circle cx="16.5" cy="15.5" r="1.5" fill="#fff"/></>,
+    tables:<><rect x="2.5" y="3" width="9" height="8" rx="1.7"/><rect x="13" y="3" width="8.5" height="8" rx="1.7"/><rect x="2.5" y="13" width="9" height="8" rx="1.7"/><rect x="13" y="13" width="8.5" height="8" rx="1.7"/></>,
+    takeaway:<><path d="M5 8h14l-1.3 12a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8 8a4 4 0 0 1 8 0" fill="none" stroke="currentColor" strokeWidth="2.2"/><path d="M9 13h6" stroke="#fff" strokeWidth="1.7" strokeLinecap="round"/></>,
+    lurkPlus:<><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><path d="M10.5 6.5h3v4h4v3h-4v4h-3v-4h-4v-3h4z" fill="#fff"/></>,
+    personal:<><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a2 2 0 0 1 2 2v2H6.5A2.5 2.5 0 0 0 4 8.5v11A2.5 2.5 0 0 0 6.5 22H19a2 2 0 0 0 2-2V9H6.5A2.5 2.5 0 0 1 4 6.5Z"/><circle cx="16.5" cy="15.5" r="1.7" fill="#fff"/></>,
+    achievements:<><path d="m12 2 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 8.6l6.3-.9L12 2Z"/></>
   };
   return <svg {...common}>{paths[name]||paths.home}</svg>;
 }
@@ -777,7 +778,7 @@ function POSApp({onLock}){
         </div>
         <div className="lurk-shell-section-label">{sidebarCollapsed?"MENU":"WORKSPACE"}</div>
         <nav className="lurk-shell-nav">
-          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"reports",label:"Reports",icon:"▤"},{k:"tables",label:"Tables",icon:"▦"},{k:"lurkPlus",label:"LURK+",icon:"✳"},{k:"achievements",label:"Achievements",icon:"🏅"}].map(n=><button key={n.k} className={view===n.k?"active":""} onClick={()=>setV(n.k)} aria-current={view===n.k?"page":undefined} title={sidebarCollapsed?n.label:undefined}><span className="lurk-shell-nav-icon"><LurkNavIcon name={n.k} size={19}/></span><span className="lurk-shell-nav-label">{n.label}</span>{view===n.k&&<i/>}</button>)}
+          {[{k:"home",label:"Dashboard",icon:"⌂"},{k:"reports",label:"Reports",icon:"▤"},{k:"tables",label:"Tables",icon:"▦"},{k:"lurkPlus",label:"LURK+",icon:"✳"},{k:"achievements",label:"Achievements",icon:"🏅"}].map(n=><button key={n.k} className={view===n.k?"active":""} onClick={()=>setV(n.k)} aria-current={view===n.k?"page":undefined} title={sidebarCollapsed?n.label:undefined}><span className="lurk-shell-nav-icon" style={{color:view===n.k?"#F47719":"#40501B"}}><LurkNavIcon name={n.k} size={20}/></span><span className="lurk-shell-nav-label">{n.label}</span>{view===n.k&&<i/>}</button>)}
         </nav>
         <div className="lurk-shell-sidebar-footer"><i className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button onClick={onLock} aria-label="Lock screen">⌑</button></div>
       </aside>
@@ -1404,7 +1405,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       </aside>}
       {view!=="order"&&view!=="takeaway"&&<nav className="lurk-mobile-bottom-nav" aria-label="Alt sayfa navigasyonu">
         {[{k:"home",label:"Home",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"reports",label:"Reports",icon:"▤"},{k:"personal",label:"Finance",icon:"₺"},{k:"expenses",label:"Expenses",icon:"↗"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));setV(n.k);}}>
-          <span className="lurk-mobile-bottom-icon">{n.icon}</span><span className="lurk-mobile-bottom-label">{n.label}</span>
+          <span className="lurk-mobile-bottom-icon" style={{color:view===n.k?"#F47719":"#40501B"}}><LurkNavIcon name={n.k} size={21}/></span><span className="lurk-mobile-bottom-label">{n.label}</span>
         </button>)}
       </nav>}
       {toast&&<div style={{position:"fixed",top:16,left:"50%",transform:"translateX(-50%)",background:"#347ec7",color:"#fff",padding:"9px 18px",borderRadius:20,fontSize:13,fontWeight:700,zIndex:999,whiteSpace:"nowrap",boxShadow:"0 4px 20px rgba(52,199,89,0.45)"}}>{toast}</div>}
