@@ -900,6 +900,17 @@ function POSApp({onLock}){
           .ds-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
         }
 
+        .lurk-mobile-bottom-nav{display:none}
+        @media(max-width:999px){
+          .lurk-mobile-bottom-nav{position:fixed;display:flex;align-items:stretch;justify-content:space-around;gap:2px;left:0;right:0;bottom:0;z-index:125;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e4e8eb;box-shadow:0 -5px 22px rgba(15,24,32,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+          .lurk-mobile-bottom-nav button{display:flex;flex:1 1 0;min-width:0;min-height:51px;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:4px 1px;border:0;border-radius:11px;background:transparent;color:#7b838b;font:600 9px Inter,sans-serif}
+          .lurk-mobile-bottom-nav button.active{background:#edf3f8;color:#17416b}
+          .lurk-mobile-bottom-icon{font-size:20px;line-height:22px}
+          .lurk-mobile-bottom-label{font-size:9px;line-height:11px;white-space:nowrap;letter-spacing:-.2px}
+          .lurk-app[data-theme="dark"] .lurk-mobile-bottom-nav{background:rgba(21,25,29,.97);border-color:#30383f;box-shadow:0 -5px 22px rgba(0,0,0,.25)}
+          .lurk-app[data-theme="dark"] .lurk-mobile-bottom-nav button{color:#aab3bb}
+          .lurk-app[data-theme="dark"] .lurk-mobile-bottom-nav button.active{background:#202e3b;color:#9bc4e9}
+        }
         .lurk-mobile-theme-toggle{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border:1px solid #dde1e5;border-radius:13px;background:#f4f6f8;color:#313b44;font:700 13px Inter,sans-serif}
         .lurk-app[data-theme="dark"] .lurk-mobile-theme-toggle{background:#20262b;border-color:#3a424a;color:#dce2e8}
 
@@ -1391,6 +1402,11 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         </nav>
         <div className="lurk-shell-sidebar-footer"><span className={day?"online-dot":"offline-dot"}/><div><b>LURK Coffee</b><small>{day?"Business open":"Business closed"}</small></div><button type="button" aria-label="Lock screen" onClick={onLock}>⌑</button></div>
       </aside>}
+      {view!=="order"&&view!=="takeaway"&&<nav className="lurk-mobile-bottom-nav" aria-label="Alt sayfa navigasyonu">
+        {[{k:"home",label:"Home",icon:"⌂"},{k:"tables",label:"Tables",icon:"▦"},{k:"reports",label:"Reports",icon:"▤"},{k:"personal",label:"Finance",icon:"₺"},{k:"expenses",label:"Expenses",icon:"↗"},{k:"lurkPlus",label:"LURK+",icon:"✳"}].map(n=><button key={n.k} type="button" className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));setV(n.k);}}>
+          <span className="lurk-mobile-bottom-icon">{n.icon}</span><span className="lurk-mobile-bottom-label">{n.label}</span>
+        </button>)}
+      </nav>}
       {toast&&<div style={{position:"fixed",top:16,left:"50%",transform:"translateX(-50%)",background:"#347ec7",color:"#fff",padding:"9px 18px",borderRadius:20,fontSize:13,fontWeight:700,zIndex:999,whiteSpace:"nowrap",boxShadow:"0 4px 20px rgba(52,199,89,0.45)"}}>{toast}</div>}
       <button type="button" role="status" aria-live="polite" onClick={async()=>{if(saveStatus!=="error")return;const entries=Object.entries(failedWrites.current);if(!entries.length){setSaveStatus("saved");return;}pendingSaves.failed=false;await Promise.all(entries.map(([key,value])=>persistDirect(key,value)));}} style={{position:"absolute",top:12,right:12,zIndex:90,padding:"5px 9px",borderRadius:20,fontSize:10,fontWeight:750,background:saveStatus==="error"?"rgba(255,59,48,.16)":saveStatus==="saving"?"rgba(255,149,0,.16)":"rgba(121,166,106,.13)",color:saveStatus==="error"?T.danger:saveStatus==="saving"?T.warn:T.accentL,border:"1px solid "+(saveStatus==="error"?"rgba(255,59,48,.3)":saveStatus==="saving"?"rgba(255,149,0,.3)":"rgba(52,199,89,.25)" ),cursor:saveStatus==="error"?"pointer":"default"}}>{saveStatus==="error"?"↻ Tekrar dene":saveStatus==="saving"?"Saving…":"Saved"}</button>
 
