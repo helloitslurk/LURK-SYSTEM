@@ -5785,3 +5785,16 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
   margin-top:2px!important;
   line-height:1.1!important;
 }
+
+
+/* LURK+ header wordmark: keep the logo readable in dark mode. */
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:first-of-type{
+  color:#ffffff!important;
+}
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:first-of-type>div:first-child,
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:first-of-type>div:first-child span{
+  color:#ffffff!important;
+}
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:first-of-type>div:nth-child(2){
+  color:#aeb6bd!important;
+}
