@@ -1511,7 +1511,7 @@ function HomeScreen({tables,orders,creditEntries=[],lurkPlusMembers=[],logs,day,
     {topProducts.length?<div className="lurk-home-best-sellers-list" style={{display:"flex",flexDirection:"column"}}>
      {topProducts.slice(bestSellersPage*5,bestSellersPage*5+5).map((p,i)=>{const rank=bestSellersPage*5+i;return <div key={p.name} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 0",borderTop:"1px solid #eceef0",minWidth:0}}>
       <span style={{width:21,height:21,flexShrink:0,display:"grid",placeItems:"center",borderRadius:6,background:rank<3?"#e5ecf3":"#f1f3f4",color:rank<3?"#16528d":"#686f75",fontSize:9,fontWeight:900}}>{rank+1}</span>
-      <span style={{fontSize:11,fontWeight:750,color:"#252c32",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span>
+      <span style={{fontSize:11,fontWeight:750,color:"#ffffff",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</span>
       <b style={{fontSize:11,color:"#16528d",whiteSpace:"nowrap"}}>{p.qty} pcs</b>
      </div>})}
     </div>:<div style={{padding:"12px 0",fontSize:11,color:"#7c8288"}}>No completed sales this month yet.</div>}
