@@ -5715,3 +5715,18 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
     gap:5px!important;
   }
 }
+
+
+/* Tables mobile: one more compact step for paired table cards. */
+@media(max-width:700px){
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-wrap{
+    grid-auto-rows:145px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row{
+    height:145px!important;
+    min-height:145px!important;
+    max-height:145px!important;
+    padding:9px!important;
+    gap:4px!important;
+  }
+}
