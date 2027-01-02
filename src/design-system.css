@@ -5676,3 +5676,27 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
   html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row{padding:10px!important;min-height:170px!important}
   html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-row-actions>.lurk-open-table{font-size:10px!important}
 }
+
+
+/* Tables mobile: compact card proportions requested in the reference screenshot. */
+@media(max-width:700px){
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-wrap{
+    grid-auto-rows:220px!important;
+    align-items:stretch!important;
+    gap:10px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row{
+    height:220px!important;
+    min-height:220px!important;
+    max-height:220px!important;
+    padding:12px!important;
+    gap:6px!important;
+    box-sizing:border-box!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row>strong{
+    margin-top:auto!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-row-actions{
+    margin-top:0!important;
+  }
+}
