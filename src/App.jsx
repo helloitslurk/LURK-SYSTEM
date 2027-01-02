@@ -3411,7 +3411,6 @@ function LurkPlusScreen({members,setMembers,msg,setV}){
   return(
     <div className="lurk-screen ds-lurk-plus">
       <div style={{background:"rgba(13,13,13,0.98)",borderBottom:"0.5px solid rgba(255,255,255,0.08)",padding:"18px 16px",display:"flex",alignItems:"center",gap:12}}>
-        <button onClick={()=>setV("home")} style={{background:"transparent",border:0,color:T.textSub,fontSize:24,cursor:"pointer"}}>←</button>
         <div style={{flex:1}}><div style={{fontSize:24,fontWeight:850,letterSpacing:"-0.8px"}}><span style={{color:"#ffffff",WebkitTextFillColor:"#ffffff"}}>LURK</span><span style={{color:"#ffffff",WebkitTextFillColor:"#ffffff"}}>+</span></div></div>
         <button onClick={()=>setShowForm(true)} style={{background:T.accent,border:0,borderRadius:22,padding:"9px 15px",color:"#fff",fontSize:12,fontWeight:800,cursor:"pointer"}}>+ Add Member</button>
       </div>
