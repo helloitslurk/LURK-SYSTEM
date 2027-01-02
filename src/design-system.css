@@ -5798,3 +5798,15 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:first-of-type>div:nth-child(2){
   color:#aeb6bd!important;
 }
+
+
+/* LURK+ header: override the global dark header text rule on the actual wordmark container. */
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:nth-of-type(1){
+  color:#ffffff!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:nth-of-type(1)>span{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
