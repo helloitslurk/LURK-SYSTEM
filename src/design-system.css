@@ -5764,3 +5764,9 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
     height:30px!important;
   }
 }
+
+
+/* Open Order product cards: reduce vertical padding to 5px. */
+.lurk-root .lurk-app .lurk-order-screen .lurk-order-compact-line{
+  padding:5px 11px!important;
+}
