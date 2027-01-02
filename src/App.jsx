@@ -1812,7 +1812,7 @@ function OrderScreen({table,tables,menu,cats,customers,lurkPlusMembers=[],setTab
             <div className="lurk-eyebrow">ORDER CUSTOMER</div><h2>Select Customer</h2>
             <p className="lurk-modal-copy">Customer selection is optional. You can continue as a guest.</p>
             <div className="lurk-customer-picker">
-              {customers.map(c=><button key={c.id} onClick={()=>{setTableCustomer(table.id,c);setName(c.name);setShowName(false);}}><span>{c.name}</span>{c.lurkPlus&&<small>LURK+</small>}</button>)}
+              {customers.filter(c=>!c.deleted).filter((c,i,arr)=>arr.findIndex(x=>String(x.name||"").trim().toLocaleLowerCase("tr-TR")===String(c.name||"").trim().toLocaleLowerCase("tr-TR"))===i).map(c=><button key={c.id} onClick={()=>{setTableCustomer(table.id,c);setName(c.name);setShowName(false);}}><span>{c.name}</span>{c.lurkPlus&&<small>LURK+</small>}</button>)}
             </div>
             <button className="ds-button ds-primary-button" onClick={()=>{setTableCustomer(table.id,null);setName("");setShowName(false);}}>Continue as Guest</button>
             <button className="lurk-modal-cancel" onClick={()=>setShowName(false)}>Cancel</button>
