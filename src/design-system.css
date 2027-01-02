@@ -5700,3 +5700,18 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
     margin-top:0!important;
   }
 }
+
+
+/* Tables mobile: reduce card height to the compact reference proportions. */
+@media(max-width:700px){
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-wrap{
+    grid-auto-rows:165px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row{
+    height:165px!important;
+    min-height:165px!important;
+    max-height:165px!important;
+    padding:10px!important;
+    gap:5px!important;
+  }
+}
