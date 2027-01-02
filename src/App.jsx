@@ -2101,7 +2101,7 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
         <div style={{fontSize:10,fontWeight:850,color:"#B9B7A9",textTransform:"uppercase",letterSpacing:"2px",marginBottom:12}}>DAILY RECORDS</div>
         {days.length===0&&<div style={{padding:"24px",textAlign:"center",fontSize:13,color:T.textSub,background:T.bg2,borderRadius:14}}>No records for this month</div>}
         {days.map(day=>{
-          const isExp=exp===day.date;
+          const isExp=false;
           const log=day.log;
           return(
             <div key={day.date} className="lurk-report-day-card" style={{background:"#FFFFFF",borderRadius:12,marginBottom:9,border:"1px solid #dde1e5",overflow:"hidden",boxShadow:"0 3px 12px rgba(13,23,36,.06)"}}>
@@ -2130,7 +2130,6 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
           );
         })}
       </div>
-    </div>
       {selectedDay&&(()=>{const day=days.find(d=>d.date===selectedDay);if(!day)return null;const dayOrders=day.orders.filter(o=>!o.partialPayment);return <Modal><div style={{background:"#fff",color:"#182027",borderRadius:18,overflow:"hidden"}}>
         <div style={{padding:"20px 18px 16px",background:"#15191d",color:"#fff"}}>
           <div style={{fontSize:9,fontWeight:850,letterSpacing:2,color:"#a4b84d",marginBottom:7}}>LURK · DAILY REPORT</div>
@@ -2142,6 +2141,7 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
           {!dayOrders.length&&<div style={{padding:22,textAlign:"center",color:"#8b949a"}}>No orders recorded for this day.</div>}
         </div>
       </div></Modal>;})()}
+    </div>
   );
 }
 
