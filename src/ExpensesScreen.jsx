@@ -144,7 +144,7 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       <span className="le-muted">{dateLabel(from)} – {dateLabel(to)}</span>
     </section>
     <section className="le-analysis">
-      <section className="le-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Harcama dağılımı</h2><div className="le-muted">Seçili ayın kategori kırılımı</div></div></div>
+      <section className="le-card">
         {chartTotal?<div className="le-pie-wrap"><div className="le-pie" style={{background:pie}}/><div className="le-legend">{chartRows.map(([name,amount],i)=><div className="le-legend-row" key={name}><span style={{display:"flex",alignItems:"center",minWidth:0}}><i className="le-dot" style={{background:COLORS[i%COLORS.length]}}/>{name}</span><b>{money(amount)}</b></div>)}<div className="le-legend-row le-grand-total"><span>TOPLAM</span><span>{money(chartTotal)}</span></div></div></div>:<div className="le-empty">Bu ay için henüz harcama kaydı yok.</div>}
       </section>
     </section>
