@@ -172,3 +172,44 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
     </form></div>}
   </div>;
 }
+
+
+/* Expenses mobile: compact month/date selector panel. */
+@media(max-width:700px){
+  .lurk-expenses-screen .le-period-panel{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:7px!important;
+    min-height:0!important;
+    padding:8px 9px!important;
+    margin-bottom:10px!important;
+    border-radius:12px!important;
+  }
+  .lurk-expenses-screen .le-period-date{
+    flex:0 1 auto!important;
+    gap:4px!important;
+    min-width:0!important;
+  }
+  .lurk-expenses-screen .le-period-date button{
+    flex:0 0 28px!important;
+    width:28px!important;
+    height:28px!important;
+    font-size:17px!important;
+  }
+  .lurk-expenses-screen .le-period-date .le-control{
+    width:145px!important;
+    min-width:0!important;
+    height:34px!important;
+    padding:5px 7px!important;
+    font-size:13px!important;
+  }
+  .lurk-expenses-screen .le-period-panel>.le-muted{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    font-size:9px!important;
+    line-height:1.2!important;
+    text-align:right!important;
+    white-space:normal!important;
+  }
+}
