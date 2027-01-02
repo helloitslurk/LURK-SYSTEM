@@ -5810,3 +5810,17 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+
+/* LURK+ wordmark: target the second header child (the title wrapper). */
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:nth-child(2)>div:first-child{
+  color:#ffffff!important;
+  opacity:1!important;
+  visibility:visible!important;
+  -webkit-text-fill-color:#ffffff!important;
+  text-shadow:0 0 1px rgba(255,255,255,.25)!important;
+}
+.lurk-app[data-theme="dark"] .ds-lurk-plus>div:first-child>div:nth-child(2)>div:first-child span{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
