@@ -1643,6 +1643,7 @@ function OrderScreen({table,tables,menu,cats,customers,lurkPlusMembers=[],setTab
           {table.g&&<div style={{fontSize:11,color:T.accentL,fontWeight:600}}>{table.g}</div>}
         </div>
         <button onClick={()=>setShowName(true)} style={{background:"rgba(255,255,255,0.05)",border:"0.5px solid rgba(255,255,255,0.1)",borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:600,cursor:"pointer",color:table.g?T.accentL:T.textSub}}>{table.g||"+ Name"}</button>
+        <button data-screenshot-ignore onClick={()=>saveModalScreenshot(document.querySelector(".lurk-order-screen"),"lurk-open-order-"+String(table.lbl||"table").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png")} title="Save screenshot" aria-label="Save order screenshot" style={{background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.14)",borderRadius:9,padding:"7px 9px",fontSize:12,fontWeight:800,cursor:"pointer",color:"#fff",whiteSpace:"nowrap"}}>↓ Screenshot</button>
       </div>
 
       {/* ORDER VIEW */}
@@ -2130,7 +2131,9 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
           );
         })}
       </div>
-      {selectedDay&&(()=>{const day=days.find(d=>d.date===selectedDay);if(!day)return null;const dayOrders=day.orders.filter(o=>!o.partialPayment);return <Modal><div style={{background:"#fff",color:"#182027",borderRadius:18,overflow:"hidden"}}>
+      {selectedDay&&(()=>{const day=days.find(d=>d.date===selectedDay);if(!day)return null;const dayOrders=day.orders.filter(o=>!o.partialPayment);return <Modal><div style={{background:"#17191b",borderRadius:18,overflow:"hidden"}}>
+        <div style={{display:"flex",justifyContent:"flex-end",padding:"8px 10px 0",background:"#15191d"}}><button data-screenshot-ignore onClick={()=>saveModalScreenshot(document.querySelector('[data-screenshot-target="daily-report"]'),"lurk-daily-report-"+day.date+".png")} style={{background:"#242a2f",border:"1px solid #42494f",borderRadius:9,padding:"8px 11px",color:"#fff",fontSize:11,fontWeight:800,cursor:"pointer"}}>↓ Screenshot</button></div>
+        <div data-screenshot-target="daily-report" style={{background:"#fff",color:"#182027",borderRadius:18,overflow:"hidden"}}>
         <div style={{padding:"20px 18px 16px",background:"#15191d",color:"#fff"}}>
           <div style={{fontSize:9,fontWeight:850,letterSpacing:2,color:"#a4b84d",marginBottom:7}}>LURK · DAILY REPORT</div>
           <div style={{display:"flex",alignItems:"center",gap:12}}><div style={{flex:1}}><h2 style={{margin:0,fontSize:22,fontWeight:900}}>{new Date(day.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2><div style={{fontSize:11,color:"#aeb7bd",marginTop:5}}>{dayOrders.length} orders</div></div><button onClick={()=>setSelectedDay(null)} style={{width:34,height:34,border:"1px solid #42494f",borderRadius:10,background:"#242a2f",color:"#fff",fontSize:20}}>×</button></div>
@@ -2139,6 +2142,7 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
         <div style={{padding:"15px 14px 18px",maxHeight:"58vh",overflowY:"auto"}}>
           {dayOrders.map((o,i)=><div key={o.id||i} style={{padding:12,marginBottom:8,border:"1px solid #e6e9eb",borderRadius:11,background:"#fff"}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><div><b>{o.g||customers.find(c=>c.id===o.customerId)?.name||"Walk-in customer"}</b><div style={{fontSize:10,color:"#7b858c",marginTop:4}}>#{String(o.orderNumber||"").padStart(5,"0")} · {o.table||"No table"} · {o.pt==="cash"?"Cash":o.pt==="credit"?"On account":o.pt==="split"?"Cash + Card":o.pt==="lurkPlus"?"LURK+":"Card"}</div></div><strong>{fm(o.total)}</strong></div>{(o.items||[]).map((item,j)=><div key={item.oid||item.id||j} style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#59636a",paddingTop:5}}><span>{item.name} × {item.qty}</span><span>{fm((Number(item.price)||0)*(Number(item.qty)||0)-(Number(item.discount)||0))}</span></div>)}</div>)}
           {!dayOrders.length&&<div style={{padding:22,textAlign:"center",color:"#8b949a"}}>No orders recorded for this day.</div>}
+        </div>
         </div>
       </div></Modal>;})()}
     </div>
@@ -3793,6 +3797,27 @@ function SettingsScreen({setV,balancesVisible,setBalancesVisible,printerSettings
   );
 }
 /* ─── SHARED ─── */
+async function saveModalScreenshot(element,filename){
+  if(!element){window.alert("Screenshot area not found. Please close and reopen the popup.");return;}
+  try{
+    if(!window.html2canvas){
+      await new Promise((resolve,reject)=>{
+        const existing=document.querySelector('script[data-lurk-html2canvas]');
+        if(existing){existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",reject,{once:true});return;}
+        const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";script.async=true;script.dataset.lurkHtml2canvas="true";script.onload=resolve;script.onerror=()=>reject(new Error("Screenshot library could not be loaded."));document.head.appendChild(script);
+      });
+    }
+    const ignored=[...element.querySelectorAll("[data-screenshot-ignore]")];
+    ignored.forEach(node=>{node.dataset.screenshotWasVisible=node.style.visibility||"";node.style.visibility="hidden";});
+    let canvas;
+    try{canvas=await window.html2canvas(element,{scale:Math.min(2,window.devicePixelRatio||1),backgroundColor:"#ffffff",useCORS:true,logging:false,scrollX:0,scrollY:0});}
+    finally{ignored.forEach(node=>{node.style.visibility=node.dataset.screenshotWasVisible;delete node.dataset.screenshotWasVisible;});}
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("Could not create the screenshot image.");
+    const file=new File([blob],filename,{type:"image/png"});
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"LURK POS screenshot"});
+    else{const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  }catch(error){if(error?.name!=="AbortError"){console.error("Screenshot save failed",error);window.alert("Screenshot could not be saved. Please try again.");}}
+}
 function Modal({children}){
   return(
     <div className="lurk-modal-backdrop" style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.65)",zIndex:100,display:"flex",alignItems:"flex-end"}}>
