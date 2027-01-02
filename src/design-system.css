@@ -5770,3 +5770,18 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
 .lurk-root .lurk-app .lurk-order-screen .lurk-order-compact-line{
   padding:5px 11px!important;
 }
+
+
+/* Open Order product cards: compact fixed 60px height. */
+.lurk-root .lurk-app .lurk-order-screen .lurk-order-compact-line{
+  box-sizing:border-box!important;
+  height:60px!important;
+  min-height:60px!important;
+  max-height:60px!important;
+  padding:5px 11px!important;
+  overflow:visible!important;
+}
+.lurk-root .lurk-app .lurk-order-screen .lurk-order-line-qty{
+  margin-top:2px!important;
+  line-height:1.1!important;
+}
