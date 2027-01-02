@@ -1452,7 +1452,7 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           <div className="lurk-mobile-drawer-head"><img src="/lurk-logo.svg" alt="LURK."/><button aria-label="Menüyü kapat" onClick={()=>setMobileMenuOpen(false)}>×</button></div>
           <div className="lurk-mobile-drawer-label">MENÜ</div>
           <nav>{NAV.map(n=><button key={n.k} className={view===n.k?"active":""} aria-current={view===n.k?"page":undefined} onClick={()=>{if(view==="personal"&&n.k!=="personal")window.dispatchEvent(new Event("lurk-personal-leave"));if(n.k==="takeaway")openTakeAway();else setV(n.k);setMobileMenuOpen(false);}}><span><LurkNavIcon name={n.k} size={20}/></span><span>{n.label}</span></button>)}</nav>
-          <button className="lurk-mobile-theme-toggle" onClick={toggleTheme}>{theme==="dark"?"☀  Light appearance":"☾  Dark appearance"}</button>
+          
           <div className="lurk-mobile-drawer-foot">LURK · POS SYSTEM</div>
         </aside>
       </div>}
