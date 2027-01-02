@@ -143,14 +143,10 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       <div className="le-period-date"><button aria-label="Önceki ay" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setMonth(d.getMonth()-1);setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01");}}>‹</button><input className="le-control" type="month" value={anchor.slice(0,7)} onChange={e=>setAnchor(e.target.value+"-01")}/><button aria-label="Sonraki ay" onClick={()=>{const d=new Date(anchor+"T12:00:00");d.setMonth(d.getMonth()+1);setAnchor(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01");}}>›</button></div>
       <span className="le-muted">{dateLabel(from)} – {dateLabel(to)}</span>
     </section>
-    <section className="le-accordion">
-      <button className="le-accordion-head" onClick={()=>setAnalysisOpen(v=>!v)}><span><b>Kategori analizi</b><small>Dağılım grafiği ve kategori kırılımı</small></span><i>{analysisOpen?"−":"＋"}</i></button>
-      {analysisOpen&&<div className="le-analysis le-accordion-body">
-        <section className="le-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Harcama dağılımı</h2><div className="le-muted">Seçili ayın kategori kırılımı</div></div></div>
-          {chartTotal?<div className="le-pie-wrap"><div className="le-pie" style={{background:pie}}/><div className="le-legend">{chartRows.map(([name,amount],i)=><div className="le-legend-row" key={name}><span style={{display:"flex",alignItems:"center",minWidth:0}}><i className="le-dot" style={{background:COLORS[i%COLORS.length]}}/>{name}</span><b>{money(amount)}</b></div>)}<div className="le-legend-row le-grand-total"><span>TOPLAM</span><span>{money(chartTotal)}</span></div></div></div>:<div className="le-empty">Bu ay için henüz harcama kaydı yok.</div>}
-        </section>
-
-      </div>}
+    <section className="le-analysis">
+      <section className="le-card"><div className="le-analysis-title"><div><h2 className="le-section-title">Harcama dağılımı</h2><div className="le-muted">Seçili ayın kategori kırılımı</div></div></div>
+        {chartTotal?<div className="le-pie-wrap"><div className="le-pie" style={{background:pie}}/><div className="le-legend">{chartRows.map(([name,amount],i)=><div className="le-legend-row" key={name}><span style={{display:"flex",alignItems:"center",minWidth:0}}><i className="le-dot" style={{background:COLORS[i%COLORS.length]}}/>{name}</span><b>{money(amount)}</b></div>)}<div className="le-legend-row le-grand-total"><span>TOPLAM</span><span>{money(chartTotal)}</span></div></div></div>:<div className="le-empty">Bu ay için henüz harcama kaydı yok.</div>}
+      </section>
     </section>
     <section className="le-history-section">
       <div className="le-history-heading"><div><h2 className="le-section-title">Harcama geçmişi</h2><div className="le-muted">{filtered.length} kayıt · {money(total)}</div></div><button className="le-btn alt le-filter-toggle" onClick={()=>setFiltersOpen(v=>!v)}>{filtersOpen?"Filtreleri gizle":"⌕ Filtrele"}{(query||categoryFilter!=="all"||sort!=="newest")?" •":""}</button></div>
