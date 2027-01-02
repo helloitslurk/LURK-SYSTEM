@@ -5730,3 +5730,37 @@ html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-t
     gap:4px!important;
   }
 }
+
+
+/* Tables mobile: compact 125px paired cards. */
+@media(max-width:700px){
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-wrap{
+    grid-auto-rows:125px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row{
+    height:125px!important;
+    min-height:125px!important;
+    max-height:125px!important;
+    padding:8px!important;
+    gap:3px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row>b{
+    font-size:14px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row>span:nth-of-type(2){
+    font-size:10px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-list-row>strong{
+    font-size:13px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-row-actions>.lurk-open-table{
+    min-height:30px!important;
+    padding:5px 3px!important;
+    font-size:10px!important;
+  }
+  html body .lurk-root .lurk-app .lurk-screen.lurk-tables-screen.ds-tables .lurk-table-actions-menu>.lurk-delete-table{
+    width:30px!important;
+    min-width:30px!important;
+    height:30px!important;
+  }
+}
