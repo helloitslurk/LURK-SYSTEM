@@ -137,6 +137,15 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       .le-expense-date{font-size:10px;color:#a1aab2;white-space:nowrap}.le-expense-main{display:grid;gap:4px;min-width:0}.le-expense-main b{font-size:12px;color:#f0f3f6;overflow-wrap:anywhere}.le-expense-main small{font-size:10px;color:#9ca6af}.le-expense-summary>strong{font-size:12px;color:#b9d1e8;white-space:nowrap;font-variant-numeric:tabular-nums}.le-expense-chevron{font-style:normal;color:#8e9dab;font-size:17px;text-align:center}
       .le-expense-detail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:13px 14px 14px;border-top:1px solid rgba(255,255,255,.08);background:#11161b}.le-expense-detail>div{display:grid;gap:5px;min-width:0}.le-expense-detail small{font-size:8px;color:#828d98;font-weight:850;letter-spacing:.7px}.le-expense-detail b{font-size:10px;color:#e5eaee;overflow-wrap:anywhere}.le-expense-actions{grid-column:1/-1;display:flex!important;justify-content:flex-end;gap:7px}.le-no-expenses{padding:28px}
       @media(max-width:700px){.le-filter-panel{grid-template-columns:1fr}.le-expense-summary{grid-template-columns:1fr auto 22px;gap:8px;padding:12px}.le-expense-date{grid-column:1/-1;font-size:9px}.le-expense-main b{font-size:11px}.le-expense-summary>strong{font-size:11px}.le-expense-detail{grid-template-columns:1fr 1fr;gap:11px}.le-period-panel{align-items:center}.le-period-date{flex:1}.le-period-date .le-control{flex:1;width:100%}}
+
+      /* Expenses mobile: compact month/date selector panel. */
+      @media(max-width:700px){
+        .lurk-expenses-screen .le-period-panel{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;min-height:0!important;padding:8px 9px!important;margin-bottom:10px!important;border-radius:12px!important}
+        .lurk-expenses-screen .le-period-date{flex:0 1 auto!important;gap:4px!important;min-width:0!important}
+        .lurk-expenses-screen .le-period-date button{flex:0 0 28px!important;width:28px!important;height:28px!important;font-size:17px!important}
+        .lurk-expenses-screen .le-period-date .le-control{width:145px!important;min-width:0!important;height:34px!important;padding:5px 7px!important;font-size:13px!important}
+        .lurk-expenses-screen .le-period-panel>.le-muted{flex:1 1 auto!important;min-width:0!important;font-size:9px!important;line-height:1.2!important;text-align:right!important;white-space:normal!important}
+      }
     `}</style>
     <div className="le-head"><div><div className="le-eyebrow">LURK / OPERATIONS</div><h1 className="le-title">Expenses</h1><div className="le-muted">Harcamalarını tek ekrandan takip et.</div></div><button className="le-btn" onClick={openNew}>＋ Harcama Ekle</button></div>
     <section className="le-period-panel">
@@ -171,45 +180,4 @@ export default function ExpensesScreen({expenses,setExpenses,categories,setCateg
       <div style={{display:"flex",gap:8,marginTop:14}}><button type="button" className="le-btn alt" style={{flex:1}} onClick={()=>setModal(false)}>Vazgeç</button><button type="submit" className="le-btn" style={{flex:1}}>{editing?"Değişiklikleri kaydet":"Harcamayı kaydet"}</button></div>
     </form></div>}
   </div>;
-}
-
-
-/* Expenses mobile: compact month/date selector panel. */
-@media(max-width:700px){
-  .lurk-expenses-screen .le-period-panel{
-    display:flex!important;
-    flex-wrap:nowrap!important;
-    align-items:center!important;
-    gap:7px!important;
-    min-height:0!important;
-    padding:8px 9px!important;
-    margin-bottom:10px!important;
-    border-radius:12px!important;
-  }
-  .lurk-expenses-screen .le-period-date{
-    flex:0 1 auto!important;
-    gap:4px!important;
-    min-width:0!important;
-  }
-  .lurk-expenses-screen .le-period-date button{
-    flex:0 0 28px!important;
-    width:28px!important;
-    height:28px!important;
-    font-size:17px!important;
-  }
-  .lurk-expenses-screen .le-period-date .le-control{
-    width:145px!important;
-    min-width:0!important;
-    height:34px!important;
-    padding:5px 7px!important;
-    font-size:13px!important;
-  }
-  .lurk-expenses-screen .le-period-panel>.le-muted{
-    flex:1 1 auto!important;
-    min-width:0!important;
-    font-size:9px!important;
-    line-height:1.2!important;
-    text-align:right!important;
-    white-space:normal!important;
-  }
 }
