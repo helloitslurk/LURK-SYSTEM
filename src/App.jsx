@@ -2021,6 +2021,7 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
   const[sel,setSel]=useState(months[0]||now);
   const[exp,setExp]=useState(null);
   const[actionOrderId,setActionOrderId]=useState(null);
+  const[selectedDay,setSelectedDay]=useState(null);
   function ml(m){const[y,mo]=m.split("-");return new Date(y,parseInt(mo)-1).toLocaleDateString("en-US",{month:"long",year:"numeric"});}
   function deleteAdisyon(order){
     const orderLabel="#"+String(order.orderNumber||"").padStart(5,"0");
@@ -2104,14 +2105,14 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
           const log=day.log;
           return(
             <div key={day.date} className="lurk-report-day-card" style={{background:"#FFFFFF",borderRadius:12,marginBottom:9,border:"1px solid #dde1e5",overflow:"hidden",boxShadow:"0 3px 12px rgba(13,23,36,.06)"}}>
-              <div className="lurk-report-day-summary" onClick={()=>setExp(isExp?null:day.date)} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"15px 14px",cursor:"pointer"}}>
+              <div className="lurk-report-day-summary" onClick={()=>setSelectedDay(day.date)} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"15px 14px",cursor:"pointer"}}>
                 <div>
                   <div className="lurk-report-day-date" style={{fontSize:14,fontWeight:800,color:"#181f25",letterSpacing:"-.2px"}}>{new Date(day.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long"})}</div>
                   <div className="lurk-report-day-meta" style={{fontSize:10,color:"#666d74",marginTop:4}}>{log?ft(log.oa)+" – "+ft(log.ca)+" · ":""}{day.orders.filter(o=>!o.partialPayment).length||log?.count||0} orders</div>
                 </div>
                 <div style={{textAlign:"right"}}>
                   <div className="lurk-report-day-amount" style={{fontSize:15,fontWeight:900,color:"#17416b"}}>{fm(day.inc)}</div>
-                  <div className="lurk-report-day-chevron" style={{fontSize:11,color:T.textDim,marginTop:2}}>{isExp?"▲":"▽"}</div>
+                  <div className="lurk-report-day-chevron" style={{fontSize:11,color:T.textDim,marginTop:2}}>↗</div>
                 </div>
               </div>
               {isExp&&(day.topups||[]).map((e,i)=><div key={"lurkplus-topup-"+i} style={{display:"flex",justifyContent:"space-between",padding:"10px 20px",borderTop:"1px solid #e8ebee",background:"#edf3f8"}}><div><div style={{fontSize:13,color:T.text}}>{e.memberName||"LURK+ member"}</div><div style={{fontSize:11,color:T.textSub,marginTop:1}}>LURK+ balance top-up · {e.method==="card"?"Card":"Cash"}</div></div><div style={{fontSize:13,fontWeight:700,color:T.accentL}}>{fm(e.amount)}</div></div>)}
@@ -2130,6 +2131,17 @@ function ReportsScreen({orders,setOrders,logs,setLogs,creditEntries,setCreditEnt
         })}
       </div>
     </div>
+      {selectedDay&&(()=>{const day=days.find(d=>d.date===selectedDay);if(!day)return null;const dayOrders=day.orders.filter(o=>!o.partialPayment);return <Modal><div style={{background:"#fff",color:"#182027",borderRadius:18,overflow:"hidden"}}>
+        <div style={{padding:"20px 18px 16px",background:"#15191d",color:"#fff"}}>
+          <div style={{fontSize:9,fontWeight:850,letterSpacing:2,color:"#a4b84d",marginBottom:7}}>LURK · DAILY REPORT</div>
+          <div style={{display:"flex",alignItems:"center",gap:12}}><div style={{flex:1}}><h2 style={{margin:0,fontSize:22,fontWeight:900}}>{new Date(day.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2><div style={{fontSize:11,color:"#aeb7bd",marginTop:5}}>{dayOrders.length} orders</div></div><button onClick={()=>setSelectedDay(null)} style={{width:34,height:34,border:"1px solid #42494f",borderRadius:10,background:"#242a2f",color:"#fff",fontSize:20}}>×</button></div>
+          <div style={{marginTop:16,padding:13,borderRadius:12,background:"#242a2f",display:"flex",justifyContent:"space-between"}}><span style={{fontSize:11,fontWeight:750,color:"#c3cbd0"}}>DAILY REVENUE</span><strong style={{fontSize:22,color:"#f47719"}}>{fm(day.inc)}</strong></div>
+        </div>
+        <div style={{padding:"15px 14px 18px",maxHeight:"58vh",overflowY:"auto"}}>
+          {dayOrders.map((o,i)=><div key={o.id||i} style={{padding:12,marginBottom:8,border:"1px solid #e6e9eb",borderRadius:11,background:"#fff"}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><div><b>{o.g||customers.find(c=>c.id===o.customerId)?.name||"Walk-in customer"}</b><div style={{fontSize:10,color:"#7b858c",marginTop:4}}>#{String(o.orderNumber||"").padStart(5,"0")} · {o.table||"No table"} · {o.pt==="cash"?"Cash":o.pt==="credit"?"On account":o.pt==="split"?"Cash + Card":o.pt==="lurkPlus"?"LURK+":"Card"}</div></div><strong>{fm(o.total)}</strong></div>{(o.items||[]).map((item,j)=><div key={item.oid||item.id||j} style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#59636a",paddingTop:5}}><span>{item.name} × {item.qty}</span><span>{fm((Number(item.price)||0)*(Number(item.qty)||0)-(Number(item.discount)||0))}</span></div>)}</div>)}
+          {!dayOrders.length&&<div style={{padding:22,textAlign:"center",color:"#8b949a"}}>No orders recorded for this day.</div>}
+        </div>
+      </div></Modal>;})()}
   );
 }
 
