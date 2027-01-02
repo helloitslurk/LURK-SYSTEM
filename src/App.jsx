@@ -1456,7 +1456,6 @@ html,body,#root{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           <div className="lurk-mobile-drawer-foot">LURK · POS SYSTEM</div>
         </aside>
       </div>}
-}
     </div></div></div>
   );
 }
